@@ -350,3 +350,5 @@ html[lang=ko] .pnm-b .hero h1 em,html .pnm-b .hero h1 em{font-family:"Chewy","Si
 @keyframes pnmb-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(20deg)}}
 @media (prefers-reduced-motion: reduce){.pnm-b *{animation:none!important;transition:none!important}}
 .pnm-b .hero .wrap>div{border-radius:30px}
+/* mobile header fit v7 */
+@media (max-width:520px){.pnm-b .hd .brand span{display:none}.pnm-b .hd .lang a,.pnm-b .hd .style-t a{padding:5px 8px;font-size:.74rem}}
