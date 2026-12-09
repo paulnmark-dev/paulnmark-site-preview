@@ -442,3 +442,10 @@ body{font-size:16px}.wrap{padding:0 20px}
 @media (max-width:1560px){.hd .style-t a{padding:5px 9px;font-size:.76rem}.hd .style-t{margin-right:6px}}
 /* mobile header fit v7 */
 @media (max-width:520px){.hd .brand span{display:none}.hd .lang a,.hd .style-t a{padding:5px 8px;font-size:.74rem}.hd .style-t{margin-right:4px}.hd-r{gap:6px}}
+
+/* covers */
+.bk-img{background:#f4f1ea}
+.bk-img img{object-fit:contain;padding:12px;box-sizing:border-box}
+.pg-books a{display:grid;grid-template-columns:56px 1fr;column-gap:12px;align-items:center}
+.pg-books a>*:not(.pg-bk-cv){grid-column:2}
+.pg-books .pg-bk-cv{grid-row:1 / span 3;width:56px;height:78px;object-fit:contain;background:#f4f1ea;border:1px solid #e3ded3}
