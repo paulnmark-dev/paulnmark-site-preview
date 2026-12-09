@@ -1,0 +1,9 @@
+# PROTOTYPE: block everything until launch
+User-agent: *
+Disallow: /
+
+# AT LAUNCH replace with:
+# User-agent: *
+# Allow: /
+# (OAI-SearchBot, Claude-SearchBot, Googlebot, Yeti, Bingbot all allowed by default)
+# Sitemap: https://paulnmark.com/sitemap.xml
