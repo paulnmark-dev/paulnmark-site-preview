@@ -298,3 +298,5 @@ body{font-size:16px}.wrap{padding:0 20px}
 .sigc .meta{font-size:13.5px;color:var(--ink2)}
 .sig-s{display:block;margin-top:16px;font-family:var(--serif);font-size:19px;border-left:3px solid var(--red);padding-left:14px}.sig-s span{font-family:var(--sans);font-size:12.5px;color:var(--mute);margin-left:8px}
 .bcc h3{font-family:var(--serif);font-size:21px;line-height:1.35}
+
+.method{margin-top:28px;font-size:14px;color:#a9a9a9;border-top:1px solid #333;padding-top:14px}
