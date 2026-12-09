@@ -257,3 +257,4 @@ html[lang=ko] .pnm-b h1,html[lang=ko] .pnm-b h2,html[lang=ko] .pnm-b h3,html[lan
 .pnm-b .hero-issue p{font-family:var(--b-sans);font-weight:800;font-size:16px;line-height:1.4}
 .pnm-b .sec.dark.studio .eyebrow{background:var(--b-sun);color:var(--b-ink)}
 .pnm-b .brand small{letter-spacing:.06em}
+.pnm-b .card .kicker,.pnm-b .chs .ch .kicker{align-self:flex-start}
