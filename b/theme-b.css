@@ -250,3 +250,10 @@ html[lang=ko] .pnm-b h1,html[lang=ko] .pnm-b h2,html[lang=ko] .pnm-b h3,html[lan
 .pnm-b .trio-big li:nth-child(3) b{color:var(--b-violet)}
 @media (max-width:980px){.pnm-b .hero .wrap>div:first-child:after{display:none}.pnm-b .hero .wrap>div:first-child:before{right:-10px;top:-26px;width:54px;height:54px}}
 @media (max-width:600px){.pnm-b .mani-h:after{right:-10px;top:-34px;width:40px;height:40px}}
+
+/* fixes */
+.pnm-b .eyebrow{display:table;margin-bottom:14px}
+.pnm-b .hero .eyebrow{margin-bottom:6px}
+.pnm-b .hero-issue p{font-family:var(--b-sans);font-weight:800;font-size:16px;line-height:1.4}
+.pnm-b .sec.dark.studio .eyebrow{background:var(--b-sun);color:var(--b-ink)}
+.pnm-b .brand small{letter-spacing:.06em}
