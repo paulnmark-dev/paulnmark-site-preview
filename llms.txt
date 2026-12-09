@@ -11,12 +11,12 @@ Key facts (from paulnmark.com): 700+ programs a year on average; 230+ brands ser
 - [Finnish Upper Secondary Schools Bring Essays Back Into the Classroom: In the AI Era, Teaching Changes Through the Order of Thinking, Not Just Supervision](https://paulnmark.com/en/article-003-k12-finland-essays-back-in-class.html)
 
 ## Solutions
-- [Solutions](https://paulnmark.com/en/solutions.html): leadership, 4MAT team communication, onboarding, generative AI at work, business fundamentals, culture consulting
+- [Solutions](https://paulnmark.com/en/programs.html): leadership, 4MAT team communication, onboarding, generative AI at work, business fundamentals, culture consulting
 - [POCA culture diagnostic](https://poca.paulnmark.com)
 
 ## Company
 - [About](https://paulnmark.com/en/about.html)
-- [Experts](https://paulnmark.com/en/experts.html)
+- [Experts](https://paulnmark.com/en/instructors.html)
 - [News](https://paulnmark.com/en/news.html)
 - [Contact](https://paulnmark.com/en/contact.html)
 

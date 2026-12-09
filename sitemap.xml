@@ -5,10 +5,10 @@
   <url><loc>https://paulnmark.com/ko/index.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://paulnmark.com/en/index.html"/><xhtml:link rel="alternate" hreflang="ko" href="https://paulnmark.com/ko/index.html"/></url>
   <url><loc>https://paulnmark.com/en/insights.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://paulnmark.com/en/insights.html"/><xhtml:link rel="alternate" hreflang="ko" href="https://paulnmark.com/ko/insights.html"/></url>
   <url><loc>https://paulnmark.com/ko/insights.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://paulnmark.com/en/insights.html"/><xhtml:link rel="alternate" hreflang="ko" href="https://paulnmark.com/ko/insights.html"/></url>
-  <url><loc>https://paulnmark.com/en/solutions.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://paulnmark.com/en/solutions.html"/><xhtml:link rel="alternate" hreflang="ko" href="https://paulnmark.com/ko/solutions.html"/></url>
-  <url><loc>https://paulnmark.com/ko/solutions.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://paulnmark.com/en/solutions.html"/><xhtml:link rel="alternate" hreflang="ko" href="https://paulnmark.com/ko/solutions.html"/></url>
-  <url><loc>https://paulnmark.com/en/experts.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://paulnmark.com/en/experts.html"/><xhtml:link rel="alternate" hreflang="ko" href="https://paulnmark.com/ko/experts.html"/></url>
-  <url><loc>https://paulnmark.com/ko/experts.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://paulnmark.com/en/experts.html"/><xhtml:link rel="alternate" hreflang="ko" href="https://paulnmark.com/ko/experts.html"/></url>
+  <url><loc>https://paulnmark.com/en/programs.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://paulnmark.com/en/programs.html"/><xhtml:link rel="alternate" hreflang="ko" href="https://paulnmark.com/ko/programs.html"/></url>
+  <url><loc>https://paulnmark.com/ko/programs.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://paulnmark.com/en/programs.html"/><xhtml:link rel="alternate" hreflang="ko" href="https://paulnmark.com/ko/programs.html"/></url>
+  <url><loc>https://paulnmark.com/en/instructors.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://paulnmark.com/en/instructors.html"/><xhtml:link rel="alternate" hreflang="ko" href="https://paulnmark.com/ko/instructors.html"/></url>
+  <url><loc>https://paulnmark.com/ko/instructors.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://paulnmark.com/en/instructors.html"/><xhtml:link rel="alternate" hreflang="ko" href="https://paulnmark.com/ko/instructors.html"/></url>
   <url><loc>https://paulnmark.com/en/about.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://paulnmark.com/en/about.html"/><xhtml:link rel="alternate" hreflang="ko" href="https://paulnmark.com/ko/about.html"/></url>
   <url><loc>https://paulnmark.com/ko/about.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://paulnmark.com/en/about.html"/><xhtml:link rel="alternate" hreflang="ko" href="https://paulnmark.com/ko/about.html"/></url>
   <url><loc>https://paulnmark.com/en/news.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://paulnmark.com/en/news.html"/><xhtml:link rel="alternate" hreflang="ko" href="https://paulnmark.com/ko/news.html"/></url>
@@ -23,4 +23,8 @@
   <url><loc>https://paulnmark.com/ko/article-003-k12-finland-essays-back-in-class.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://paulnmark.com/en/article-003-k12-finland-essays-back-in-class.html"/><xhtml:link rel="alternate" hreflang="ko" href="https://paulnmark.com/ko/article-003-k12-finland-essays-back-in-class.html"/></url>
   <url><loc>https://paulnmark.com/en/article-kedi-students.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://paulnmark.com/en/article-kedi-students.html"/><xhtml:link rel="alternate" hreflang="ko" href="https://paulnmark.com/ko/article-kedi-students.html"/></url>
   <url><loc>https://paulnmark.com/ko/article-kedi-students.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://paulnmark.com/en/article-kedi-students.html"/><xhtml:link rel="alternate" hreflang="ko" href="https://paulnmark.com/ko/article-kedi-students.html"/></url>
+  <url><loc>https://paulnmark.com/en/consulting.html</loc></url>
+  <url><loc>https://paulnmark.com/en/studio.html</loc></url>
+  <url><loc>https://paulnmark.com/ko/consulting.html</loc></url>
+  <url><loc>https://paulnmark.com/ko/studio.html</loc></url>
 </urlset>
