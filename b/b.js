@@ -1,11 +1,12 @@
-/* B안: per-letter jitter for hand-lettered headlines. Scoped to .pnm-b. Accessible: original text kept in aria-label. */
+/* Fun(cute) mode toggle + per-letter jitter. Theme CSS is scoped to .pnm-b on <body>. Default = basic. */
 (function(){
-  var root=document.querySelector('.pnm-b'); if(!root) return;
+  var KEY='pnm-mode', body=document.body;
   var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var sel='.hero h1, .page-hd h1, .sec-h h2, .mani-h, .trio-big b, .h2, .pg-area-hd h2';
   var seed=7; function rnd(){seed=(seed*9301+49297)%233280;return seed/233280;}
+  var io=null;
   function jitter(el){
-    if(el.dataset.bj) return; el.dataset.bj=1;
+    if(el.dataset.bj) return; el.dataset.bj=1; el.__o=el.innerHTML; el.__al=el.getAttribute('aria-label');
     var label=el.textContent.replace(/\s+/g,' ').trim(); el.setAttribute('aria-label',label);
     (function walk(node){
       Array.prototype.slice.call(node.childNodes).forEach(function(n){
@@ -28,9 +29,29 @@
       });
     })(el);
   }
-  Array.prototype.forEach.call(root.querySelectorAll(sel),jitter);
-  if(!calm && 'IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var js=e.target.querySelectorAll('.b-j');Array.prototype.forEach.call(js,function(s,i){s.style.animationDelay=(i*0.035)+'s';});e.target.classList.add('b-pop');io.unobserve(e.target);}});},{threshold:.2});
-    Array.prototype.forEach.call(root.querySelectorAll('[data-bj]'),function(el){io.observe(el);});
+  function on(){
+    if(window.__pnmFonts) window.__pnmFonts();
+    body.classList.add('pnm-b'); seed=7;
+    Array.prototype.forEach.call(body.querySelectorAll(sel),jitter);
+    if(!calm && 'IntersectionObserver' in window){
+      io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Array.prototype.forEach.call(e.target.querySelectorAll('.b-j'),function(s,i){s.style.animationDelay=(i*0.035)+'s';});e.target.classList.add('b-pop');io.unobserve(e.target);}});},{threshold:.2});
+      Array.prototype.forEach.call(body.querySelectorAll('[data-bj]'),function(el){io.observe(el);});
+    }
   }
+  function off(){
+    body.classList.remove('pnm-b'); if(io){io.disconnect();io=null;}
+    Array.prototype.forEach.call(body.querySelectorAll('[data-bj]'),function(el){
+      if(el.__o!=null) el.innerHTML=el.__o;
+      if(el.__al==null) el.removeAttribute('aria-label'); else el.setAttribute('aria-label',el.__al);
+      delete el.dataset.bj; el.classList.remove('b-pop');
+    });
+  }
+  var btns=document.querySelectorAll('.mode-t');
+  function sync(c){Array.prototype.forEach.call(btns,function(b){b.setAttribute('aria-pressed',c?'true':'false');});}
+  var cute=body.classList.contains('pnm-b');
+  if(cute) on(); sync(cute);
+  Array.prototype.forEach.call(btns,function(b){b.addEventListener('click',function(){
+    cute=!cute; try{localStorage.setItem(KEY,cute?'cute':'basic');}catch(e){}
+    if(cute) on(); else off(); sync(cute);
+  });});
 })();

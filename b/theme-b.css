@@ -356,3 +356,16 @@ html[lang=ko] .pnm-b .hero h1 em,html .pnm-b .hero h1 em{font-family:"Chewy","Si
 /* covers */
 .pnm-b .bk-img{background:#fff8ee;border-radius:18px}
 .pnm-b .pg-books .pg-bk-cv{border-radius:8px;border:2px solid var(--b-ink)}
+
+/* ===== mode toggle (one page set, fun mode = .pnm-b on body; default basic) ===== */
+body:not(.pnm-b) .b-ticker{display:none}
+.mode-t{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;margin-left:8px;border:1px solid #d9d6cf;border-radius:999px;background:#fff;color:#15131a;font-family:inherit;font-size:13px;font-weight:600;line-height:1;cursor:pointer;white-space:nowrap;transition:transform .2s,border-color .2s,color .2s}
+.mode-t .st{color:#ff6f9c;font-size:15px;line-height:1;display:inline-block;transition:transform .3s}
+.mode-t:hover{border-color:#ff6f9c;color:#c61b2b}
+.mode-t:hover .st{transform:rotate(72deg) scale(1.15)}
+.mode-t:focus-visible{outline:3px solid #2f4fd8;outline-offset:2px}
+.pnm-b .mode-t{background:#ff6f9c;color:#15131a;border:2px solid #15131a;box-shadow:3px 3px 0 #15131a;border-radius:999px;transform:rotate(-2deg);font-weight:700}
+.pnm-b .mode-t .st{color:#ffd43b;-webkit-text-stroke:1px #15131a}
+.pnm-b .mode-t:hover{color:#15131a;transform:rotate(1deg)}
+@media (max-width:560px){.mode-t{padding:0 10px;margin-left:6px}.mode-t .lbl{display:none}}
+@media (prefers-reduced-motion:reduce){.mode-t,.mode-t .st{transition:none}}
