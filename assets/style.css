@@ -591,3 +591,8 @@ body:not(.pnm-b) .bk-img .bk-badge{border-radius:0;background:#111;letter-spacin
 .ct-c .pdf-row{margin:0 0 28px}
 .ct-c .pdf-row .pdf-btn{font-size:13px;padding:8px 12px}
 
+
+/* Paul&Mark wordmark logo (2026-12-10) */
+.brand img.brand-wm{width:auto;height:30px;max-width:none;display:block}
+.ft .brand img.brand-wm{height:28px}
+@media (max-width:520px){.brand img.brand-wm{height:24px}}
