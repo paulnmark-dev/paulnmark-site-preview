@@ -597,3 +597,6 @@ body:not(.pnm-b) .bk-img .bk-badge{border-radius:0;background:#111;letter-spacin
 .ft .brand img.brand-wm{height:28px}
 @media (max-width:680px){.brand img.brand-wm{height:40px}}
 @media (max-width:520px){.brand img.brand-wm{height:24px}}
+
+/* thumb square inside (no clipped decoration), 2026-12-11 */
+.thumb:after{right:18px;top:18px;width:96px;height:96px;border-width:14px}
