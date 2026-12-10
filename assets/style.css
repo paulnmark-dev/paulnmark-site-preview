@@ -590,3 +590,8 @@ body:not(.pnm-b) .bk-img .bk-badge{border-radius:0;background:#111;letter-spacin
 .pnm-b .pdf-strip,.pnm-b .pdf-row{border-color:#15131a}
 .ct-c .pdf-row{margin:0 0 28px}
 .ct-c .pdf-row .pdf-btn{font-size:13px;padding:8px 12px}
+
+/* client logos */
+.logos.lg-img span{background:#111;display:flex;align-items:center;justify-content:center;min-height:96px;padding:20px 16px}
+.logos.lg-img img{display:block;max-width:150px;max-height:44px;width:auto;height:auto}
+.pnm-b .logos.lg-img span{background:var(--b-ink)}
