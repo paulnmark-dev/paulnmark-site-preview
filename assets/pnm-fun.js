@@ -1,4 +1,4 @@
-/* Paul&Mark fun mode + KO/EN switch v1.3 (2026-12-11). One snippet for imweb Header code, en.paulnmark.com and preview.
+/* Paul&Mark fun mode + KO/EN switch v1.4 (2026-12-11). One snippet for imweb Header code, en.paulnmark.com and preview.
    Theme layer only: no letter splitting, no heading font change, no width change. Scope: html.pnm-fun + .pnm-root (whole page on en/preview). */
 (function(){
 if(window.__pnmFunV1)return;window.__pnmFunV1=1;
@@ -30,12 +30,13 @@ var css=[
 '.pnm-fun-dock{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:flex;gap:6px;align-items:center}',
 '.pnm-fun-dock .pnm-fun-t,.pnm-fun-dock .pnm-lang-a{box-shadow:0 4px 14px rgba(0,0,0,.14)}',
 '.pnm-lang-a{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;border:1px solid #e4e1dc;background:#fff;color:#141414!important;font:700 13px/1 Inter,Pretendard,system-ui,sans-serif;text-decoration:none!important;white-space:nowrap}',
-'.pnm-fun-t.flt{position:fixed;left:12px;bottom:12px;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.16)}.pnm-fun-t.cmp{padding:0;width:32px;justify-content:center}.pnm-fun-t.cmp .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
-'@media (max-width:680px){.hd-r .pnm-fun-t{position:fixed;left:12px;bottom:12px;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.16)}}',
+'.pnm-fun-t.cmp{padding:0;width:32px;justify-content:center}.pnm-fun-t.cmp .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
+'.nav .pnm-fun-t{align-self:flex-start;margin:10px 0 4px}',
+'@media (max-width:680px){.pnm-fun-dock{left:auto;right:10px;bottom:10px}.pnm-fun-dock .pnm-fun-t{padding:0;width:30px;justify-content:center}.pnm-fun-dock .pnm-fun-t .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.pnm-fun-dock .pnm-lang-a{padding:0 9px}}',
 /* theme */
 'html.pnm-fun.pnm-whole body,html.pnm-fun .pnm-root{background:#fff8ee}',
 S+'{--paper:#fff0d9;--line:#f1dcc0}',
-S+'.hd,'+S+'.nav,'+S+'.nav-more-m{background:rgba(255,248,238,.97)}',
+S+'.hd{background:#fff8ee;border-bottom:2px dashed #ff9cbc}'+S+'.nav,'+S+'.nav-more-m{background:#fff8ee}'+S+'.nav a{color:#3a2a5c}'+S+'.nav a.on,'+S+'.nav a:hover{color:#ff4f86}'+S+'.hd .lang{border-color:#5b34d1;border-radius:999px;overflow:hidden}'+S+'.hd .lang a{color:#5b34d1}'+S+'.hd .lang a.on{background:#5b34d1;color:#fff}'+S+'.menu-t{color:#5b34d1}',
 S+'.nav a:hover,'+S+'.nav-more-m a:hover{color:#ff4f86}',
 S+'.hero,'+S+'.page-hd{background-color:#fff0d9;background-image:'+star+','+squig+';background-repeat:no-repeat;background-size:46px 46px,88px 20px;background-position:right 5% top 22px,left 4% bottom 18px}',
 S+'.sec.paper{background-color:#fff0d9;background-image:'+heart+';background-repeat:no-repeat;background-size:34px 31px;background-position:right 4% top 26px}',
@@ -68,7 +69,7 @@ function mount(){
  if(d.querySelector('.pnm-fun-t'))return;
  var slot=d.getElementById('pnm-fun-slot'), hr=d.querySelector('.hd .hd-r');
  if(slot){slot.appendChild(mkBtn())}
- else if(hr){var lg=hr.querySelector('.lang'),hb=mkBtn();hr.insertBefore(hb,lg?lg.nextSibling:hr.firstChild);var w=d.querySelector('.hd .wrap'),tm;var ov=function(){return w&&w.scrollWidth>w.clientWidth+1};var fit=function(){hb.classList.remove('cmp','flt');if(getComputedStyle(hb).position==='fixed')return;if(ov()){hb.classList.add('cmp');if(ov()){hb.classList.remove('cmp');hb.classList.add('flt')}}};fit();window.addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(fit,120)});if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit)}
+ else if(hr){var lg=hr.querySelector('.lang'),hb=mkBtn(),nav=d.querySelector('.hd .nav'),mt=d.querySelector('.hd .menu-t');var w=d.querySelector('.hd .wrap'),tm;var ov=function(){return w&&w.scrollWidth>w.clientWidth+1};var fit=function(){var mob=mt&&getComputedStyle(mt).display!=='none';hb.classList.remove('cmp');if(mob&&nav){if(hb.parentNode!==nav)nav.appendChild(hb);return}if(hb.parentNode!==hr)hr.insertBefore(hb,lg?lg.nextSibling:hr.firstChild);if(ov())hb.classList.add('cmp')};hr.insertBefore(hb,lg?lg.nextSibling:hr.firstChild);fit();window.addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(fit,100)});if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit)}
  else{var dk=d.createElement('div');dk.className='pnm-fun-dock';dk.appendChild(mkBtn());(slot=dk);d.body.appendChild(dk)}
  if(isKO){ /* imweb Korean pages: add EN link */
   var a=d.createElement('a');a.className='pnm-lang-a';a.href=enUrl();a.hreflang='en';a.lang='en';a.textContent='EN';a.title='English';
