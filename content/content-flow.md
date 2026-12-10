@@ -1,7 +1,7 @@
 # 새 폴앤마크 사이트 콘텐츠 흐름(IA) 제안 (2026-12-09)
 
 원칙: 실제로 하는 일(드라이브 자료) 중심. 문장은 최재웅 대표의 실제 말과 공개 기사 인용. 고객명·가격은 공개 동의된 것만.
-브랜드 문장: Bringing learning to life / True Success Makers / People make people grow.
+브랜드 문장: True Success Makers / People make people grow.
 
 ## 메뉴
 인사이트 · 교육 프로그램 · 글로벌 프로그램 · 4MAT 전문가 양성 · POCA 컨설팅 · 스튜디오 · 도서·스토어 · 강사·컨설턴트 · 회사소개 · 뉴스 · 문의
@@ -10,7 +10,7 @@
 ## 페이지별 흐름과 원천 파일
 
 ### 1. 홈
-1) 히어로: Bringing learning to life + 브랜드 문장 2줄
+1) 히어로: True Success Makers + 브랜드 문장
 2) Featured in LONGBLACK (2편) + 기록(인기 노트 1위 캡처) + As seen in
 3) 로고 이야기(창틀) + "직원이 늦잠자면 대표가 모시러 가는 회사" (플래텀 2014)
 4) 숫자 4개: 2007 / 연 700건+ / 320+ 고객사 / 해외 9개 국가·지역 (회사소개서 1번, 현 홈페이지)
