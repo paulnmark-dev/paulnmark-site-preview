@@ -1,4 +1,4 @@
-/* Paul&Mark fun mode + KO/EN switch v1 (2026-12-11). One snippet for imweb Header code, en.paulnmark.com and preview.
+/* Paul&Mark fun mode + KO/EN switch v1.1 (2026-12-11). One snippet for imweb Header code, en.paulnmark.com and preview.
    Theme layer only: no letter splitting, no heading font change, no width change. Scope: html.pnm-fun + .pnm-root (whole page on en/preview). */
 (function(){
 if(window.__pnmFunV1)return;window.__pnmFunV1=1;
@@ -10,9 +10,9 @@ var on=false;try{on=localStorage.getItem(KEY)==='1'}catch(e){}
 /* ---- language map (KO imweb slug <-> en.paulnmark.com file) ---- */
 var EN_BASE='https://en.paulnmark.com/',KO_BASE='https://paulnmark.com/';
 var A={"001":"article-001-global-hr-gallup-manager-engagement.html","002":"article-002-korea-hr-ai-budget-back-to-classroom.html","003":"article-003-k12-finland-essays-back-in-class.html","004":"article-004-global-hr-board-ai-employee-trust.html","005":"article-005-k12-harvard-ai-guidance-by-age.html","006":"article-006-korea-hr-ai-training-starts-with-real-work.html","kedi":"article-kedi-students.html"};
-var K2E={'':'','new-home':'','new-programs':'programs.html','new-instructors':'instructors.html','new-learning-path':'learning-path.html','new-about':'about.html','new-contact':'contact.html','new-insights':'insights.html','new-global':'global.html','new-books':'books.html','aboutus':'about.html','trainer':'instructors.html','contents':'programs.html','contacts':'contact.html','news':'news.html','64':'learning-path.html'};
+var K2E={'':'','new-home':'','new-programs':'programs.html','new-instructors':'instructors.html','new-learning-path':'learning-path.html','new-about':'about.html','new-contact':'contact.html','new-insights':'insights.html','new-global':'about.html#global','new-books':'books.html','aboutus':'about.html','trainer':'instructors.html','contents':'programs.html','contacts':'contact.html','news':'news.html','64':'learning-path.html'};
 for(var k in A)K2E['new-insight-'+k]=A[k];
-var E2K={'':'','index.html':'','programs.html':'new-programs','instructors.html':'new-instructors','learning-path.html':'new-learning-path','about.html':'new-about','contact.html':'new-contact','insights.html':'new-insights','global.html':'new-global','books.html':'new-books','news.html':'news','consulting.html':'','studio.html':''};
+var E2K={'':'','index.html':'','programs.html':'new-programs','instructors.html':'new-instructors','learning-path.html':'new-learning-path','about.html':'new-about','contact.html':'new-contact','insights.html':'new-insights','global.html':'new-about#global','books.html':'new-books','news.html':'news','consulting.html':'','studio.html':''};
 for(var k2 in A)E2K[A[k2]]=(k2==='kedi'?'new-insights':'new-insight-'+k2);
 function seg(){return decodeURIComponent(location.pathname.replace(/\/+$/,'').split('/').pop()||'')}
 function enUrl(){var s=seg();return EN_BASE+(K2E.hasOwnProperty(s)?K2E[s]:'')}  /* shop and other pages -> EN home */
@@ -30,7 +30,6 @@ var css=[
 '.pnm-fun-dock{position:fixed;left:12px;bottom:12px;z-index:2147483000;display:flex;gap:6px;align-items:center}',
 '.pnm-fun-dock .pnm-fun-t,.pnm-fun-dock .pnm-lang-a{box-shadow:0 4px 14px rgba(0,0,0,.14)}',
 '.pnm-lang-a{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;border:1px solid #e4e1dc;background:#fff;color:#141414!important;font:700 13px/1 Inter,Pretendard,system-ui,sans-serif;text-decoration:none!important;white-space:nowrap}',
-'@media (min-width:681px){.hd-r .pnm-fun-t .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.hd-r .pnm-fun-t{padding:0;width:32px;justify-content:center}}',
 '@media (max-width:680px){.hd-r .pnm-fun-t{position:fixed;left:12px;bottom:12px;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.16)}}',
 /* theme */
 'html.pnm-fun.pnm-whole body,html.pnm-fun .pnm-root{background:#fff8ee}',
