@@ -571,3 +571,22 @@ body:not(.pnm-b) .hc-tx .lead{font-size:clamp(18px,1.7vw,24px)}
 /* long source URLs wrap on phones */
 .src li,.src a{overflow-wrap:anywhere;word-break:break-word}
 .nl form{flex-wrap:wrap}.nl form input{min-width:0;flex:1 1 180px}
+
+/* badge beats .bk-img span */
+.bk-img .bk-badge{font-family:var(--sans);font-size:12px;padding:6px 10px;color:#fff;text-align:left;line-height:1}
+body:not(.pnm-b) .bk-img .bk-badge{border-radius:0;background:#111;letter-spacing:.04em}
+.pnm-b .bk-img .bk-badge{color:#15131a}
+
+/* proposal pdf */
+.pdf-line{margin:18px 0 0}
+.pdf-btn{display:inline-flex;align-items:center;gap:8px;border:2px solid #111;color:#111;background:#fff;font-weight:700;font-size:14px;line-height:1.2;padding:9px 14px;text-decoration:none;border-radius:0}
+.pdf-btn::before{content:"PDF";font-size:10px;letter-spacing:.08em;background:#111;color:#fff;padding:3px 5px}
+.pdf-btn:hover{background:#111;color:#fff}.pdf-btn:hover::before{background:#fff;color:#111}
+.pdf-btns{display:flex;flex-wrap:wrap;gap:10px}
+.pdf-strip,.pdf-row{margin-top:28px;border-top:2px solid #111;border-bottom:1px solid #111;padding:18px 0;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.pdf-strip>b,.pdf-row>b{font-size:17px;font-weight:800;color:#111}
+.pdf-row small{flex-basis:100%;color:var(--mute);font-size:13px}
+.pnm-b .pdf-btn{border-radius:999px;border-color:#15131a;background:#fff}
+.pnm-b .pdf-strip,.pnm-b .pdf-row{border-color:#15131a}
+.ct-c .pdf-row{margin:0 0 28px}
+.ct-c .pdf-row .pdf-btn{font-size:13px;padding:8px 12px}
