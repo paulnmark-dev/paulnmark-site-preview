@@ -562,3 +562,8 @@ body:not(.pnm-b) .sol .tags span.key{border-color:#111;color:#111}
 body:not(.pnm-b) .page-hd .wrap{border-bottom:0;padding-bottom:0}
 body:not(.pnm-b) .page-hd .wrap:after{content:"";display:block;height:3px;background:#111;margin-top:40px}
 body:not(.pnm-b) .hc-tx .lead{font-size:clamp(18px,1.7vw,24px)}
+
+/* C안: inquiry button always visible, also on phones */
+@media (max-width:980px){.hd-r .btn.hd-cta{display:inline-flex}}
+@media (max-width:520px){.hd-r .btn.hd-cta{padding:7px 10px;font-size:12.5px}.hd-r .mode-t{padding:0 8px;margin-left:0}.hd .lang a{padding:4px 7px}}
+@media (max-width:600px){body:not(.pnm-b) .hero-c .hc-d{font-size:13.6vw}}
