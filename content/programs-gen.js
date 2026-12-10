@@ -95,7 +95,7 @@ function L(lang,ko,en){return lang==='ko'?ko:(en||ko);}
 
 function navHtml(lang,on){
  var P = lang==='ko'
-  ? [['insights.html','인사이트'],['programs.html','교육 프로그램'],['global.html','글로벌 프로그램'],['learning-path.html','4MAT 러닝 패스'],['consulting.html','POCA 컨설팅'],['studio.html','스튜디오'],['books.html','도서·스토어']]
+  ? [['insights.html','인사이트'],['programs.html','교육 프로그램'],['global.html','글로벌 프로그램'],['learning-path.html','4MAT 전문가 양성'],['consulting.html','POCA 컨설팅'],['studio.html','스튜디오'],['books.html','도서·스토어']]
   : [['insights.html','Insights'],['programs.html','Programs'],['global.html','Global'],['learning-path.html','4MAT Path'],['consulting.html','POCA Consulting'],['studio.html','Studio'],['books.html','Books']];
  var M = lang==='ko'
   ? [['instructors.html','강사·컨설턴트'],['about.html','회사소개'],['news.html','뉴스']]
@@ -185,7 +185,7 @@ function programsMain(lang){
  // diagnostics
  h += '<section class="sec paper pg-area" id="diagnostics"><div class="wrap"><header class="pg-area-hd"><div class="eyebrow">'+L(lang,'진단 도구','Diagnostics')+'</div><h2 class="h2">'+L(lang,'교육은 진단에서 시작합니다','Learning starts with a diagnostic')+'</h2><p class="lead">'+L(lang,'나와 팀, 조직을 먼저 보고 나서 무엇을 배울지 정합니다. 4MAT 진단 코드는 도서에 함께 들어 있어 혼자서도 시작할 수 있습니다.','See yourself, your team and your organisation first, then decide what to learn. 4MAT codes come with our books, so you can start on your own.')+'</p></header>'
    +'<ul class="pg-diag">'+DIAG.map(function(d){return '<li id="c-'+d.id+'"><h3>'+esc(d.n)+'</h3><p>'+esc(ko?d.k:d.e)+'</p>'+(d.link?'<a href="'+d.link+'">'+d.link.replace('https://','')+'</a>':'')+'</li>';}).join('')+'</ul>'
-   +'<div class="cta"><a class="btn ghost" href="books.html">'+L(lang,'진단 코드가 들어 있는 도서','Books with diagnostic codes')+'</a><a class="btn ghost" href="learning-path.html">'+L(lang,'4MAT 러닝 패스','4MAT Learning Path')+'</a></div></div></section>';
+   +'<div class="cta"><a class="btn ghost" href="books.html">'+L(lang,'진단 코드가 들어 있는 도서','Books with diagnostic codes')+'</a><a class="btn ghost" href="learning-path.html">'+L(lang,'4MAT 전문가 양성','4MAT Expert Training')+'</a></div></div></section>';
  // tool workshops
  h += '<section class="sec pg-area" id="tools-ws"><div class="wrap"><header class="pg-area-hd"><div class="eyebrow">'+L(lang,'폴앤마크 교육 도구 워크숍','Workshops with our learning tools')+'</div><h2 class="h2">'+L(lang,'카드 한 장으로 시작하는 대화','Conversations that start with a single card')+'</h2><p class="lead">'+L(lang,'폴앤마크의 교구와 카드로 진행하는 진단과 워크숍입니다. 조직문화, 코칭, 학교 현장 과정과 함께 운영할 수 있고, 교구는 도서·스토어에서 살 수 있습니다.','Diagnostics and workshops run with Paul&Mark cards and tools. They pair with our culture, coaching and school programs, and the tools are available in our store.')+'</p></header>'
    +'<div class="pg-grid">'+TOOLSWS.map(function(c){return card(lang,c);}).join('')+'</div><div class="cta"><a class="btn ghost" href="books.html#tools">'+L(lang,'교구 보기','See the tools')+'</a><a class="btn ghost" href="#culture">'+L(lang,'조직문화 과정','Culture programs')+'</a></div></div></section>';
@@ -234,7 +234,7 @@ function globalMain(lang){
 
 function pathMain(lang){
  var ko=lang==='ko', h='';
- h += '<section class="page-hd"><div class="wrap"><div class="eyebrow">'+L(lang,'4MAT 러닝 패스','4MAT Learning Path')+'</div><h1>'+L(lang,'4MAT 러닝 패스','4MAT Learning Path')+'</h1><p class="lead">'+L(lang,'사람마다 배우는 방식이 다르다는 데서 출발한 4MAT을 나를 이해하는 데서 시작해 다른 사람을 가르치는 데까지 단계별로 배웁니다. 미국 About Learning의 4MAT을 폴앤마크가 한국에서 진행합니다.','Learn 4MAT step by step, from understanding yourself to teaching others. Paul&Mark runs 4MAT in Korea as the partner of About Learning (US).')+'</p></div></section>';
+ h += '<section class="page-hd"><div class="wrap"><div class="eyebrow">'+L(lang,'4MAT 전문가 양성','4MAT Expert Training')+'</div><h1>'+L(lang,'4MAT 전문가 양성','4MAT Expert Training')+'</h1><p class="lead">'+L(lang,'사람마다 배우는 방식이 다르다는 데서 출발한 4MAT을 나를 이해하는 데서 시작해 다른 사람을 가르치는 데까지 단계별로 배웁니다. 미국 About Learning의 4MAT을 폴앤마크가 한국에서 진행합니다.','Learn 4MAT step by step, from understanding yourself to teaching others. Paul&Mark runs 4MAT in Korea as the partner of About Learning (US).')+'</p></div></section>';
  h += '<section class="sec"><div class="wrap"><ol class="lp-steps">'
   +'<li class="lp-step lp-entry"><div class="lp-n">00</div><div><div class="eyebrow">'+L(lang,'입구','Start here')+'</div><h3>'+L(lang,'진단과 도서로 먼저 만나는 4MAT','Meet 4MAT through a diagnostic and a book')+'</h3><p>'+L(lang,'4MAT 관련 도서에는 나의 사고 유형을 보는 LTM 온라인 진단 코드(1회용)가, 『수업의 신』에는 나의 교수 유형을 보는 TSI 코드가 들어 있습니다.','Our 4MAT books include a one-time LTM code for your thinking type; Su-eop-ui Sin includes a TSI code for your teaching style.')+'</p><a class="btn ghost sm" href="books.html">'+L(lang,'도서 보기','See books')+'</a></div></li>'
   +'<li class="lp-step lp-main"><div class="lp-n">01</div><div><div class="eyebrow">'+L(lang,'4MAT 러너 · 매월 개강','4MAT Runner · every month')+'</div><h3>'+L(lang,'4MAT 러너','4MAT Runner')+'</h3><p>'+L(lang,'4시간 동안 4MAT의 네 가지 유형과 사이클을 배우고 내 유형을 해석합니다.','Four hours to learn the four types and the cycle, and interpret your own type.')+'</p>'
@@ -302,7 +302,7 @@ function booksMain(lang){
 var PAGE_META = {
  programs:{ko:['교육 프로그램 | AI·기획력·교수법·리더십·코칭·조직문화 | 폴앤마크','AI, 기획력, 교수법, 리더십, 코칭, 조직문화 여섯 분야와 글로벌 프로그램, 대상별 과정, 진단 도구. 컨셉에서 시작해 4MAT로 설계한 폴앤마크 교육 프로그램.'],en:['Programs | AI, Planning, Teaching, Leadership, Coaching, Culture | Paul&Mark','Six areas (AI, planning, teaching, leadership, coaching, culture) plus global programs, audience tracks and diagnostics, all designed with 4MAT.']},
  global:{ko:['글로벌 프로그램 | 4MAT · MARKETPLACE · Smooth Team · LOVAK | 폴앤마크','미국 About Learning의 4MAT, 테네시 ILS의 MARKETPLACE 경영 시뮬레이션, 핀란드 Smooth Team, 스웨덴 LOVAK. 폴앤마크가 한국에서 진행하는 글로벌 교육 프로그램.'],en:['Global Programs | 4MAT, MARKETPLACE, Smooth Team, LOVAK | Paul&Mark','4MAT (About Learning, US), MARKETPLACE simulation (ILS, Tennessee), Smooth Team (Finland) and LOVAK (Sweden), delivered in Korea by Paul&Mark.']},
- 'learning-path':{ko:['4MAT 러닝 패스 | 러너 · 인터프리터 · 트레이너 | 폴앤마크','매월 개강하는 4MAT 러너(4시간, 온라인 10만원, 오프라인 15만원, 개강 2주 전까지 얼리버드 10만원, 도서와 진단 코드 포함)부터 인터프리터, 트레이너, 어드밴스드 트레이너까지 4MAT을 단계별로 배우는 길.'],en:['4MAT Learning Path | Runner, Interpreter, Trainer | Paul&Mark','From the monthly 4MAT Runner to Interpreter, Trainer and Advanced Trainer: learn 4MAT step by step.']},
+ 'learning-path':{ko:['4MAT 전문가 양성 | 러너 · 인터프리터 · 트레이너 | 폴앤마크','매월 개강하는 4MAT 러너(4시간, 온라인 10만원, 오프라인 15만원, 개강 2주 전까지 얼리버드 10만원, 도서와 진단 코드 포함)부터 인터프리터, 트레이너, 어드밴스드 트레이너까지 4MAT을 단계별로 배우는 길.'],en:['4MAT Expert Training | Runner, Interpreter, Trainer | Paul&Mark','From the monthly 4MAT Runner to Interpreter, Trainer and Advanced Trainer: learn 4MAT step by step.']},
  books:{ko:['도서·스토어 | 4MAT 도서, 넥스트 컬처, 수업의 신, 교구 | 폴앤마크','넥스트 컬처, 수업의 신, 강의력, 4MAT 도서와 마음이발소 대화카드, 피어나다 칭찬카드. 4MAT 도서에는 온라인 진단 코드 포함. 네이버 스마트스토어 구매.'],en:['Books & Store | 4MAT books, Next Culture, learning tools | Paul&Mark','Next Culture, 4MAT books with diagnostic codes, and dialogue cards. Available on our Naver Smart Store.']}
 };
 
