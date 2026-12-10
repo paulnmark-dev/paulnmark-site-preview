@@ -42,6 +42,8 @@ var AREAS = [
 ];
 // Books by Paul&Mark people (verified: yes24 author 295450, ridibooks author 27421, chhouse 강의력 listing, paulnmark.com/trainer_paul, millie 기획의 정석)
 var SS='https://smartstore.naver.com/paulnmark/products/';
+var PDFN={ai:['AI','AI'],plan:['기획력','Planning'],teach:['교수법','Teaching'],lead:['리더십','Leadership'],coach:['코칭','Coaching'],culture:['조직문화','Culture']};
+var PDFLINE=function(lang,id){var n=PDFN[id];if(!n)return '';return '<p class="pdf-line"><a class="pdf-btn" href="https://paulnmark-dev.github.io/paulnmark-site-preview/assets/proposals/paulnmark-proposal-'+id+'.pdf" target="_blank" rel="noopener" download>'+(lang==='ko'?n[0]+' 기본 제안서 받기 (PDF)':n[1]+' proposal (PDF, Korean)')+'</a></p>';};
 var PICBOOK=function(lang){return lang==="ko"?"<section class=\"sec bk-group\" id=\"picture\"><div class=\"wrap\"><div class=\"sec-h\"><div><div class=\"eyebrow\">그림책·동화</div><h2 class=\"h2\">아이들을 위해 쓴 책</h2></div></div><div class=\"bk-grid au-grid\"><article class=\"bk au\"><div class=\"bk-img\"><span class=\"bk-badge\">품절</span><img loading=\"lazy\" decoding=\"async\" width=\"400\" height=\"400\" src=\"../assets/books/choco.svg\" alt=\"『안녕, 초코』 제목 이미지\"></div><p class=\"au-tag\">그림책</p><h3>『안녕, 초코』</h3><p>최재웅·강성일 글 · 이보람 그림 · 폴앤마크 · 2021 · 품절</p><p>양장 그림책, 부록 「초코를 부탁해」</p><a class=\"btn sm ghost\" href=\"https://www.yes24.com/product/goods/104473618\" target=\"_blank\" rel=\"noopener\">책 정보 보기</a></article></div></div></section>":"<section class=\"sec bk-group\" id=\"picture\"><div class=\"wrap\"><div class=\"sec-h\"><div><div class=\"eyebrow\">Picture books</div><h2 class=\"h2\">A book for children</h2></div></div><div class=\"bk-grid au-grid\"><article class=\"bk au\"><div class=\"bk-img\"><span class=\"bk-badge\">Out of print</span><img loading=\"lazy\" decoding=\"async\" width=\"400\" height=\"400\" src=\"../assets/books/choco.svg\" alt=\"Hello, Choco title image\"></div><p class=\"au-tag\">Picture book</p><h3>Hello, Choco (picture book, in Korean)</h3><p>Text by Jaewoong Choi and Kang Seong-il · illustrated by Lee Bo-ram · Paul&amp;Mark · 2021 · out of print</p><p>Hardcover picture book with the insert “Please Take Care of Choco”</p><a class=\"btn sm ghost\" href=\"https://www.yes24.com/product/goods/104473618\" target=\"_blank\" rel=\"noopener\">Book details</a></article></div></div></section>";};
 var ABOOKS = {
  gangui:{k:'강의력: 비전을 실현하는 힘',e:'Lecture Power (Gang-ui-ryeok): The Power to Realize a Vision',ak:'최재웅 지음 · 엔트리 2013 · 폴앤마크 재출간',ae:'By Jaewoong Choi · Entry, 2013 · reissued by Paul&Mark · in Korean',url:SS+'9916153830',own:1},
@@ -169,7 +171,7 @@ function programsMain(lang){
  AREAS.forEach(function(a,ix){
   var list = COURSES.filter(function(c){return c.g===a.id;});
   h += '<section class="sec pg-area'+(ix%2?' paper':'')+'" id="'+a.id+'"><div class="wrap">'
-    +'<header class="pg-area-hd"><div class="eyebrow">'+String(ix+1).padStart(2,'0')+' · '+L(lang,a.ko,a.en)+' · '+list.length+L(lang,'개 과정',' programs')+'</div><h2 class="h2">'+esc(L(lang,a.hk,a.he))+'</h2><p class="lead">'+esc(L(lang,a.pk,a.pe))+'</p></header>'
+    +'<header class="pg-area-hd"><div class="eyebrow">'+String(ix+1).padStart(2,'0')+' · '+L(lang,a.ko,a.en)+' · '+list.length+L(lang,'개 과정',' programs')+'</div><h2 class="h2">'+esc(L(lang,a.hk,a.he))+'</h2><p class="lead">'+esc(L(lang,a.pk,a.pe))+'</p>'+PDFLINE(lang,a.id)+'</header>'
     +areaExtra(lang,a)+booksBlock(lang,a.bk)+'<div class="pg-grid">'+list.map(function(c){return card(lang,c);}).join('')+'</div></div></section>';
  });
  // global
