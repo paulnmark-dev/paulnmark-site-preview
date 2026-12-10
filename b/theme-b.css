@@ -369,3 +369,15 @@ body:not(.pnm-b) .b-ticker{display:none}
 .pnm-b .mode-t:hover{color:#15131a;transform:rotate(1deg)}
 @media (max-width:560px){.mode-t{padding:0 10px;margin-left:6px}.mode-t .lbl{display:none}}
 @media (prefers-reduced-motion:reduce){.mode-t,.mode-t .st{transition:none}}
+
+/* C안 hero/contact parts inside 귀여움 모드 */
+.pnm-b .hero-c .hc-top{max-width:780px}
+.pnm-b .hero-c .hc-ko{border:0;color:var(--b-ink)}
+.pnm-b .hero-c .hc-tx .lead{color:#fff;font-weight:600}
+.pnm-b .hero-c .trio li{color:var(--b-sun)}
+.pnm-b .hc-ph{border:3px solid var(--b-ink);box-shadow:10px 10px 0 var(--b-ink);border-radius:24px;transform:rotate(-1.5deg)}
+.pnm-b .hc-stats{border-top:0}
+.pnm-b .ct-box{border:3px solid var(--b-ink);border-radius:24px;background:#fff;box-shadow:8px 8px 0 var(--b-violet)}
+.pnm-b .ct-fields li{border:2px dashed var(--b-ink);border-radius:14px}
+.pnm-b .ct-ph img{border:3px solid var(--b-ink);border-radius:18px}
+@media (prefers-reduced-motion: reduce){.pnm-b .hc-ph{transform:none}}
