@@ -166,10 +166,9 @@ html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .manifesto .wrap::after{
 html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .manifesto{padding-top:84px!important}
 html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .hc-d{font-size:clamp(52px,15vw,72px)!important}
 }
-/* ===== article pages: brush-pen (marker) titles + subheadings, fun mode only (2026-12-11, 형 OK). Body text stays calm. ===== */
-html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .art-hd h1,html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) article .art-hd h1{font-family:'Permanent Marker','East Sea Dokdo',cursive!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:#111111!important;font-size:clamp(32px,4.6vw,56px)!important;line-height:1.18!important;overflow-wrap:break-word;hyphens:manual;max-width:100%}
-html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .art-body h2,html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .art-body h3{font-family:'Permanent Marker','East Sea Dokdo',cursive!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;color:#111111!important;line-height:1.25!important;overflow-wrap:break-word}
-html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .art-body h2{font-size:clamp(24px,2.8vw,32px)!important}
-html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .art-body h3{font-size:clamp(20px,2.2vw,24px)!important}
-html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .art-hd h1 .ins-shape{font-family:inherit}
-@media (max-width:600px){html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .art-hd h1{font-size:clamp(28px,8.4vw,36px)!important}html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .art-body h2{font-size:24px!important}}
+/* ===== article pages: brush/marker titles (2026-12-11) ; body text unchanged. Same rules as KO (fun-v3-ko.css) ===== */
+html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .art-hd h1,html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .art-body>h2,html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .art-body>h3{font-family:'Permanent Marker','East Sea Dokdo',cursive!important;font-weight:400!important;letter-spacing:0!important;text-transform:none;color:#111111!important;word-break:keep-all;overflow-wrap:anywhere}
+html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .art-hd h1{font-size:clamp(46px,6vw,76px)!important;line-height:1.12!important}
+html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .art-body>h2{font-size:clamp(34px,4.2vw,46px)!important;line-height:1.2!important}
+html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .art-body>h3{font-size:clamp(28px,3.2vw,36px)!important;line-height:1.25!important}
+@media (max-width:640px){html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .art-hd h1{font-size:clamp(38px,11vw,48px)!important}html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .art-body>h2{font-size:clamp(30px,8.6vw,38px)!important}}
