@@ -315,7 +315,7 @@ var DIAG = [
 var BRAND = [
 {id:'br-ws', c:'브랜드 철학을 사람의 언어와 교육으로 옮긴다', ce:'Translating brand philosophy into people\'s language and learning', n:'브랜드 기획 워크숍 · Brand Alignment', ne:'Brand Planning Workshop · Brand Alignment', old:'드라이브 제안서 · 출강 이력', src:'', drive:'브랜드 기획 워크숍', t:'브랜드·마케팅 조직', te:'Brand and marketing teams', f:'워크숍, 컨설팅', fe:'Workshop, consulting', refs:'SIDIZ Brand Alignment 워크숍, FURSYS 퍼플식스 브랜딩 워크숍, FURSYS 시디즈 배움 컨퍼런스'},
 {id:'br-sales', c:'브랜드를 고객 앞에서 말하는 사람들', ce:'People who speak for the brand in front of customers', n:'브랜드 영업·스토어 교육', ne:'Brand Sales & Store Training', old:'출강 이력', src:'', t:'스토어 컨설턴트, 영업 담당', te:'Store consultants, sales staff', f:'교육 프로그램', fe:'Training program', refs:'데스커 스토어 컨설턴트 교육 프로그램'},
-{id:'br-video', c:'사내 영상팀이 브랜드 이야기를 콘텐츠로 만든다', ce:'Our in-house video team turns brand stories into content', n:'미디어팀 영상 콘텐츠 제작', ne:'Video Content Production', old:'드라이브 제안서', src:'', drive:'미디어팀_영상콘텐츠제작', t:'브랜드, 기관', te:'Brands, institutions', f:'기획, 촬영, 편집, 채널 운영', fe:'Planning, filming, editing, channel operation', link:'studio.html'},
+{id:'br-video', c:'사내 영상팀이 브랜드 이야기를 콘텐츠로 만든다', ce:'The Paul&Mark media marketing team turns brand stories into content', n:'미디어팀 영상 콘텐츠 제작', ne:'Video Content Production', old:'드라이브 제안서', src:'', drive:'미디어팀_영상콘텐츠제작', t:'브랜드, 기관', te:'Brands, institutions', f:'기획, 촬영, 편집, 채널 운영', fe:'Planning, filming, editing, channel operation', link:'studio.html'},
 {id:'br-self', c:'한 사람의 이야기를 브랜드로', ce:'Turning one person\'s story into a brand', n:'셀프 브랜딩 · 퍼스널 브랜딩 채널', ne:'Self Branding & Personal Brand Channels', old:'드라이브 제안서', src:'', drive:'셀프브랜딩', t:'리더, 전문가, 강사', te:'Leaders, experts, instructors', f:'교육, 채널 운영', fe:'Training, channel operation', link:'studio.html'}
 ];
 
