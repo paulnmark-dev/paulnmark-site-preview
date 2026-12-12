@@ -44,7 +44,7 @@ function header(){return '<div class="pv">Preview only · 강사 섭외·견적 
 function footer(){return '<footer class="ft"><div class="wrap">주식회사 폴앤마크 · info@paulnmark.com · 031-718-0199<br>미리보기 시안입니다. 실제 예약이나 결제가 이루어지지 않습니다.</div></footer>';}
 
 /* ===== tabs, contact, submit ===== */
-function itabs(where){return '<div class="itabs'+(where==='quote'?' ch':'')+'" role="tablist" aria-label="문의 방법">'+(where==='quote'?'<button type="button" role="tab" data-mode="ai" aria-controls="p-ai" class="ai"><span class="bdg">바로 확인</span><b>AI 문의</b><span class="d">가능한 강사와 추천 프로그램을 보여드리고, 기본 제안서를 발송합니다.</span></button><button type="button" role="tab" data-mode="staff" aria-controls="p-staff"><b>담당자 문의</b><span class="d">보내주신 내용을 바탕으로 컨설팅 후 제안을 진행합니다.</span></button>':'<button type="button" role="tab" aria-selected="true"><b>AI 문의</b><span>바로 확인</span></button><a role="tab" aria-selected="false" href="'+ROOT+'quote/?mode=staff"><b>담당자 문의</b><span>사람이 직접 답해드려요</span></a>')+'</div>'+(where==='quote'?'<p class="cap">조건을 넣으면 강사별 가능 여부를 바로 알려드려요.</p>':'')+'<p class="tel">직접 통화: <a href="tel:0317180199">031-718-0199</a></p>';}
+function itabs(where){return '<div class="itabs'+(where==='quote'?' ch':'')+'" role="tablist" aria-label="문의 방법">'+(where==='quote'?'<button type="button" role="tab" data-mode="ai" aria-controls="p-ai" class="ai"><span class="bdg">바로 확인</span><b>AI 문의</b><span class="d">가능한 강사와 추천 프로그램을 보여드리고, 기본 제안서를 발송합니다.</span></button><button type="button" role="tab" data-mode="staff" aria-controls="p-staff"><b>일반 문의</b><span class="d">보내주신 내용을 바탕으로 컨설팅 후 제안을 진행합니다.</span></button>':'<button type="button" role="tab" aria-selected="true"><b>AI 문의</b><span>바로 확인</span></button><a role="tab" aria-selected="false" href="'+ROOT+'quote/?mode=staff"><b>일반 문의</b><span>사람이 직접 답해드려요</span></a>')+'</div>'+(where==='quote'?'<p class="cap">조건을 넣으면 강사별 가능 여부를 바로 알려드려요.</p>':'')+'<p class="tel">직접 통화: <a href="tel:0317180199">031-718-0199</a></p>';}
 function leaveHTML(p){return '<div class="leave"><h2>이 조건으로 문의 남기기</h2><p class="note" style="margin-top:2px">연락처를 남기면 지금 조건과 AI 추천 결과가 담당자에게 바로 전달돼요. 맞는 강사가 없어도 담당자가 찾아 드립니다.</p><div class="g2"><div class="fld"><label for="L'+p+'-name">담당자 <i>*</i></label><input class="in" id="L'+p+'-name" data-c="name" autocomplete="name"></div><div class="fld"><label for="L'+p+'-tel">연락처 <i>*</i></label><input class="in" id="L'+p+'-tel" data-c="tel" type="tel" inputmode="tel" autocomplete="tel"></div></div><div class="g2"><div class="fld"><label for="L'+p+'-org">기관</label><input class="in" id="L'+p+'-org" data-c="org" autocomplete="organization"></div><div class="fld"><label for="L'+p+'-email">이메일 <small style="display:inline;color:var(--mute)">(제안서 받을 주소)</small></label><input class="in" id="L'+p+'-email" data-c="email" type="email" autocomplete="email"></div></div><p class="fyi">결과와 문의 내용은 폴앤마크 담당자에게도 전달됩니다.</p><label class="ck"><input type="checkbox" data-c="ok" id="L'+p+'-ok"><span>문의 안내를 위한 개인정보(담당자, 연락처, 기관, 이메일) 수집과 이용에 동의합니다. <i>*</i></span></label><button type="button" class="btn block" id="L'+p+'-send" style="margin-top:10px">이 조건으로 문의 남기기</button><p class="okmsg" id="L'+p+'-st" role="status"></p></div>';}
 function bindLeave(p){var box=$('#leave');if(!box)return;var c=load(KCT,{});$$('[data-c]',box).forEach(function(i){var k=i.getAttribute('data-c');if(k==='ok')i.checked=!!c.ok;else i.value=c[k]||'';i.addEventListener(k==='ok'?'change':'input',function(){var cc=load(KCT,{});cc[k]=k==='ok'?i.checked:i.value;save(KCT,cc);scheduleAuto(p);});});$('#L'+p+'-send').addEventListener('click',function(){sendNow(p,true);});}
 function contactOK(){var c=load(KCT,{});return !!(c.name&&String(c.name).trim()&&c.tel&&String(c.tel).replace(/\D/g,'').length>=9&&c.ok);}
@@ -110,7 +110,7 @@ function renderMain(app){
   h+='<div class="fld"><label for="f-org">기관 유형</label><select class="in" id="f-org" name="org">'+ORGS.map(function(x){return '<option value="'+x[0]+'">'+x[1]+'</option>';}).join('')+'</select></div></details>';
   h+='<div class="go"><a class="btn block" href="#results" id="gobtn">강사 <span id="gocount"></span> 보기</a><a class="btn ghost block" href="'+ROOT+'quote/?mode=ai" style="margin-top:8px">AI에게 바로 물어보기</a></div><p class="note">입력하면 결과가 바로 바뀝니다. 예상 범위이며 정확한 견적은 담당자가 확인 후 보내드립니다. 부가세, 진단·교재·교통비 별도.</p></form>';
   h+='<div class="rcol"><section id="leave">'+leaveHTML('m')+'</section><section id="results" aria-live="polite"></section></div></div></main>'+footer();
-  h+='<div class="mbar"><div class="mp">의뢰함 <b data-n>0</b>명</div><a class="btn ghost sm" href="#leave">문의 남기기</a><a class="btn sm" href="'+ROOT+'quote/?mode=staff">담당자 문의</a></div>';
+  h+='<div class="mbar"><div class="mp">의뢰함 <b data-n>0</b>명</div><a class="btn ghost sm" href="#leave">문의 남기기</a><a class="btn sm" href="'+ROOT+'quote/?mode=staff">일반 문의</a></div>';
   app.innerHTML=h;
   var f=$('#bf');
   f.date.value=brief.date||''; f.org.value=brief.org; f.ppl.value=brief.ppl||''; f.topic.value=brief.topic||'';
@@ -327,14 +327,16 @@ function aiRank(){
 }
 
 function personRow(x,rank){
-  var b=LV[x.lv]||['b-info',2];
-  var ph=x.type==='pm'?(x.ins.photo?'<img src="'+esc(x.ins.photo)+'" alt="" loading="lazy">':'<span class="ph0"></span>'):'<img src="'+ytThumb(x.s.video)+'" alt="" loading="lazy" class="sebimg">';
-  var role=x.type==='pm'?(x.ins.role||''):(x.s.role||'');
-  var h='<article class="rk'+(rank?' r'+rank:'')+'">'+(rank?'<span class="rkn">'+rank+'순위</span>':'')+'<div class="rkt">'+ph+'<div><b>'+esc(x.name)+'</b><span class="pool">'+(x.type==='pm'?'폴앤마크 강사':'세바시 특강 연사')+(role?' · '+esc(role):'')+'</span><span class="badge '+b[0]+'">'+esc(x.lv)+'</span>'+(x.type==='pm'?staffBadge(x.ins):'')+'</div></div>';
-  if(x.why&&x.why.length) h+='<p class="whyh">추천 이유</p><ul class="why">'+x.why.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul>';
-  if(x.chk&&x.chk.length) h+='<ul class="chk">'+x.chk.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul>';
-  if(x.type==='pm') h+='<div class="rka"><button type="button" class="btn sm" data-addn="'+esc(x.name)+'">의뢰함에 담기</button></div>';
-  else h+='<div class="rka"><a class="btn ghost sm" href="https://www.youtube.com/watch?v='+esc(x.s.video)+'" target="_blank" rel="noopener">세바시 강연 보기</a><button type="button" class="btn sm" data-addn="'+esc(x.name)+'" data-seb="1">의뢰함에 담기</button></div>';
+  var b=LV[x.lv]||['b-info',2], pm=x.type==='pm';
+  var ph=pm?(x.ins.photo?'<img src="'+esc(x.ins.photo)+'" alt="" loading="lazy">':'<span class="ph0">'+esc(x.name.charAt(0))+'</span>'):'<span class="ph0">'+esc(x.name.charAt(0))+'</span>';
+  var role=pm?(x.ins.role||''):(x.s.role||'');
+  var v=pm?((x.ins.videos||[])[0]||null):{id:x.s.video,title:'세바시 강연: '+x.s.talk};
+  var h='<article class="rk'+(rank?' r'+rank:'')+'">'+'<div class="rkt">'+ph+'<div class="rkm"><div class="rkn1">'+(rank?'<span class="rkn">'+rank+'</span>':'')+'<b>'+esc(x.name)+'</b>'+(pm?staffBadge(x.ins):'<span class="badge b-pt">세바시</span>')+'</div><span class="badge '+b[0]+'">'+esc(x.lv)+'</span></div></div>';
+  if(x.why&&x.why.length) h+='<ul class="why">'+x.why.slice(0,3).map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul>';
+  if(v&&v.id) h+='<a class="rkv" href="https://www.youtube.com/watch?v='+esc(v.id)+'" target="_blank" rel="noopener" aria-label="영상 보기: '+esc(v.title||x.name)+'"><img src="'+ytThumb(v.id)+'" alt="" loading="lazy">'+PLAY+'<span>'+esc(v.title||'')+'</span></a>';
+  var more=[(pm?'폴앤마크 강사':'세바시 특강 연사')+(role?' · '+role:'')].concat(x.chk||[]);
+  h+='<details class="rkd"><summary>자세히</summary><ul class="chk">'+more.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul></details>';
+  h+='<div class="rka">'+(EMB?'<button type="button" class="btn sm" data-pick="'+esc(x.name)+'">이 강사로 문의</button>':'<button type="button" class="btn sm" data-addn="'+esc(x.name)+'"'+(pm?'':' data-seb="1"')+'>의뢰함에 담기</button>')+'</div>';
   return h+'</article>';
 }
 function aiFormHTML(){
@@ -367,13 +369,14 @@ function drawAI(){
   h+='<div class="pdfb"><h3>기본 제안서</h3><p>입력하신 이메일로 기본 제안서를 보내드립니다.'+(PD.length?'':' 분야를 고르면 맞는 제안서만 골라 드려요.')+'</p><div class="pdfl">'+pdl.map(function(k){return '<a class="btn ghost sm" href="'+esc(C.pdf[k][1])+'" target="_blank" rel="noopener" download>'+esc(PD.length?C.pdf[k][0]:(catById(k)?catById(k).label:k)+' 제안서')+' PDF</a>';}).join('')+'</div></div>';
   LASTREC.pdf=PD.map(function(k){return C.pdf[k][0]+' ('+C.pdf[k][1]+')';}).join('\n');
   LASTREC.sig=SG.slice(0,4).map(function(k){return C.sigs[k].name;}).join(', ');
-  h+='<button type="button" class="btn block" id="toStaff" style="margin-top:12px">이 추천으로 담당자 문의하기</button>';
+  h+='<button type="button" class="btn block" id="toStaff" style="margin-top:12px">이 추천으로 일반 문의하기</button>';
   h+='<details class="tgrp"><summary>다른 폴앤마크 강사 '+R.others.length+'명 상태 보기</summary><div class="rkl">'+R.others.map(function(x){return personRow(x,0);}).join('')+'</div></details>';
   if(R.seb.length) h+='<details class="tgrp"><summary>세바시 특강 연사 '+R.seb.length+'명 보기 <small>섭외 확인 필요</small></summary><p class="note">세바시 연사 섭외는 폴앤마크가 세바시와 확인 후 회신합니다. 출처: 세바시 유튜브 채널 강연 제목.</p><div class="rkl">'+R.seb.map(function(x){return personRow(x,0);}).join('')+'</div></details>';
   el.innerHTML=h;
   LASTREC.q=(R.top.length?R.top.map(function(x,i){return (i+1)+'순위 '+x.name+' ('+x.lv+'): '+(x.why||[]).concat(x.chk||[]).join(' / ');}).join('\n'):'맞는 강사 없음, 담당자 추천 필요')+(LASTREC.sig?'\n추천 프로그램: '+LASTREC.sig:''); scheduleAuto('q'); updSticky();
   $$('[data-setc]',el).forEach(function(b){b.addEventListener('click',function(){ai.course=b.getAttribute('data-setc');save(KA,ai);var fc=$('#a-course');if(fc)fc.value=ai.course;drawAI();});});
   $$('[data-addn]',el).forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-addn'),c=cart();if(!c.some(function(x){return x.name===n;})){c.push({name:n,video:false,seb:!!b.getAttribute('data-seb')});setCart(c);}b.textContent='의뢰함에 담김';b.setAttribute('aria-pressed','true');toast(n+' 님을 의뢰함에 담았어요');});});
+  $$('[data-pick]',el).forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-pick');ai.want=n;save(KA,ai);var w=$('#a-want');if(w)w.value=n;drawAI();toast(n+' 님을 희망 강사로 넣었어요. 연락처를 남기면 접수돼요');var lv=$('#leave');if(lv){var y=lv.getBoundingClientRect().top+window.pageYOffset-(headerBottom()+16);window.scrollTo(0,Math.max(0,y));}});});
   $('#toStaff').addEventListener('click',function(){var c=cart();R.top.forEach(function(x){if(!c.some(function(y){return y.name===x.name;}))c.push({name:x.name,video:false,seb:x.type==='seb'});});setCart(c);save('pnm-ai-last',{q:q.join(' · '),top:R.top.map(function(x,i){return (i+1)+'순위 '+x.name+' ('+x.lv+'): '+(x.why||[]).concat(x.chk||[]).join(' / ');})});setMode('staff');drawQ();var m=$('#q-msg');if(m&&!m.value)m.value='AI 추천 결과로 문의합니다.\n'+q.join(' · ');if(EMB)EMB.scrollIntoView({block:'start'});else window.scrollTo(0,0);});
 }
 function bindAI(){
@@ -416,10 +419,10 @@ function renderQuote(app){
   var m0=EMB?(EMB.getAttribute('data-mode')||'ai'):new URLSearchParams(location.search).get('mode'); mode=m0==='staff'?'staff':(m0==='ai'?'ai':(cart().length?'staff':'ai'));
   var h=(EMB?'<div class="emb">':header()+'<main class="wrap"><div class="qhead"><div class="eyebrow">문의</div><h1>어떻게 문의할까요?</h1></div>')+itabs('quote')+'';
   h+='<section id="p-ai" role="tabpanel" class="aiw"><div class="lcol">'+aiFormHTML()+'<section id="leave">'+leaveHTML('q')+'</section></div><div class="rcol"><div id="airesult" aria-live="polite"></div></div></section>';
-  if(EMB){h+='<section id="p-staff" role="tabpanel" hidden><div class="panel staffx"><h2>담당자 문의</h2><p>사람이 직접 답해드려요. 아래 문의 양식을 작성해 주세요.</p><p class="tel">직접 통화: <a href="tel:0317180199">031-718-0199</a></p><button type="button" class="btn" id="toForm">문의 양식으로 가기</button></div></section></div>';}
+  if(EMB){h+='<section id="p-staff" role="tabpanel" hidden><div class="panel staffx"><h2>일반 문의</h2><p>사람이 직접 답해드려요. 아래 문의 양식을 작성해 주세요.</p><p class="tel">직접 통화: <a href="tel:0317180199">031-718-0199</a></p><button type="button" class="btn" id="toForm">문의 양식으로 가기</button></div></section></div>';}
   else {
   h+='<section id="p-staff" role="tabpanel" hidden><div class="qwrap"><div><h2 class="h2s">의뢰함</h2><div id="ctx"></div><div id="ql"></div><p style="margin-top:10px"><a class="btn ghost sm" href="'+ROOT+'#results">강사 더 보기</a></p><p class="note">부가세 별도, 진단·교재·교통비 별도. 예상 범위이며 정확한 견적은 담당자가 확인 후 보내드립니다.</p></div>';
-  h+='<form class="panel f" id="qf" novalidate><h2>담당자 문의</h2><p class="note" style="margin-top:0">사람이 직접 읽고 답해드려요.</p>'+
+  h+='<form class="panel f" id="qf" novalidate><h2>일반 문의</h2><p class="note" style="margin-top:0">사람이 직접 읽고 답해드려요.</p>'+
   '<div class="fld"><label for="q-org">기관 <i>*</i></label><input class="in" id="q-org" name="org" autocomplete="organization" required></div>'+
   '<div class="fld"><label for="q-name">담당자 <i>*</i></label><input class="in" id="q-name" name="name" autocomplete="name" required></div>'+
   '<div class="fld"><label for="q-tel">연락처 <i>*</i></label><input class="in" id="q-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" required></div>'+
@@ -439,7 +442,7 @@ function renderQuote(app){
     if(!$('#q-ok').checked){err.textContent='개인정보 수집과 이용에 동의해 주세요.';return;}
     err.textContent='';
     var last=load('pnm-ai-last',null), sig=brief.sig&&C.sigs[brief.sig];
-    var p={type:'담당자 문의',org:v.org,name:v.name,tel:v.tel,email:v.email,course:((sig?sig.name+' / ':'')+(brief.topic||'')+(topics().length?' #'+topics().map(topicLabel).join(' #'):'')).trim(),kind:lab(FMTS,F()),budget:budgetText(brief),ppl:brief.ppl,date:brief.date,region:'',want:c.map(function(x){return x.name+(x.seb?' (세바시)':'')+(x.video?' (영상 요청)':'');}).join(', '),rec:last?last.q+'\n'+last.top.join('\n'):'',msg:v.msg+(load(KD,false)?'\n[AI 커리큘럼 초안 함께 검토 요청]':'')};
+    var p={type:'일반 문의',org:v.org,name:v.name,tel:v.tel,email:v.email,course:((sig?sig.name+' / ':'')+(brief.topic||'')+(topics().length?' #'+topics().map(topicLabel).join(' #'):'')).trim(),kind:lab(FMTS,F()),budget:budgetText(brief),ppl:brief.ppl,date:brief.date,region:'',want:c.map(function(x){return x.name+(x.seb?' (세바시)':'')+(x.video?' (영상 요청)':'');}).join(', '),rec:last?last.q+'\n'+last.top.join('\n'):'',msg:v.msg+(load(KD,false)?'\n[AI 커리큘럼 초안 함께 검토 요청]':'')};
     var btn=f.querySelector('button[type=submit]');btn.disabled=true;
     submitForm(p).then(function(ok){btn.disabled=false;$('#qok').innerHTML=ok?'<b>담당자에게 전달됐어요.</b> 영업일 기준 1~2일 안에 연락드립니다.':'전송이 안 됐어요. <a href="tel:0317180199">031-718-0199</a>로 전화 주세요.';});
   });
