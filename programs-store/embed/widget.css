@@ -1,4 +1,4 @@
-/* Paul&Mark AI 문의 위젯 v15 (미리보기). 모든 규칙은 #pnm-ai-inquiry.pnm-w 안에서만 적용 */
+/* Paul&Mark AI 문의 위젯 v16 (미리보기). 모든 규칙은 #pnm-ai-inquiry.pnm-w 안에서만 적용 */
 #pnm-ai-inquiry.pnm-w{--red:#c61b2b;--red-dk:#9e1422;--ink:#141414;--ink2:#3a3a3a;--mute:#6b6b6b;--line:#e4e1dc;--paper:#faf8f4;--ok:#1f7a45;--okbg:#e8f5ec;--warn:#9a5b00;--warnbg:#fdf2dc;--no:#8a8a8a;--nobg:#f1f1f1;--info:#2b5c9e;--infobg:#e8f0fb;--serif:"Fraunces","Noto Serif KR",Georgia,serif;--sans:"Pretendard","Inter","Noto Sans KR",system-ui,sans-serif}
 #pnm-ai-inquiry.pnm-w,#pnm-ai-inquiry.pnm-w *{box-sizing:border-box;margin:0;padding:0}
 #pnm-ai-inquiry.pnm-w{-webkit-text-size-adjust:100%;scroll-padding-top:72px;scroll-padding-bottom:90px}
