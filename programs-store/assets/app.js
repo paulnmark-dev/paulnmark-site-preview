@@ -59,7 +59,7 @@ function sigHTML(){
   var h='<section class="sig" aria-labelledby="sig-h"><div class="wrap"><div class="sig-top"><span class="sbadge">SIGNATURE</span><h1 id="sig-h">폴앤마크 시그니처 프로그램</h1><p>분야를 누르면 그 프로그램을 하는 강사를 바로 보여 드려요.</p></div><div class="tiles">';
   (C.cats||[]).forEach(function(c){
     var on=brief.cat===c.id&&!brief.sig;
-    h+='<article class="tile'+(on?' on':'')+'" style="--c:'+c.color+'"><button type="button" class="tbtn" data-cat="'+c.id+'" aria-pressed="'+(on?'true':'false')+'"><span class="tname">'+esc(c.label)+'</span></button><p class="tline">'+esc(c.line)+'</p><div class="tmeta">'+(c.count?'<span>'+c.count+'개 과정</span>':'')+(C.pdf&&C.pdf[c.id]?'<a href="'+esc(C.pdf[c.id][1])+'" target="_blank" rel="noopener">제안서</a>':'')+'</div><div class="tsigs">'+c.sigs.map(function(s){var g=C.sigs[s];var son=brief.sig===s;return '<button type="button" data-sig="'+s+'" aria-pressed="'+(son?'true':'false')+'">'+esc(g.name)+'</button>';}).join('')+'</div></article>';
+    h+='<article class="tile'+(on?' on':'')+'" style="--c:'+c.color+'"><button type="button" class="tbtn" data-cat="'+c.id+'" aria-pressed="'+(on?'true':'false')+'"><span class="tname">'+esc(c.label)+'</span></button><p class="tline">'+esc(c.line)+'</p><div class="tmeta">'+(c.count?'<span>'+c.count+'개 과정</span>':'')+(C.pdf&&C.pdf[c.id]?'<a href="'+esc(C.pdf[c.id][1])+'" target="_blank" rel="noopener">제안서</a>':'')+'</div><div class="tsigs">'+c.sigs.map(function(s){var g=C.sigs[s];var son=brief.sig===s;return '<button type="button" data-sig="'+s+'" aria-pressed="'+(son?'true':'false')+'">'+esc(g.name)+'</button>';}).join('')+'</div>'+(c.note?'<p class="tnote">'+esc(c.note)+'</p>':'')+'</article>';
   });
   return h+'</div></div></section>';
 }
