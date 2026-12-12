@@ -200,12 +200,13 @@ textarea.in{min-height:84px;resize:vertical}
 .rec p{font-size:14px;color:var(--ink2);max-width:460px}
 .qhead{padding:22px 0 8px}
 .qhead h1{font-family:var(--serif);font-size:28px;margin-top:4px}
-.mtabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 18px}
-.mtabs button{text-align:left;min-height:84px;padding:12px;border:2px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;display:grid;gap:4px;align-content:start}
-.mtabs b{font-size:16px;line-height:1.3}
-.mtabs span{font-size:12.5px;color:var(--mute);line-height:1.4}
-.mtabs button[aria-selected=true]{border-color:var(--ink);background:var(--ink);color:#fff}
-.mtabs button[aria-selected=true] span{color:#ddd}
+.itabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 18px}
+.itabs a{display:grid}
+.itabs button,.itabs a{text-align:left;min-height:84px;padding:12px;border:2px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;display:grid;gap:4px;align-content:start}
+.itabs b{font-size:16px;line-height:1.3}
+.itabs span{font-size:12.5px;color:var(--mute);line-height:1.4}
+.itabs [aria-selected=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.itabs [aria-selected=true] span{color:#ddd}
 .aiw{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding-bottom:60px}
 .aiw>*{min-width:0}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -235,8 +236,30 @@ textarea.in{min-height:84px;resize:vertical}
 .rka{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .rkl .rk{margin-top:8px}
 .h2s{font-size:18px;margin-bottom:8px}
-@media (min-width:1000px){.tiles{grid-template-columns:repeat(3,1fr);gap:14px}.tile{padding:18px 18px 16px}.tname{font-size:46px}.tline{font-size:14.5px}.sig-top h1{font-size:42px}.aiw{grid-template-columns:420px minmax(0,1fr);gap:36px}.aiw .aif{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}.mtabs{max-width:760px}}
+@media (min-width:1000px){.tiles{grid-template-columns:repeat(3,1fr);gap:14px}.tile{padding:18px 18px 16px}.tname{font-size:46px}.tline{font-size:14.5px}.sig-top h1{font-size:42px}.aiw{grid-template-columns:420px minmax(0,1fr);gap:36px}.aiw .aif{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}.itabs{max-width:760px}}
 @media (max-width:360px){.tname{font-size:27px}}
+.itabs{margin:0 0 6px}
+#bf .itabs{margin-top:0}
+.itabs a{color:inherit}
+.tel{font-size:13.5px;color:var(--ink2);margin:0 0 12px}
+.tel a{font-weight:800;color:var(--red);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:40px}
+.ph2{font-size:15px!important;font-weight:700;color:var(--ink2)}
+.bchips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bchips button{min-height:46px;padding:8px 6px;border:1.5px solid #cfcac2;border-radius:6px;background:#fff;font-weight:700;font-size:14.5px;cursor:pointer;line-height:1.25}
+.bchips button[aria-checked=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.rcol{min-width:0}
+.leave{border:2px solid var(--ink);border-radius:8px;padding:16px;background:#fff;margin-bottom:18px}
+.leave h2{font-size:18px}
+.leave .fld label i,.leave .ck i{color:var(--red);font-style:normal}
+.okmsg{font-size:14px;margin-top:10px;min-height:20px;color:var(--ink2)}
+.okmsg b{color:var(--ok)}
+.okmsg a{color:var(--red);font-weight:800}
+.vids.one .vbox{flex:0 0 100%;max-width:none}
+.vids.in{padding:4px 0 8px}
+.vids.in .vbox{flex-basis:70%}
+.cth{margin-top:14px!important}
+#p-ai .rcol #leave{margin-top:16px}
+@media (min-width:1000px){.bchips{grid-template-columns:repeat(3,1fr)}.vids.one .vbox{flex-basis:100%}}
 /* V5 END */
 @media (min-width:640px){.seg{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:1fr 1fr}.rel{grid-template-columns:1fr 1fr}}
 @media (min-width:1000px){
@@ -251,17 +274,3 @@ textarea.in{min-height:84px;resize:vertical}
 }
 @media (max-width:420px){.hd nav{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-
-/* nowrap labels on desktop + Korean keep-all (2026-12-12) */
-html[lang="ko"] body,#app{word-break:keep-all;overflow-wrap:anywhere}
-@media (min-width:769px){
- .btn,.tchips button,.badge,.sbadge,.seg label,.tname,.tmeta,.lab,.kind,.ftags span{white-space:nowrap}
- .ic{container-type:inline-size}
- .acts .btn{min-width:0;padding-left:10px;padding-right:10px}
-}
-@media (min-width:769px) and (max-width:1280px){
- .acts .btn{font-size:13px;gap:4px}
- .tchips button{font-size:12.5px;padding:6px 10px}
- .seg label{font-size:13px}
-}
-@container (max-width:330px){ .acts{grid-template-columns:1fr} }
