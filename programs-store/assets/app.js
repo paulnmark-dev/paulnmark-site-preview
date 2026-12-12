@@ -51,7 +51,7 @@ function contactOK(){var c=load(KCT,{});return !!(c.name&&String(c.name).trim()&
 var LASTREC={m:'',q:'',pdf:'',sig:''};
 function payload(p){var c=load(KCT,{});
   if(p==='m'){var sig=brief.sig&&C.sigs[brief.sig];return {type:'AI 문의 (강사 찾기)',org:c.org,name:c.name,tel:c.tel,email:c.email,course:((sig?sig.name+' / ':'')+(brief.topic||'')+(topics().length?' #'+topics().map(topicLabel).join(' #'):'')).trim(),kind:lab(FMTS,F()),budget:budgetText(brief),ppl:brief.ppl,date:brief.date,region:'',want:'',rec:LASTREC.m,msg:'기관 유형: '+lab(ORGS,brief.org)};}
-  var s=ai.course&&C.sigs[ai.course];return {type:'AI 문의',org:c.org,name:c.name,tel:c.tel,email:c.email,course:(s?s.name:'')+(ai.free?(s?' / ':'')+ai.free:''),kind:ai.len==='long'?'장기 (여러 회차·연간 과정·컨설팅)':(ai.kind==='talk'?'단기 · 특강':'단기 · 강의 '+lab(LFMTS,ai.lfmt)),budget:ai.len==='long'?'':budgetText(ai),ppl:ai.ppl,date:ai.date,region:ai.region,want:ai.want||'상관없음',rec:LASTREC.q,msg:(LASTREC.pdf?'기본 제안서 발송 요청 (이메일로):\n'+LASTREC.pdf:'기본 제안서: 분야 미정')};}
+  var s=ai.course&&C.sigs[ai.course];return {type:'AI 문의',org:c.org,name:c.name,tel:c.tel,email:c.email,course:(s?s.name:'')+(ai.free?(s?' / ':'')+ai.free:''),kind:ai.len==='long'?'장기 (여러 회차·연간 과정·컨설팅)':(ai.kind==='talk'?'단기 · 특강':'단기 · 강의 '+lab(LFMTS,ai.lfmt)),budget:ai.len==='long'?'':budgetText(ai),ppl:ai.ppl,date:ai.date,region:ai.region,want:(ai.want||'상관없음')+(ai.cy?' / 강의 경력 '+ai.cy+'년 이상':''),rec:LASTREC.q,msg:(LASTREC.pdf?'기본 제안서 발송 요청 (이메일로):\n'+LASTREC.pdf:'기본 제안서: 분야 미정')};}
 function submitForm(p){var b=new URLSearchParams();Object.keys(ENT).forEach(function(k){if(p[k]!=null&&p[k]!=='')b.append('entry.'+ENT[k],String(p[k]));});return fetch(FORM,{method:'POST',mode:'no-cors',body:b}).then(function(){return true;},function(){return false;});}
 var AUTO={t:null,n:0};
 function scheduleAuto(p){clearTimeout(AUTO.t);if(!contactOK()||!$('#leave'))return;AUTO.t=setTimeout(function(){sendNow(p,false);},4000);}
@@ -146,7 +146,7 @@ function careerHTML(ins){
 }
 function cardHTML(ins,hits){
   var st=status(ins), inCart=cart().filter(function(c){return c.name===ins.name;})[0], np=(ins.conditions||{}).note_public;
-  var h='<article class="ic" data-name="'+esc(ins.name)+'"><div class="top"><div class="ph'+(ins.photo?'':' empty')+'">'+(ins.photo?'<img src="'+esc(ins.photo)+'" alt="'+esc(ins.name)+' 강사" loading="lazy">':esc(ins.name.charAt(0)))+'</div><div class="who"><b>'+esc(ins.name)+'</b>'+(ins.role?'<span class="r">'+esc(ins.role)+'</span>':'')+(ins.tagline?'<span class="t">'+esc(ins.tagline)+'</span>':'')+'<span class="badge '+st[0]+'">'+st[1]+'</span>'+staffBadge(ins)+(np?'<span class="np">"'+esc(np)+'"</span>':'')+'</div></div>';
+  var h='<article class="ic" data-name="'+esc(ins.name)+'"><div class="top"><div class="ph'+(ins.photo?'':' empty')+'">'+(ins.photo?'<img src="'+esc(ins.photo)+'" alt="'+esc(ins.name)+' 강사" loading="lazy">':esc(ins.name.charAt(0)))+'</div><div class="who"><b>'+esc(ins.name)+'</b>'+(ins.role?'<span class="r">'+esc(ins.role)+'</span>':'')+(ins.tagline?'<span class="t">'+esc(ins.tagline)+'</span>':'')+'<span class="badge '+st[0]+'">'+st[1]+'</span>'+staffBadge(ins)+(ins.career_years_band?'<span class="cyt">강의 경력 '+esc(ins.career_years_band)+'</span>':'')+(np?'<span class="np">"'+esc(np)+'"</span>':'')+'</div></div>';
   if(ins.programs&&ins.programs.length) h+='<div class="ftags">'+ins.programs.map(function(p){return '<span class="'+(hits.indexOf(p)>=0?'hit':'')+'">'+esc(p)+'</span>';}).join('')+'</div>';
   if(ins.videos&&ins.videos.length) h+='<div class="vids one">'+vbox(ins.videos[0])+'</div>';
   h+=careerHTML(ins);
@@ -271,7 +271,7 @@ function factReasons(ins,keys,kwRes){var F=factOf(ins),r=[];
   if(F.pub.length)o.push({k:'PUBLIC',t:'공공기관 출강 이력이 있어요',ev:F.pub.slice(0,2).join(', ')});
   if(F.univ.length)o.push({k:'UNIV',t:'대학 강의 이력이 있어요',ev:F.univ.slice(0,2).join(', ')});
   if(F.eng.length)o.push({k:'ENG',t:'영어 강의가 가능해요',ev:F.eng[0]});
-  if(F.years)o.push({k:'YEARS',t:'강의 경력 '+F.years+'년',ev:F.years+'년'});
+  if(ins.career_years_band)o.push({k:'YEARS',t:'강의 경력 '+ins.career_years_band+(/하$/.test(ins.career_years_band)?'예요':'이에요'),ev:ins.career_years_source||''});
   return {main:r,other:o};}
 function aiStatus(ins){
   var f=aiF(), cond=ins.conditions||{}, why=[], chk=[], lv;
@@ -292,12 +292,14 @@ function aiStatus(ins){
 function careerHit(ins,tps){var res=(C.topics||[]).filter(function(t){return tps.indexOf(t.id)>=0;}).map(function(t){return t.kw;});var sig=ai.course&&C.sigs[ai.course];if(sig){var ws=sig.name.replace(/[()]/g,'').split(/\s+/).filter(function(w){return w.length>=2;});if(ws.length)res.push(new RegExp(ws.join('|')));}if(!res.length)return '';var hit='';(ins.careers||[]).some(function(s){return /강의 이력|주요 경력|^경력$/.test(s.title)&&(s.items||[]).some(function(it){if(res.some(function(r){return r.test(it);})){hit=it;return true;}return false;});});return hit;}
 function aiKeys(tps){var m={'4mat':['4mat'],ttt:['teach','4mat'],sim:['sim'],dt:['dt'],teamlead:['lead'],viking:['lead'],act:['act','coach'],orgc:['culture'],onboard:['culture','team']};var k=(ai.course&&m[ai.course]?m[ai.course]:[]).concat(tps||[]);var f=ai.free||'';if(/팀빌딩|레크리에이션/.test(f))k.push('team');if(/상담|심리/.test(f))k.push('counsel');if(/시뮬레이션|마켓플레이스|Marketplace/i.test(f))k.push('sim');return k;}
 function aiKws(tps){var res=(C.topics||[]).filter(function(t){return (tps||[]).indexOf(t.id)>=0;}).map(function(t){return t.kw;});var sig=ai.course&&C.sigs[ai.course];if(sig){var ws=sig.name.replace(/[()]/g,'').split(/\s+/).filter(function(w){return w.length>=2;});if(ws.length)res.push(new RegExp(ws.join('|')));}return res;}
-function staffBadge(ins){var s=ins&&ins.staff_type;return s==='전임'||s==='전속'?'<span class="badge b-gu">'+s+'</span>':(s==='파트너'?'<span class="badge b-pt">파트너</span>':'');}
-function buildWhy(ins,hit,base,tps){var w=[],st=ins.staff_type;if(st==='전임'||st==='전속')w.push(GUAR_TXT);(ins.reason_tags||[]).filter(function(k){return RT[k];}).slice(0,2).forEach(function(k){w.push(RT[k]);});
+function staffBadge(ins){var s=ins&&ins.staff_type;return (s==='전임'||s==='전속'?'<span class="badge b-gu">'+s+'</span>':(s==='파트너'?'<span class="badge b-pt">파트너</span>':''))+(ins&&ins.alumni?'<span class="badge b-pt b-al">폴앤마크 출신</span>':'');}
+function buildWhy(ins,hit,base,tps){var w=[],st=ins.staff_type;if(st==='전임'||st==='전속')w.push(GUAR_TXT);if(ins.alumni)w.push('폴앤마크 출신 강사예요');(ins.reason_tags||[]).filter(function(k){return RT[k];}).slice(0,2).forEach(function(k){w.push(RT[k]);});
   var fr=factReasons(ins,aiKeys(tps),aiKws(tps)),pool=fr.main.map(function(x){return x.t;});if(hit.length)pool.push("'"+hit.join(', ')+"' 분야 강사예요");(base||[]).forEach(function(x){pool.push(x);});var ch=careerHit(ins,tps);if(ch)pool.push('관련 출강 이력이 있어요: '+ch);fr.other.forEach(function(x){pool.push(x.t);});
   pool.forEach(function(x){if(w.length<3&&w.indexOf(x)<0)w.push(x);});
   return {why:w,extra:(base||[]).filter(function(x){return w.indexOf(x)<0;})};}
-function stRank(x){if(x.type!=='pm')return 4;var s=x.ins.staff_type;return s==='전임'?0:s==='전속'?1:s==='파트너'?2:3;}
+var CYB={'3년 이하':1,'3~5년':2,'5~7년':3,'7~10년':4,'10년 이상':5};
+function cyOK(ins){if(!ai.cy)return true;var b=CYB[ins.career_years_band||'']||0;return ai.cy==='10'?b>=5:b>=3;}
+function stRank(x){if(x.type!=='pm')return 5;var s=x.ins.staff_type;return s==='전임'?0:s==='전속'?1:s==='파트너'?(x.ins.alumni?2:3):4;}
 function lvRank(l){return ({'가능':0,'협의 가능':1,'담당자 확인':2,'불가':9})[l]!==undefined?({'가능':0,'협의 가능':1,'담당자 확인':2,'불가':9})[l]:3;}
 function aiRank(){
   var T=aiTags(), f=aiF(), out=[], wantObj=null;
@@ -308,7 +310,7 @@ function aiRank(){
       var bw=buildWhy(ins,hit,cond.note_public?['"'+cond.note_public+'"']:[],T.tps);out.push({type:'pm',ins:ins,name:ins.name,rel:hit.length+(careerHit(ins,T.tps)?0.5:0),lv:'장기 과정은 담당자 협의',why:bw.why,chk:bw.extra.concat(chk),i:i});});
     out.sort(function(a,b){return (stRank(a)-stRank(b))||(b.rel-a.rel)||(a.i-b.i);});
     var topL=[];if(ai.want){out.forEach(function(x){if(x.name===ai.want){var w=Object.assign({},x);w.chk=['희망하신 강사예요'].concat(x.chk);topL.push(w);}});}
-    out.forEach(function(x){if(topL.length<3&&x.rel&&!topL.some(function(t){return t.name===x.name;}))topL.push(x);});
+    out.forEach(function(x){if(topL.length<3&&x.rel&&cyOK(x.ins)&&!topL.some(function(t){return t.name===x.name;}))topL.push(x);});
     return {top:topL,others:out.filter(function(x){return !topL.some(function(t){return t.name===x.name;});}),seb:[],tags:T.tags};
   }
   INST.forEach(function(ins,i){var hit=tagHits(ins,T.tags);var s=aiStatus(ins);var bw=s.lv==='불가'?{why:[],extra:[]}:buildWhy(ins,hit,s.why,T.tps);out.push({type:'pm',ins:ins,name:ins.name,rel:hit.length+(careerHit(ins,T.tps)?0.5:0),lv:s.lv,why:bw.why,chk:bw.extra.concat(s.chk),i:i});});
@@ -320,9 +322,9 @@ function aiRank(){
   var top=[];
   if(wantObj){var w=Object.assign({},wantObj);w.chk=['희망하신 강사예요'].concat(w.chk);top.push(w);}
   function add(x){if(top.length>=3)return;if(top.some(function(t){return t.name===x.name;}))return;top.push(x);}
-  out.forEach(function(x){if(x.rel&&x.lv!=='불가')add(x);});
+  out.forEach(function(x){if(x.rel&&x.lv!=='불가'&&cyOK(x.ins))add(x);});
   if(f==='2h') seb.forEach(function(x){if(x.rel)add(x);});
-  out.forEach(function(x){if(!x.rel&&x.lv==='가능'){var y=Object.assign({},x);y.chk=['이 과정 분야 태그는 없지만 조건이 맞는 폴앤마크 강사예요'].concat(x.chk);add(y);}});
+  out.forEach(function(x){if(!x.rel&&x.lv==='가능'&&cyOK(x.ins)){var y=Object.assign({},x);y.chk=['이 과정 분야 태그는 없지만 조건이 맞는 폴앤마크 강사예요'].concat(x.chk);add(y);}});
   var others=out.filter(function(x){return !top.some(function(t){return t.name===x.name;});});
   var sebMore=f==='2h'?seb.filter(function(x){return !top.some(function(t){return t.name===x.name;});}):[];
   return {top:top,others:others,seb:sebMore,tags:T.tags};
@@ -333,10 +335,10 @@ function personRow(x,rank){
   var ph=pm?(x.ins.photo?'<img src="'+esc(x.ins.photo)+'" alt="" loading="lazy">':'<span class="ph0">'+esc(x.name.charAt(0))+'</span>'):'<span class="ph0">'+esc(x.name.charAt(0))+'</span>';
   var role=pm?(x.ins.role||''):(x.s.role||'');
   var v=pm?((x.ins.videos||[])[0]||null):{id:x.s.video,title:'세바시 강연: '+x.s.talk};
-  var h='<article class="rk'+(rank?' r'+rank:'')+'">'+'<div class="rkt">'+ph+'<div class="rkm"><div class="rkn1">'+(rank?'<span class="rkn">'+rank+'</span>':'')+'<b>'+esc(x.name)+'</b>'+(pm?staffBadge(x.ins):'<span class="badge b-pt">세바시</span>')+'</div><span class="badge '+b[0]+'">'+esc(x.lv)+'</span></div></div>';
+  var h='<article class="rk'+(rank?' r'+rank:'')+'">'+'<div class="rkt">'+ph+'<div class="rkm"><div class="rkn1">'+(rank?'<span class="rkn">'+rank+'</span>':'')+'<b>'+esc(x.name)+'</b>'+(pm?staffBadge(x.ins):'<span class="badge b-pt">세바시</span>')+'</div><span class="badge '+b[0]+'">'+esc(x.lv)+'</span>'+(pm&&x.ins.career_years_band?'<span class="cyt">강의 경력 '+esc(x.ins.career_years_band)+'</span>':'')+'</div></div>';
   if(x.why&&x.why.length) h+='<ul class="why">'+x.why.slice(0,3).map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul>';
   if(v&&v.id) h+='<a class="rkv" href="https://www.youtube.com/watch?v='+esc(v.id)+'" target="_blank" rel="noopener" aria-label="영상 보기: '+esc(v.title||x.name)+'"><img src="'+ytThumb(v.id)+'" alt="" loading="lazy">'+PLAY+'<span>'+esc(v.title||'')+'</span></a>';
-  var more=[(pm?'폴앤마크 강사':'세바시 특강 연사')+(role?' · '+role:'')].concat(x.chk||[]);
+  var more=[(pm?'폴앤마크 강사':'세바시 특강 연사')+(role?' · '+role:'')].concat(pm&&ai.cy&&!cyOK(x.ins)?['선택하신 강의 경력 조건과 맞지 않거나 확인이 필요해요']:[]).concat(x.chk||[]);
   h+='<details class="rkd"><summary>자세히</summary><ul class="chk">'+more.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul></details>';
   h+='<div class="rka">'+(EMB?'<button type="button" class="btn sm" data-pick="'+esc(x.name)+'">이 강사로 문의</button>':'<button type="button" class="btn sm" data-addn="'+esc(x.name)+'"'+(pm?'':' data-seb="1"')+'>의뢰함에 담기</button>')+'</div>';
   return h+'</article>';
@@ -348,17 +350,17 @@ function aiFormHTML(){
   '<div class="fld"><label for="a-course">원하는 교육과정</label><select class="in" id="a-course" name="course"><option value="">직접 입력</option>'+sigOpts+'</select><input class="in" id="a-free" name="free" style="margin-top:8px" autocomplete="off" placeholder="직접 입력하거나 고민을 적어 주세요"></div>'+
   '<div id="a-shortonly"><div class="fld"><span class="lb" id="a-lk">종류</span><div class="kind" role="radiogroup" aria-labelledby="a-lk"><label><input type="radio" name="akind" value="talk"><span><b>특강</b><small>2시간 내외</small></span></label><label><input type="radio" name="akind" value="lecture"><span><b>강의 (워크숍)</b><small>반나절 이상</small></span></label></div><div class="lf" id="a-lf"><div class="seg s2" role="radiogroup" aria-label="강의 길이">'+LFMTS.slice(0,2).map(function(x){return '<label><input type="radio" name="alfmt" value="'+x[0]+'"><span>'+x[1]+'</span></label>';}).join('')+'</div></div></div>'+
   '<div class="fld"><span class="lb">비용 (예산)</span><div id="a-bud"></div><small id="a-bh"></small></div></div>'+
-  '<details class="more" id="a-more"><summary>더 정확하게 <small>희망 강사 · 인원 · 일시 · 지역 (선택)</small></summary>'+
+  '<details class="more" id="a-more"><summary>더 정확하게 <small>희망 강사 · 인원 · 일시 · 지역 · 경력 (선택)</small></summary>'+
   '<div class="fld"><label for="a-want">희망 강사</label><div class="combo"><input class="in" id="a-want" role="combobox" aria-expanded="false" aria-controls="a-list" aria-autocomplete="list" autocomplete="off" placeholder="상관없음 (이름으로 검색)"><button type="button" class="clr" id="a-clr" aria-label="희망 강사 지우기">상관없음</button><ul id="a-list" role="listbox" hidden></ul></div></div>'+
   '<div class="g2"><div class="fld"><label for="a-ppl">인원</label><input class="in" id="a-ppl" name="ppl" type="number" min="1" inputmode="numeric" placeholder="예: 40"></div><div class="fld"><label for="a-date">일시</label><input class="in" id="a-date" name="date" type="date"></div></div>'+
-  '<div class="fld"><label for="a-region">강의장 위치 (시·도)</label><select class="in" id="a-region" name="region"><option value="">선택</option>'+(C.regions||[]).map(function(r){return '<option>'+r+'</option>';}).join('')+'</select></div></details></form>';
+  '<div class="fld"><label for="a-region">강의장 위치 (시·도)</label><select class="in" id="a-region" name="region"><option value="">선택</option>'+(C.regions||[]).map(function(r){return '<option>'+r+'</option>';}).join('')+'</select></div><div class="fld"><label for="a-cy">강의 경력</label><select class="in" id="a-cy" name="cy"><option value="">상관없음</option><option value="5">5년 이상</option><option value="10">10년 이상</option></select></div></details></form>';
 }
 function drawAI(){
   var el=$('#airesult'); if(!el) return;
   var R=aiRank(), sig=ai.course&&C.sigs[ai.course];
   var LG=ai.len==='long';
   var q=[(sig?sig.name:(ai.free||'과정 미정')), LG?'장기 과정':(ai.kind==='talk'?'단기 · 특강':'단기 · 강의 '+lab(LFMTS,ai.lfmt))];
-  if(ai.ppl)q.push(ai.ppl+'명'); if(ai.date)q.push(ai.date); if(!LG&&budgetText(ai))q.push(budgetText(ai)); if(ai.region)q.push(ai.region); q.push('희망 강사: '+(ai.want||'상관없음'));
+  if(ai.ppl)q.push(ai.ppl+'명'); if(ai.date)q.push(ai.date); if(!LG&&budgetText(ai))q.push(budgetText(ai)); if(ai.region)q.push(ai.region); if(ai.cy)q.push('강의 경력 '+ai.cy+'년 이상'); q.push('희망 강사: '+(ai.want||'상관없음'));
   var h='<div class="aires-h"><span class="lab">AI 추천 초안, 담당자가 확정</span><h2>추천 강사</h2><div class="sum">'+q.map(function(s){return '<span>'+esc(s)+'</span>';}).join('')+'</div></div>';
   if(LG) h+='<div class="notice">장기 과정은 담당자가 컨설팅 후 제안드려요. 아래 강사와 프로그램은 참고용 추천입니다.</div>';
   if(!R.top.length) h+='<div class="rec"><b>담당자가 강사를 추천해 드립니다</b><p>지금 조건에 맞는 강사를 바로 고르기 어려워요. 담당자에게 의뢰하시면 맞는 강사를 찾아 연락드립니다.</p></div>';
@@ -383,12 +385,12 @@ function drawAI(){
 }
 function bindAI(){
   var f=$('#af');
-  f.course.value=ai.course||''; f.free.value=ai.free||''; f.ppl.value=ai.ppl||''; f.date.value=ai.date||''; f.region.value=ai.region||'';
+  f.course.value=ai.course||''; f.free.value=ai.free||''; f.ppl.value=ai.ppl||''; f.date.value=ai.date||''; f.region.value=ai.region||'';if(f.cy)f.cy.value=ai.cy||'';
   $('#a-want').value=ai.want||'';
   function sync(){$$('input[name=alen]',f).forEach(function(r){r.checked=r.value===ai.len;});$('#a-shortonly').hidden=ai.len==='long';$('#a-longnote').hidden=ai.len!=='long';$$('input[name=akind]',f).forEach(function(r){r.checked=r.value===ai.kind;});$$('input[name=alfmt]',f).forEach(function(r){r.checked=r.value===ai.lfmt;});$('#a-lf').hidden=ai.kind!=='lecture';var bw=$('#a-bud');bw.innerHTML=budChips(ai,'abud');$$('[data-abud]',bw).forEach(function(b){b.addEventListener('click',function(){var k=ai.kind==='talk'?'bt':'bh',v=b.getAttribute('data-abud');ai[k]=ai[k]===v?'':v;save(KA,ai);sync();drawAI();});});$('#a-bh').textContent=(budgetText(ai)?budgetText(ai)+' · ':'')+(ai.kind==='talk'?'특강 강사료 기준':'강의는 시간당 강사료 기준')+', 부가세 별도';$('#a-clr').hidden=!ai.want;}
   sync();
   function upd(ev){var t=ev.target;if(t.id==='a-want')return;
-    ai.course=f.course.value;ai.free=f.free.value;ai.ppl=f.ppl.value;ai.date=f.date.value;ai.region=f.region.value;
+    ai.course=f.course.value;ai.free=f.free.value;ai.ppl=f.ppl.value;ai.date=f.date.value;ai.region=f.region.value;ai.cy=f.cy?f.cy.value:'';
     var k=$('input[name=akind]:checked',f);if(k)ai.kind=k.value;var l=$('input[name=alfmt]:checked',f);if(l)ai.lfmt=l.value;var lg=$('input[name=alen]:checked',f);if(lg)ai.len=lg.value;
     save(KA,ai);sync();drawAI();}
   f.addEventListener('input',upd);f.addEventListener('change',upd);
