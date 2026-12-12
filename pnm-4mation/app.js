@@ -177,7 +177,7 @@ function kwOf(t){return KW_STRICT[t.id]||t.kw;}
 function topicsOf(txt,ids){var out=(ids||[]).slice();(C.topics||[]).forEach(function(t){if(out.indexOf(t.id)<0&&txt&&kwOf(t).test(txt))out.push(t.id);});return out;}
 function tagsForTopics(tps){var fm=C.fieldMap||{},o=[];tps.forEach(function(t){(fm[t]||[]).forEach(function(x){if(o.indexOf(x)<0)o.push(x);});});return o;}
 function careerHit(ins,kws){if(!kws.length)return '';var hit='';(ins.careers||[]).some(function(s){return /강의 이력|주요 경력|^경력$/.test(s.title)&&(s.items||[]).some(function(it){if(kws.some(function(r){return r.test(it);})){hit=it;return true;}return false;});});return hit;}
-function stRank(ins){var s=ins.staff_type;return s==='전임'?0:s==='전속'?1:s==='파트너'?(ins.alumni?2:3):4;}
+function stRank(ins){var s=ins.staff_type;return s==='전임'?0:s==='전속'?1:s==='파트너'?(ins.alumni?1:3):4;}
 function recommend(){
   var fieldIds=(allFields()).map(function(f){return (FIELDS.filter(function(x){return x[0]===f;})[0]||[])[1];}).filter(Boolean);
   var txt=[cur.form.purpose,cur.form.audience,cur.memo].join(' ');
@@ -224,7 +224,7 @@ var REC=null;
 function drawInst(){
   var p=$('p_inst');REC=recommend();
   var R=REC,h='';
-  h+='<p class="note">순서: 전임 → 전속 → 파트너(폴앤마크 출신 먼저). 추천 이유는 형 체크와 강사 페이지 실제 경력에서만 가져와요. 강사료는 표시하지 않아요.</p>';
+  h+='<p class="note">순서: 전임 → 전속·폴앤마크 출신 → 파트너. 추천 이유는 형 체크와 강사 페이지 실제 경력에서만 가져와요. 강사료는 표시하지 않아요.</p>';
   if(!R.tps.length){p.innerHTML=h+'<div class="empty">분야를 고르거나 메모를 넣으면 강사를 추천해요.</div>';return;}
   h+='<p class="note">찾은 분야: '+esc(R.tps.map(function(t){var x=(C.topics||[]).filter(function(y){return y.id===t;})[0];return x?x.label:t;}).join(', '))+(R.tags.length?' · 강사 분야 태그: '+esc(R.tags.join(', ')):'')+'</p>';
   if(!R.top.length)h+='<div class="empty">이 분야 태그나 관련 출강 이력이 있는 강사를 찾지 못했어요. 담당자가 직접 강사를 정해 주세요. 아래 전체 강사 목록을 참고하세요.</div>';
