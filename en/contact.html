@@ -72,11 +72,31 @@
 <div class="ct-ph"><img src="../assets/photos/stage.jpg" alt="A Paul&amp;Mark talk on stage" loading="lazy"><img src="../assets/photos/moldova.jpg" alt="Group photo from a project in Moldova" loading="lazy"></div>
 <div class="ct-nums"><div><small>Main</small><a href="tel:+821027617420">+82-10-2761-7420</a></div><div><small>Office</small><a href="tel:+82317180199">+82-31-718-0199</a></div><div><small>Email</small><a href="mailto:info@paulnmark.com" style="overflow-wrap:anywhere">info@paulnmark.com</a></div></div>
 <p style="margin-top:18px;font-size:15px;color:var(--mute)">Address · 1F, 26 Pangyogongwon-ro 5-gil, Bundang-gu, Seongnam-si, Gyeonggi-do, Republic of Korea</p></div>
-<div class="ct-box"><h2>Inquiry</h2><p style="font-size:15px">We take inquiries through the form on the Paul&amp;Mark website: name, organization, phone, email and message.</p>
-<ul class="ct-fields" aria-hidden="true"><li>Name</li><li>Organization</li><li>Phone</li><li>Email</li><li class="w">Message</li></ul>
-<a class="btn" href="https://www.paulnmark.com/contacts">Open the inquiry form →</a></div>
+<div class="ct-box"><h2>Inquiry</h2><p style="font-size:15px">Tell us what your team needs. Our team will review your inquiry and get back to you.</p>
+<form class="ct-inquiry" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSeylYupkCtTnovdElWbEtZ8JVWAba9tT32OCae4rajQ3IY0eA/formResponse">
+<input type="hidden" name="entry.998959773" value="English website inquiry">
+<label for="ct-name">Name <span aria-hidden="true">*</span></label><input id="ct-name" name="entry.702446157" autocomplete="name" required>
+<label for="ct-org">Organization <span aria-hidden="true">*</span></label><input id="ct-org" name="entry.904650004" autocomplete="organization" required>
+<label for="ct-phone">Phone <span aria-hidden="true">*</span></label><input id="ct-phone" name="entry.1514429640" type="tel" autocomplete="tel" required>
+<label for="ct-email">Email <span aria-hidden="true">*</span></label><input id="ct-email" name="entry.403439676" type="email" autocomplete="email" required>
+<label for="ct-message">How can we help? <span aria-hidden="true">*</span></label><textarea id="ct-message" name="entry.520967458" rows="5" required></textarea>
+<p class="ct-privacy">We use these details only to respond to your inquiry. Your message is submitted to Paul&amp;Mark's existing inquiry form.</p>
+<input type="hidden" name="entry.1501331492" id="ct-lead" value="">
+<button class="btn" type="submit">Send inquiry →</button>
+<p class="ct-status" id="ct-status" role="status" aria-live="polite"></p>
+</form></div>
 </div></section>
 </main>
+<script>
+(function(){var f=document.querySelector('form.ct-inquiry');if(!f)return;var st=document.getElementById('ct-status'),busy=false;
+function lid(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;},r='';for(var i=0;i<6;i++)r+='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'.charAt(Math.floor(Math.random()*32));return 'E'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+r;}
+function track(ev,pr){try{if(typeof window.gtag==='function')window.gtag('event',ev,pr);else{var o={event:ev};for(var k in pr)o[k]=pr[k];(window.dataLayer=window.dataLayer||[]).push(o);}}catch(e){}}
+f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;if(f.checkValidity&&!f.checkValidity()){f.reportValidity&&f.reportValidity();return;}
+  busy=true;var id=lid();document.getElementById('ct-lead').value=id;var b=f.querySelector('button[type=submit]');b.disabled=true;st.textContent='Sending...';
+  fetch(f.action,{method:'POST',mode:'no-cors',body:new URLSearchParams(new FormData(f))}).then(function(){
+    st.innerHTML='<b>Thank you.</b> Your inquiry has been sent. Our team will get back to you within 1 to 2 business days.';f.reset();track('lead_submit',{tab:'en_contact',lead_id:id,send_mode:'manual',widget_page:'en_contact'});
+  },function(){st.innerHTML='Sorry, the form could not be sent. Please email <a href="mailto:info@paulnmark.com">info@paulnmark.com</a>.';}).then(function(){busy=false;b.disabled=false;});});})();
+</script>
 <footer class="ft"><div class="wrap">
 <div class="cols">
 <div><a class="brand" href="index.html"><img class="brand-wm" src="https://cdn.imweb.me/upload/S20240521fcd935dfddbd5/ec5c7c51a044f.png" alt="Paul&amp;Mark" width="405" height="74"></a><p style="margin-top:16px;max-width:320px">True Success Makers</p></div>
