@@ -156,7 +156,10 @@
       },
       "reason_tags": [],
       "staff_type": "전임",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "5~7년",
+      "career_years_source": "auto(이력상 2020년부터)"
     },
     {
       "name": "문영준",
@@ -264,7 +267,10 @@
       },
       "reason_tags": [],
       "staff_type": "전임",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "10년 이상",
+      "career_years_source": "auto(이력상 2016년부터)"
     },
     {
       "name": "우명훈",
@@ -369,7 +375,10 @@
       },
       "reason_tags": [],
       "staff_type": "파트너",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": true,
+      "career_years_band": "10년 이상",
+      "career_years_source": "auto(이력상 2014년부터)"
     },
     {
       "name": "박지웅",
@@ -482,7 +491,10 @@
       },
       "reason_tags": [],
       "staff_type": "전임",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "10년 이상",
+      "career_years_source": "auto(이력상 2014년부터)"
     },
     {
       "name": "전종목",
@@ -590,7 +602,10 @@
       },
       "reason_tags": [],
       "staff_type": "전속",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": true,
+      "career_years_band": "3~5년",
+      "career_years_source": "auto(이력상 2021년부터)"
     },
     {
       "name": "구범준",
@@ -680,7 +695,10 @@
       },
       "reason_tags": [],
       "staff_type": "전속",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "10년 이상",
+      "career_years_source": "auto(이력상 2016년부터)"
     },
     {
       "name": "정대응",
@@ -755,7 +773,13 @@
           ]
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "id": "N9AJTcRFEcg",
+          "title": "학교가기 싫었던 학생, 교사들을 가르치는 강사가 되다 | 정대응 4MAT 전문 강사",
+          "source": "youtube 검색, 신원 확인 (2026-12-11)"
+        }
+      ],
       "source": "https://paulnmark.com/new-instructors#t-31",
       "conditions": {
         "min_fee_by_format": "internal (assets/f.js, 화면 비표시)",
@@ -773,7 +797,10 @@
       },
       "reason_tags": [],
       "staff_type": "파트너",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": true,
+      "career_years_band": "3년 이하",
+      "career_years_source": "auto(이력상 2023년부터)"
     },
     {
       "name": "박현욱",
@@ -887,7 +914,10 @@
       },
       "reason_tags": [],
       "staff_type": "파트너",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": true,
+      "career_years_band": "3~5년",
+      "career_years_source": "auto(이력상 2021년부터)"
     },
     {
       "name": "박서현",
@@ -990,7 +1020,10 @@
       },
       "reason_tags": [],
       "staff_type": "파트너",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "7~10년",
+      "career_years_source": "auto(이력상 2017년부터)"
     },
     {
       "name": "이정화",
@@ -1131,7 +1164,10 @@
       },
       "reason_tags": [],
       "staff_type": "전속",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "10년 이상",
+      "career_years_source": "auto(이력상 2014년부터)"
     },
     {
       "name": "최신혁",
@@ -1223,7 +1259,10 @@
       },
       "reason_tags": [],
       "staff_type": "전속",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "7~10년",
+      "career_years_source": "auto(이력상 2017년부터)"
     },
     {
       "name": "이종윤",
@@ -1280,7 +1319,10 @@
       },
       "reason_tags": [],
       "staff_type": "전속",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "7~10년",
+      "career_years_source": "auto(이력상 2018년부터)"
     },
     {
       "name": "김인숙",
@@ -1365,7 +1407,10 @@
       },
       "reason_tags": [],
       "staff_type": "파트너",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "5~7년",
+      "career_years_source": "auto(이력상 2020년부터)"
     },
     {
       "name": "황현진",
@@ -1438,7 +1483,13 @@
           ]
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "id": "HR_QlNymwIs",
+          "title": "세일즈 작가가 전하는 세일즈 고수들의 전략ㅣ10만명의 세일즈맨들을 만나보니 잘 파는 사람은 '이렇게' 합니다. [황현진 대표]",
+          "source": "youtube 검색, 신원 확인 (2026-12-11)"
+        }
+      ],
       "source": "https://paulnmark.com/new-instructors#t-trainer_hyunjin",
       "conditions": {
         "min_fee_by_format": null,
@@ -1456,7 +1507,10 @@
       },
       "reason_tags": [],
       "staff_type": "파트너",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "3~5년",
+      "career_years_source": "auto(이력상 2022년부터)"
     },
     {
       "name": "박다임",
@@ -1536,7 +1590,10 @@
       },
       "reason_tags": [],
       "staff_type": "파트너",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "10년 이상",
+      "career_years_source": "auto(이력상 2009년부터)"
     },
     {
       "name": "김은정",
@@ -1620,7 +1677,10 @@
       },
       "reason_tags": [],
       "staff_type": "파트너",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "",
+      "career_years_source": ""
     },
     {
       "name": "성유진",
@@ -1709,7 +1769,13 @@
           ]
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "id": "FB2NJw10Tts",
+          "title": "비즈니스 네트워킹 잘하는 방법 (a.k.a 성공하는 직장인들의 비밀) | 성유진님",
+          "source": "youtube 검색, 신원 확인 (2026-12-11)"
+        }
+      ],
       "source": "https://paulnmark.com/new-instructors#t-trainer_youjin",
       "conditions": {
         "min_fee_by_format": null,
@@ -1727,7 +1793,10 @@
       },
       "reason_tags": [],
       "staff_type": "파트너",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "",
+      "career_years_source": ""
     },
     {
       "name": "김용무",
@@ -1807,7 +1876,13 @@
           ]
         }
       ],
-      "videos": [],
+      "videos": [
+        {
+          "id": "TBz82b3FoLk",
+          "title": "AI 프롬프트 하나로 야근이 사라진다고? 업무력 초격차를 만드는 AI 프롬프트 실무활용법! With 김용무소장님 (퇴사한아빠 첫 책나왔어요!)",
+          "source": "youtube 검색, 신원 확인 (2026-12-11)"
+        }
+      ],
       "source": "https://paulnmark.com/new-instructors#t-trainer_ptlinsight",
       "conditions": {
         "min_fee_by_format": null,
@@ -1825,7 +1900,10 @@
       },
       "reason_tags": [],
       "staff_type": "파트너",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "5~7년",
+      "career_years_source": "auto(이력상 2019년부터)"
     },
     {
       "name": "이유정",
@@ -1886,7 +1964,10 @@
       },
       "reason_tags": [],
       "staff_type": "파트너",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "",
+      "career_years_source": ""
     },
     {
       "name": "이환웅",
@@ -1968,7 +2049,10 @@
       },
       "reason_tags": [],
       "staff_type": "전임",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "3~5년",
+      "career_years_source": "auto(이력상 2022년부터)"
     },
     {
       "name": "장태양",
@@ -2085,7 +2169,10 @@
       },
       "reason_tags": [],
       "staff_type": "전임",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "3년 이하",
+      "career_years_source": "auto(이력상 2023년부터)"
     },
     {
       "name": "김세진",
@@ -2191,7 +2278,10 @@
       },
       "reason_tags": [],
       "staff_type": "전속",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "3년 이하",
+      "career_years_source": "auto(이력상 2025년부터)"
     },
     {
       "name": "박세인",
@@ -2274,7 +2364,10 @@
       },
       "reason_tags": [],
       "staff_type": "파트너",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "",
+      "career_years_source": ""
     },
     {
       "name": "Dr. Bernice McCarthy",
@@ -2318,7 +2411,10 @@
       },
       "reason_tags": [],
       "staff_type": "전속",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "",
+      "career_years_source": ""
     },
     {
       "name": "Lars Svorse",
@@ -2362,7 +2458,10 @@
       },
       "reason_tags": [],
       "staff_type": "전속",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "3년 이하",
+      "career_years_source": "auto(이력상 2023년부터)"
     },
     {
       "name": "Summer Park",
@@ -2441,7 +2540,10 @@
       },
       "reason_tags": [],
       "staff_type": "전속",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "10년 이상",
+      "career_years_source": "auto(이력상 2014년부터)"
     },
     {
       "name": "Alva",
@@ -2494,7 +2596,10 @@
       },
       "reason_tags": [],
       "staff_type": "전속",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "",
+      "career_years_source": ""
     },
     {
       "name": "Elsa",
@@ -2545,7 +2650,10 @@
       },
       "reason_tags": [],
       "staff_type": "전속",
-      "staff_type_source": "confirmed (형, 2026-12-11)"
+      "staff_type_source": "confirmed (형, 2026-12-11)",
+      "alumni": false,
+      "career_years_band": "",
+      "career_years_source": ""
     }
   ]
 }
