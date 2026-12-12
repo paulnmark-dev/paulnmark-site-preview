@@ -1,13 +1,14 @@
 {
- "_note": "형이 수정하는 파일. group: \"프로그램\" | \"특강\" | \"\" (미정, 결과에 안 나옴). programs: 사이트 강사 카드의 분야 태그 그대로. careers: paulnmark.com/new-instructors 원문 그대로. 2026-12-12 초안.",
+ "_note": "형이 수정하는 파일. 강사 28명 = paulnmark.com/new-instructors 전체. group: \"프로그램\" | \"특강\". group_source \"draft\" = 재웅이 초안, 형이 확인하면 \"confirmed\"로 바꾸기. programs: 사이트 강사 카드의 분야 태그 그대로. careers: 사이트 원문 그대로. 2026-12-12 초안.",
  "instructors": [
   {
-   "key": "trainer_paul",
    "name": "최재웅",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "trainer_paul",
    "role": "폴앤마크 CEO",
    "tagline": "강사를 가르치는 강사",
    "photo": "https://cdn.imweb.me/thumbnail/20251107/6676cb22c416d.jpg",
-   "group": "프로그램",
    "programs": [
     "교수법",
     "리더십",
@@ -141,12 +142,13 @@
    "source": "https://paulnmark.com/new-instructors#t-trainer_paul"
   },
   {
-   "key": "trainer_daniel",
    "name": "문영준",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "trainer_daniel",
    "role": "폴앤마크 공동 대표",
    "tagline": "개인의 성장과 그룹의 성과 창출을 돕는 강사",
    "photo": "https://cdn.imweb.me/thumbnail/20240527/538720f457cd5.jpg",
-   "group": "프로그램",
    "programs": [
     "커뮤니케이션",
     "디자인씽킹"
@@ -231,12 +233,13 @@
    "source": "https://paulnmark.com/new-instructors#t-trainer_daniel"
   },
   {
-   "key": "trainer_joe",
    "name": "우명훈",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "trainer_joe",
    "role": "폴앤마크 이사",
    "tagline": "학습으로 세상을 바꾸는 강사",
    "photo": "https://cdn.imweb.me/thumbnail/20240527/8a7505430510b.jpg",
-   "group": "프로그램",
    "programs": [
     "문제해결 전략적 사고"
    ],
@@ -318,12 +321,13 @@
    "source": "https://paulnmark.com/new-instructors#t-trainer_joe"
   },
   {
-   "key": "trainer_terry",
    "name": "박지웅",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "trainer_terry",
    "role": "폴앤마크 이사",
    "tagline": "ICE BREAKER & GAME MASTER",
    "photo": "https://cdn.imweb.me/thumbnail/20240527/b218ebbc51834.jpg",
-   "group": "프로그램",
    "programs": [
     "커뮤니케이션",
     "팀빌딩"
@@ -413,12 +417,13 @@
    "source": "https://paulnmark.com/new-instructors#t-trainer_terry"
   },
   {
-   "key": "trainer_patrick",
    "name": "전종목",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "trainer_patrick",
    "role": "폴앤마크 이사",
    "tagline": "Speech & Life Coach",
    "photo": "https://cdn.imweb.me/thumbnail/20240527/7c6061a603acd.jpg",
-   "group": "프로그램",
    "programs": [
     "스피치",
     "마켓플레이스"
@@ -503,12 +508,13 @@
    "source": "https://paulnmark.com/new-instructors#t-trainer_patrick"
   },
   {
-   "key": "koo",
    "name": "구범준",
+   "group": "특강",
+   "group_source": "draft",
+   "key": "koo",
    "role": "세바시 CEO",
    "tagline": "세상을 바꾸는 시간 15분",
    "photo": "https://cdn.imweb.me/thumbnail/20251128/e3fb3635d38f6.jpg",
-   "group": "특강",
    "programs": [
     "스피치",
     "스토리텔링"
@@ -578,12 +584,13 @@
    "source": "https://paulnmark.com/new-instructors#t-koo"
   },
   {
-   "key": "31",
    "name": "정대응",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "31",
    "role": "폴앤마크 책임강사",
    "tagline": "Senior Trainer",
    "photo": "https://cdn.imweb.me/thumbnail/20240527/44f48bbdc3cf7.jpg",
-   "group": "프로그램",
    "programs": [
     "리더십",
     "커뮤니케이션"
@@ -653,12 +660,13 @@
    "source": "https://paulnmark.com/new-instructors#t-31"
   },
   {
-   "key": "32",
    "name": "박현욱",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "32",
    "role": "폴앤마크 전임강사",
    "tagline": "TALK MAKER",
    "photo": "https://cdn.imweb.me/thumbnail/20240527/8ca64545b68ec.jpg",
-   "group": "프로그램",
    "programs": [
     "기획력",
     "디자인씽킹",
@@ -749,12 +757,13 @@
    "source": "https://paulnmark.com/new-instructors#t-32"
   },
   {
-   "key": "33",
    "name": "박서현",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "33",
    "role": "폴앤마크 전임강사",
    "tagline": "몸과 마음을 어루만지는 강사",
    "photo": "https://cdn.imweb.me/thumbnail/20240527/f7921ef9719ed.jpg",
-   "group": "프로그램",
    "programs": [
     "스트레스매니지먼트"
    ],
@@ -834,12 +843,13 @@
    "source": "https://paulnmark.com/new-instructors#t-33"
   },
   {
-   "key": "34",
    "name": "이정화",
+   "group": "특강",
+   "group_source": "draft",
+   "key": "34",
    "role": "폴앤마크 강사",
    "tagline": "우주를 달빛을 담는 서예인",
    "photo": "https://cdn.imweb.me/thumbnail/20240527/4e9d6258c4a1c.jpg",
-   "group": "특강",
    "programs": [
     "서예",
     "인문학"
@@ -960,12 +970,13 @@
    "source": "https://paulnmark.com/new-instructors#t-34"
   },
   {
-   "key": "shmagic",
    "name": "최신혁",
+   "group": "특강",
+   "group_source": "draft",
+   "key": "shmagic",
    "role": "폴앤마크 강사",
    "tagline": "Where the magic happens?",
    "photo": "https://cdn.imweb.me/thumbnail/20241224/110380dd22ce6.jpg",
-   "group": "특강",
    "programs": [
     "마술",
     "칭찬의 언어"
@@ -1037,12 +1048,13 @@
    "source": "https://paulnmark.com/new-instructors#t-shmagic"
   },
   {
-   "key": "trainer_yun",
    "name": "이종윤",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "trainer_yun",
    "role": "폴앤마크 강사",
    "tagline": "당신의 행동 변화를 이끌어내는 강사",
    "photo": "https://cdn.imweb.me/thumbnail/20250620/3dfe8a9a211f5.jpg",
-   "group": "프로그램",
    "programs": [
     "인문학",
     "바칼로레아 글쓰기"
@@ -1076,12 +1088,13 @@
    "source": "https://paulnmark.com/new-instructors#t-trainer_yun"
   },
   {
-   "key": "trainer_insuk",
    "name": "김인숙",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "trainer_insuk",
    "role": "폴앤마크 강사",
    "tagline": "강점코치, 퍼스널 브랜딩 디렉터",
    "photo": "https://cdn.imweb.me/thumbnail/20250723/b4aecd59b505b.jpg",
-   "group": "",
    "programs": [
     "마케팅",
     "브랜딩",
@@ -1143,12 +1156,13 @@
    "source": "https://paulnmark.com/new-instructors#t-trainer_insuk"
   },
   {
-   "key": "trainer_hyunjin",
    "name": "황현진",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "trainer_hyunjin",
    "role": "폴앤마크 강사",
    "tagline": "세일즈 강사",
    "photo": "https://cdn.imweb.me/thumbnail/20250808/9f3dddf9ed0b4.jpg",
-   "group": "",
    "programs": [
     "세일즈 커뮤니케이션"
    ],
@@ -1216,12 +1230,13 @@
    "source": "https://paulnmark.com/new-instructors#t-trainer_hyunjin"
   },
   {
-   "key": "trainer_daim",
    "name": "박다임",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "trainer_daim",
    "role": "폴앤마크 파트너 강사",
    "tagline": "설득의 기술",
    "photo": "https://cdn.imweb.me/thumbnail/20250808/91836831000cf.jpg",
-   "group": "",
    "programs": [
     "프리젠테이션",
     "커뮤니케이션"
@@ -1278,12 +1293,13 @@
    "source": "https://paulnmark.com/new-instructors#t-trainer_daim"
   },
   {
-   "key": "trainer_anna",
    "name": "김은정",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "trainer_anna",
    "role": "폴앤마크 강사",
    "tagline": "Stragegic Growth & Advancement",
    "photo": "https://cdn.imweb.me/thumbnail/20250402/58e5d6b587daa.jpg",
-   "group": "",
    "programs": [
     "경험학습",
     "교육혁신"
@@ -1344,12 +1360,13 @@
    "source": "https://paulnmark.com/new-instructors#t-trainer_anna"
   },
   {
-   "key": "trainer_youjin",
    "name": "성유진",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "trainer_youjin",
    "role": "폴앤마크 강사",
    "tagline": "The Connector",
    "photo": "https://cdn.imweb.me/thumbnail/20250414/40bad42295a8b.jpg",
-   "group": "",
    "programs": [
     "창의력",
     "조직문화"
@@ -1433,12 +1450,13 @@
    "source": "https://paulnmark.com/new-instructors#t-trainer_youjin"
   },
   {
-   "key": "trainer_ptlinsight",
    "name": "김용무",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "trainer_ptlinsight",
    "role": "폴앤마크 파트너강사",
    "tagline": "핵심 직무 스킬 교육",
    "photo": "https://cdn.imweb.me/thumbnail/20251210/7009a69f8ba88.png",
-   "group": "",
    "programs": [
     "핵심 직무 스킬"
    ],
@@ -1513,12 +1531,13 @@
    "source": "https://paulnmark.com/new-instructors#t-trainer_ptlinsight"
   },
   {
-   "key": "trainer_leagrow",
    "name": "이유정",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "trainer_leagrow",
    "role": "폴앤마크 파트너강사",
    "tagline": "국내 1호 러닝퍼실리테이션 박사",
    "photo": "https://cdn.imweb.me/thumbnail/20251216/5dfb3a64d15b3.jpg",
-   "group": "",
    "programs": [
     "러닝퍼실리테이션"
    ],
@@ -1556,12 +1575,13 @@
    "source": "https://paulnmark.com/new-instructors#t-trainer_leagrow"
   },
   {
-   "key": "ung",
    "name": "이환웅",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "ung",
    "role": "폴앤마크 강사",
    "tagline": "팀워크의 가치를 조직의 성장 동력으로 바꾸는",
    "photo": "https://cdn.imweb.me/thumbnail/20260113/b353bae1453d0.jpg",
-   "group": "프로그램",
    "programs": [
     "팀빌딩",
     "커뮤니케이션"
@@ -1620,12 +1640,13 @@
    "source": "https://paulnmark.com/new-instructors#t-ung"
   },
   {
-   "key": "sun",
    "name": "장태양",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "sun",
    "role": "폴앤마크 강사",
    "tagline": "놀이 기반 학습 콘텐츠를 설계·운영하는",
    "photo": "https://cdn.imweb.me/thumbnail/20260113/fb9344af72175.jpg",
-   "group": "프로그램",
    "programs": [
     "팀빌딩",
     "마켓플레이스"
@@ -1719,12 +1740,13 @@
    "source": "https://paulnmark.com/new-instructors#t-sun"
   },
   {
-   "key": "sejin",
    "name": "김세진",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "sejin",
    "role": "폴앤마크 강사",
    "tagline": "삶의 경험을 전하는",
    "photo": "https://cdn.imweb.me/thumbnail/20260206/94f7cf920287a.jpg",
-   "group": "",
    "programs": [
     "동기부여",
     "회복탄력성"
@@ -1807,12 +1829,13 @@
    "source": "https://paulnmark.com/new-instructors#t-sejin"
   },
   {
-   "key": "Jasmine",
    "name": "박세인",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "Jasmine",
    "role": "폴앤마크 강사",
    "tagline": "개인의 웰니스와 팀 빌딩을 연결하는",
    "photo": "https://cdn.imweb.me/thumbnail/20260213/bb051c0e33101.jpg",
-   "group": "",
    "programs": [
     "브랜드 전략",
     "팀빌딩"
@@ -1872,12 +1895,13 @@
    "source": "https://paulnmark.com/new-instructors#t-Jasmine"
   },
   {
-   "key": "62",
    "name": "Dr. Bernice McCarthy",
+   "group": "특강",
+   "group_source": "draft",
+   "key": "62",
    "role": "폴앤마크 미국 파트너사 'Aboutlearning' 설립자",
    "tagline": "폴앤마크 전속강사",
    "photo": "https://cdn.imweb.me/thumbnail/20240701/a44a6dbbb4b39.jpg",
-   "group": "",
    "programs": [],
    "careers": [
     {
@@ -1901,12 +1925,13 @@
    "source": "https://paulnmark.com/new-instructors#t-62"
   },
   {
-   "key": "58",
    "name": "Lars Svorse",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "58",
    "role": "폴앤마크 스웨덴 파트너사 'Lovak' 대표",
    "tagline": "폴앤마크 전속강사",
    "photo": "https://cdn.imweb.me/thumbnail/20240701/a61d45f3d5bee.jpg",
-   "group": "",
    "programs": [],
    "careers": [
     {
@@ -1927,12 +1952,13 @@
    "source": "https://paulnmark.com/new-instructors#t-58"
   },
   {
-   "key": "63",
    "name": "Summer Park",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "63",
    "role": "폴앤마크 전속강사",
    "tagline": "글로벌 문화 및 학습법 컨설턴트",
    "photo": "https://cdn.imweb.me/thumbnail/20240701/07c54de4cd987.jpg",
-   "group": "",
    "programs": [],
    "careers": [
     {
@@ -1988,12 +2014,13 @@
    "source": "https://paulnmark.com/new-instructors#t-63"
   },
   {
-   "key": "Alva",
    "name": "Alva",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "Alva",
    "role": "폴앤마크 전속강사",
    "tagline": "Artist & Art Instructor",
    "photo": "https://cdn.imweb.me/thumbnail/20260409/cec92751d0861.jpg",
-   "group": "",
    "programs": [],
    "careers": [
     {
@@ -2023,12 +2050,13 @@
    "source": "https://paulnmark.com/new-instructors#t-Alva"
   },
   {
-   "key": "Elsa",
    "name": "Elsa",
+   "group": "프로그램",
+   "group_source": "draft",
+   "key": "Elsa",
    "role": "폴앤마크 전속강사",
    "tagline": "Parent & Child Behaviour Trainer",
    "photo": "https://cdn.imweb.me/thumbnail/20260409/5400d0477674a.jpg",
-   "group": "",
    "programs": [],
    "careers": [
     {
@@ -2054,19 +2082,6 @@
    ],
    "videos": [],
    "source": "https://paulnmark.com/new-instructors#t-Elsa"
-  },
-  {
-   "key": "kimjaejun",
-   "name": "김재준",
-   "role": "",
-   "tagline": "",
-   "photo": "",
-   "group": "프로그램",
-   "programs": [],
-   "careers": [],
-   "videos": [],
-   "source": "",
-   "note": "paulnmark.com 강사 페이지에 아직 없음. 사진·경력 추가 필요"
   }
  ]
 }
