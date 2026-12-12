@@ -6,18 +6,18 @@ var ROOT=EMB?(window.PNM_ROOT||'https://paulnmark-dev.github.io/paulnmark-site-p
 var C=window.PNM_CONTENT||{};
 var KB='pnm-brief-v4', KC='pnm-cart-v2', KD='pnm-draft-v2', KA='pnm-ai-v1';
 var INST=[], SEB=[];
-var FEE=(function(){try{return JSON.parse(decodeURIComponent(atob((window.__pf||'').split('').reverse().join(''))));}catch(e){return {};}})();
+var FIT=window.__fit||{};
 var FMTS=[['2h','특강'],['half','강의 · 반나절'],['day','강의 · 하루'],['multi','강의 · 여러 회차']];
 var LFMTS=[['half','반나절'],['day','하루'],['multi','여러 회차']];
 var BT=[['u100','100만원 이하',100],['100','100만원',100],['200','200만원',200],['300','300만원',300],['400','400만원',400],['o500','500만원 이상',500]];
 var BH=[['h20','시간당 15~20만',20,15],['h30','시간당 25~30만',30,25],['h40','시간당 35~40만',40,35],['h50','시간당 45~50만',50,45],['o50','시간당 50만원 이상',50,50]];
 var HRS={half:4,day:7,multi:4};
 var FORM='https://docs.google.com/forms/d/e/1FAIpQLSeylYupkCtTnovdElWbEtZ8JVWAba9tT32OCae4rajQ3IY0eA/formResponse';
-var ENT={type:998959773,org:904650004,name:702446157,tel:1514429640,email:403439676,course:284828105,kind:507129429,budget:1947281754,ppl:433132322,date:1771063445,region:2135309136,want:1553558607,rec:1368747056,msg:520967458};
+var ENT={lead_id:1501331492,type:998959773,org:904650004,name:702446157,tel:1514429640,email:403439676,course:284828105,kind:507129429,budget:1947281754,ppl:433132322,date:1771063445,region:2135309136,want:1553558607,rec:1368747056,msg:520967458};
 var KCT='pnm-contact-v1';
 function budgetOf(o){if(o.kind==='talk'){var b=BT.filter(function(x){return x[0]===o.bt;})[0];return b?{talk:true,max:b[2],label:b[1]}:null;}var h=BH.filter(function(x){return x[0]===o.bh;})[0];return h?{talk:false,max:h[2],min:h[3],label:h[1],hrs:HRS[o.lfmt||'half']||4}:null;}
 function budgetText(o){var b=budgetOf(o);if(!b)return '';if(b.talk)return '특강 '+b.label;return b.label+' × '+b.hrs+'시간'+(o.lfmt==='multi'?' (회차당)':'')+' ≈ '+(b.min===b.max?(b.max*b.hrs)+'만 원 이상':(b.min*b.hrs)+'만~'+(b.max*b.hrs)+'만 원');}
-function feeCheck(name,o){var fee=FEE[name];if(!fee)return null;var b=budgetOf(o);if(!b)return 'none';var v=b.talk?fee[0]:(b.hrs>=7?fee[4]:fee[3]);if(!v)return null;if(b.max>=v)return 'ok';if(b.max>=v*0.8)return 'warn';return 'no';}
+function feeCheck(name,o){var t=FIT[name];if(!t)return null;var b=budgetOf(o);if(!b)return 'none';var v=b.talk?(t.t||{})[o.bt]:((b.hrs>=7?t.d:t.h)||{})[o.bh];return v==='o'?'ok':v==='w'?'warn':v==='n'?'no':null;}
 function budChips(o,pre){var list=o.kind==='talk'?BT:BH,key=o.kind==='talk'?'bt':'bh';return '<div class="bchips" role="radiogroup" aria-label="예산">'+list.map(function(x){var on=o[key]===x[0];return '<button type="button" role="radio" aria-checked="'+(on?'true':'false')+'" data-'+pre+'="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div>';}
 var ORGS=[['corp','대기업'],['mid','중견·중소기업'],['public','공공·정부기관'],['univ','대학'],['school','초중고·기타']];
 var MIN={'2h':120,half:240,day:420,multi:240};
@@ -473,13 +473,53 @@ function drawQ(){
   $$('[data-v]',el).forEach(function(b){b.addEventListener('change',function(){var cc=cart();cc[+b.getAttribute('data-v')].video=b.checked;setCart(cc);});});
 }
 
+/* ===== analytics (GA4 via host gtag or dataLayer; no personal data) ===== */
+var TRK={v:'w21',manual:false,submitted:false,touched:false,last:'',ab:false,chosen:'',shown:'',gfs:0,t:null};
+function track(ev,pr){try{pr=pr||{};pr.widget_version=TRK.v;pr.widget_page=EMB?'embed':(document.documentElement.getAttribute('data-page')||'');
+  (window.PNM_EVENTS=window.PNM_EVENTS||[]).push([ev,pr]);
+  if(typeof window.gtag==='function')window.gtag('event',ev,pr);else{var o={event:ev};for(var k in pr)o[k]=pr[k];(window.dataLayer=window.dataLayer||[]).push(o);}
+  if(window.PNM_TRACK_DEBUG&&window.console)console.log('[pnm]',ev,pr);}catch(e){}}
+function newLeadId(){var d=new Date(),p=function(n){return (n<10?'0':'')+n;},r='';for(var i=0;i<6;i++)r+='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'.charAt(Math.floor(Math.random()*32));return 'L'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+r;}
+function tBud(o){return (o&&o.kind==='talk'?o.bt:(o&&o.bh))||'none';}
+function tTopic(){return ai.course||(ai.free?'free_text':'none');}
+function tPpl(v){var n=parseInt(v,10);if(!n)return 'none';return n<30?'1-29':n<100?'30-99':n<300?'100-299':'300+';}
+function tTop(){try{var R=aiRank();return R.top.slice(0,3);}catch(e){return [];}}
+sendNow=(function(o){return function(p,manual){TRK.manual=!!manual;try{return o.apply(this,arguments);}finally{TRK.manual=false;}};})(sendNow);
+submitForm=(function(o){return function(p){p=p||{};if(!p.lead_id)p.lead_id=newLeadId();var lid=p.lead_id,man=TRK.manual,gen=p.type==='일반 문의 / 컨설팅';
+  var top=tTop(),info={lead_id:lid,tab:mode,topic:tTopic(),budget_band:tBud(ai),matched:top.length?'yes':'no',matched_count:top.length,chosen_instructor:ai.want||TRK.chosen||'none'};
+  return o(p).then(function(ok){if(ok){TRK.submitted=true;if(gen)track('general_form_submit',{lead_id:lid,where:'widget'});else{info.send_mode=man?'manual':'auto';track(TRK.lead?'lead_update':'lead_submit',info);TRK.lead=1;}}return ok;});};})(submitForm);
+drawAI=(function(o){return function(){var r=o.apply(this,arguments);clearTimeout(TRK.t);TRK.t=setTimeout(function(){var top=tTop();
+  var ids=top.map(function(x){return (x.ins&&x.ins.key)||x.name;}).join(','),st=top.map(function(x){return x.lv;}).join(','),sig=ids+'|'+st+'|'+tTopic()+'|'+tBud(ai);
+  if(sig===TRK.shown)return;TRK.shown=sig;track('ai_result_shown',{top3_ids:ids||'none',top3_status:st||'none',topic:tTopic(),budget_band:tBud(ai),kind:ai.len==='long'?'long':(ai.kind||'none')});},1200);return r;};})(drawAI);
+function tField(t){return t.getAttribute('data-c')||t.name||t.id||t.getAttribute('data-abud')&&'budget'||'';}
+function tVal(t){var n=t.name||t.id;if(n==='ppl')return tPpl(t.value);if(t.type==='radio'||t.tagName==='SELECT')return String(t.value||'none').slice(0,40);return t.value?'filled':'empty';}
+function bindTrack(root){if(!root||root.getAttribute('data-pnm-trk'))return;root.setAttribute('data-pnm-trk','1');
+  root.addEventListener('click',function(ev){var t=ev.target;if(!t.closest)return;var b;
+    if((b=t.closest('[data-mode]'))){var m=b.getAttribute('data-mode');track('contact_tab_select',{tab:m});if(m==='staff')track('general_form_open',{from:'tab'});return;}
+    if((b=t.closest('#toStaff'))){track('general_form_open',{from:'ai_result'});return;}
+    if((b=t.closest('#toForm'))){track('general_form_open',{from:'staff_panel'});return;}
+    if((b=t.closest('[data-abud]'))&&b.closest('#af')){track('ai_field_change',{field:'budget',value:b.getAttribute('data-abud')});TRK.touched=true;TRK.last='budget';return;}
+    if((b=t.closest('#a-list [data-v]'))){track('ai_field_change',{field:'want',value:b.getAttribute('data-v')||'any'});return;}
+    if((b=t.closest('.pdfl a'))){track('proposal_pdf_download',{file:(b.getAttribute('href')||'').split('/').pop().slice(0,60)});return;}
+    var card=t.closest('article.rk');if(!card)return;var nm=(card.querySelector('.rkn1 b')||{}).textContent||'',rk=(card.className.match(/\br(\d)\b/)||[])[1]||'0';
+    if(t.closest('.rkv')){track('rec_video_play',{instructor:nm,rank:+rk});return;}
+    if(t.closest('.rkd summary')){if(!card.querySelector('.rkd').open)track('rec_detail_open',{instructor:nm,rank:+rk});return;}
+    if((b=t.closest('[data-pick],[data-addn]'))){TRK.chosen=nm;track('rec_card_click',{instructor:nm,rank:+rk,action:b.hasAttribute('data-pick')?'pick':'add'});return;}
+    track('rec_card_click',{instructor:nm,rank:+rk,action:'card'});},true);
+  root.addEventListener('change',function(ev){var t=ev.target;if(!t.closest||!t.closest('#af')||t.id==='a-want')return;track('ai_field_change',{field:tField(t),value:tVal(t)});},true);
+  root.addEventListener('focusin',function(ev){var t=ev.target;if(!t.closest||!t.closest('#af,#leave,#qf'))return;var f=tField(t);if(f){TRK.touched=true;TRK.last=(t.closest('#af')?'ai.':t.closest('#leave')?'contact.':'general.')+f;}},true);}
+function abandon(){if(TRK.ab||TRK.submitted||!TRK.touched)return;TRK.ab=true;track('form_abandon',{last_field:TRK.last||'none',tab:mode,transport_type:'beacon'});}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')abandon();});window.addEventListener('pagehide',abandon);
+function hostSubmit(ev){var t=ev.target;if(!t||!t.closest||(EMB&&EMB.contains(t)))return;var g=genForm();if(!g||!g.contains(t))return;if(ev.type==='click'&&!t.closest('._input_form_submit,[type=submit]'))return;var n=Date.now();if(n-TRK.gfs<5000)return;TRK.gfs=n;TRK.submitted=true;track('general_form_submit',{where:'host_form'});}
+if(EMB){document.addEventListener('submit',hostSubmit,true);document.addEventListener('click',hostSubmit,true);}
+
 function boot(){
   var app=EMB||$('#app'), page=EMB?'quote':document.documentElement.getAttribute('data-page'); if(EMB)EMB.classList.add('pnm-w');
   var j=function(u,inl){return inl?Promise.resolve(inl):fetch(ROOT+u,{cache:'no-cache'}).then(function(r){return r.json();});};
   Promise.all([
     j('data/instructors.json',window.PNM_INST_INLINE).then(function(d){INST=d.instructors||[];}).catch(function(){INST=[];}),
     (page==='quote'?j('data/sebasi.json',window.PNM_SEB_INLINE).then(function(d){SEB=d.speakers||[];}).catch(function(){SEB=[];}):Promise.resolve())
-  ]).then(function(){ if(page==='quote')renderQuote(app);else renderMain(app); count(); });
+  ]).then(function(){ if(page==='quote')renderQuote(app);else renderMain(app); count(); bindTrack(app); if(window.PNM_PENDING_MODE)track('contact_tab_select',{tab:window.PNM_PENDING_MODE,early:1}); });
   window.addEventListener('storage',count);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
