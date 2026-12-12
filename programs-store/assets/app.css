@@ -251,3 +251,17 @@ textarea.in{min-height:84px;resize:vertical}
 }
 @media (max-width:420px){.hd nav{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* nowrap labels on desktop + Korean keep-all (2026-12-12) */
+html[lang="ko"] body,#app{word-break:keep-all;overflow-wrap:anywhere}
+@media (min-width:769px){
+ .btn,.tchips button,.badge,.sbadge,.seg label,.tname,.tmeta,.lab,.kind,.ftags span{white-space:nowrap}
+ .ic{container-type:inline-size}
+ .acts .btn{min-width:0;padding-left:10px;padding-right:10px}
+}
+@media (min-width:769px) and (max-width:1280px){
+ .acts .btn{font-size:13px;gap:4px}
+ .tchips button{font-size:12.5px;padding:6px 10px}
+ .seg label{font-size:13px}
+}
+@container (max-width:330px){ .acts{grid-template-columns:1fr} }
