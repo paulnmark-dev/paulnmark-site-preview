@@ -1,6 +1,6 @@
-/* Paul&Mark AI 문의 위젯 로더 v20 (미리보기) */
-(function(){var s=document.currentScript;if(!s)return;var base=s.src.replace(/embed\/widget\.js.*$/,'');window.PNM_ROOT=base;var v='?v=20';
-var list=['data/content.js','assets/f.js','assets/app.js'];
+/* Paul&Mark AI 문의 위젯 로더 v21 (미리보기) */
+(function(){var s=document.currentScript;if(!s)return;var base=s.src.replace(/embed\/widget\.js.*$/,'');window.PNM_ROOT=base;var v='?v=21';
+var list=['data/content.js','assets/fit.js','assets/app.js'];
 /* load in parallel, execute in order */
 list.forEach(function(u){var t=document.createElement('script');t.src=base+u+v;t.async=false;document.head.appendChild(t);});
 function gf(E){var t=null,sel=E.getAttribute('data-general-form');if(sel){try{t=document.querySelector(sel);}catch(e){}if(t&&(t.contains(E)||E.contains(t)))t=null;}
