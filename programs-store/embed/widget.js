@@ -1,2 +1,2 @@
-/* Paul&Mark AI 문의 위젯 로더 v14 (미리보기) */
-(function(){var s=document.currentScript;if(!s)return;var base=s.src.replace(/embed\/widget\.js.*$/,'');window.PNM_ROOT=base;var v='?v=14';var list=['data/content.js','assets/f.js','assets/app.js'];(function next(i){if(i>=list.length)return;var t=document.createElement('script');t.src=base+list[i]+v;t.onload=function(){next(i+1);};document.head.appendChild(t);})(0);})();
+/* Paul&Mark AI 문의 위젯 로더 v15 (미리보기) */
+(function(){var s=document.currentScript;if(!s)return;var base=s.src.replace(/embed\/widget\.js.*$/,'');window.PNM_ROOT=base;var v='?v=15';var list=['data/content.js','assets/f.js','assets/app.js'];(function next(i){if(i>=list.length)return;var t=document.createElement('script');t.src=base+list[i]+v;t.onload=function(){next(i+1);};document.head.appendChild(t);})(0);})();
