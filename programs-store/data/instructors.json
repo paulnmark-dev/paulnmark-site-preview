@@ -1,5 +1,5 @@
 {
-  "_note": "형이 수정하는 파일. 강사 28명 = paulnmark.com/new-instructors 전체. group: \"프로그램\" | \"특강\", group_source \"draft\" = 재웅이 초안. conditions: flexible(뜻과 시간이 맞으면 금액 무관), regions(\"전국\" 또는 목록, null = 출장 협의), formats, note_public(화면에 보이는 한 줄). 강사료 금액은 공개 저장소라 여기 적지 않고 assets/f.js 에 암호화해 둠 (원본: 내부 rate-card.md). draft:true = 형 확인 필요. reason_tags: 형이 채우는 정성 태그(SAT, SKILL, FLEX, FAME, VALUE, HEART, FIELD, ENGAGE, CUSTOM, REPEAT, ENERGY). staff_type: 전임|전속|파트너|\"\" (전임·전속만 보장 문구).",
+  "_note": "형이 수정하는 파일. 강사 28명 = paulnmark.com/new-instructors 전체. group: \"프로그램\" | \"특강\", group_source \"draft\" = 재웅이 초안. conditions: flexible(뜻과 시간이 맞으면 금액 무관), regions(\"전국\" 또는 목록, null = 출장 협의), formats, note_public(화면에 보이는 한 줄). 강사료 금액은 공개 저장소라 여기 적지 않고 assets/f.js 에 암호화해 둠 (원본: 내부 rate-card.md). draft:true = 형 확인 필요. reason_tags: 형이 채우는 정성 태그(SAT, SKILL, FLEX, FAME, VALUE, HEART, FIELD, ENGAGE, CUSTOM, REPEAT, ENERGY). staff_type: 전임|전속|파트너|\"\" (전임·전속만 보장 문구). career_years_band: source가 confirmed일 때만 화면 표시·필터 적용. auto는 참고값(교육전략팀 확인 예정).",
   "instructors": [
     {
       "name": "최재웅",
@@ -158,8 +158,8 @@
       "staff_type": "전임",
       "staff_type_source": "confirmed (형, 2026-12-11)",
       "alumni": false,
-      "career_years_band": "5~7년",
-      "career_years_source": "auto(이력상 2020년부터)"
+      "career_years_band": "10년 이상",
+      "career_years_source": "confirmed (형, 2026-12-11)"
     },
     {
       "name": "문영준",
