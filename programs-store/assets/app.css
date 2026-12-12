@@ -318,6 +318,8 @@ textarea.in{min-height:84px;resize:vertical}
 .rkd{margin-top:8px}
 .rkd summary{cursor:pointer;font-size:13px;color:var(--mute);min-height:40px;display:flex;align-items:center}
 .rkd .chk{margin:0 0 8px}
+.itabs b{white-space:nowrap}
+@media (max-width:420px){.itabs:not(.ch) b{font-size:15px;letter-spacing:-.02em}.itabs.ch button b{font-size:19px}}
 /* V5 END */
 @media (min-width:640px){.seg{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:1fr 1fr}.rel{grid-template-columns:1fr 1fr}}
 @media (min-width:1000px){
