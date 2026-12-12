@@ -1,4 +1,4 @@
-/* Paul&Mark AI 문의 위젯 v9 (미리보기). 모든 규칙은 .pnm-w 안에서만 적용 */
+/* Paul&Mark AI 문의 위젯 v10 (미리보기). 모든 규칙은 .pnm-w 안에서만 적용 */
 .pnm-w{--red:#c61b2b;--red-dk:#9e1422;--ink:#141414;--ink2:#3a3a3a;--mute:#6b6b6b;--line:#e4e1dc;--paper:#faf8f4;--ok:#1f7a45;--okbg:#e8f5ec;--warn:#9a5b00;--warnbg:#fdf2dc;--no:#8a8a8a;--nobg:#f1f1f1;--info:#2b5c9e;--infobg:#e8f0fb;--serif:"Fraunces","Noto Serif KR",Georgia,serif;--sans:"Pretendard","Inter","Noto Sans KR",system-ui,sans-serif}
 .pnm-w,.pnm-w *{box-sizing:border-box;margin:0;padding:0}
 .pnm-w{-webkit-text-size-adjust:100%;scroll-padding-top:72px;scroll-padding-bottom:90px}
@@ -239,7 +239,8 @@
 .pnm-w .tline{font-size:14.5px}
 .pnm-w .sig-top h1{font-size:42px}
 .pnm-w .aiw{grid-template-columns:420px minmax(0,1fr);gap:36px}
-.pnm-w .aiw .lcol{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;align-self:start}
+.pnm-w .aiw .lcol{align-self:start}
+.pnm-w .aiw .lcol.stk{position:sticky;top:76px}
 .pnm-w .itabs{max-width:760px}
 }
 @media (max-width:360px){.pnm-w .tname{font-size:27px}
@@ -276,6 +277,39 @@
 .pnm-w .staffx p{margin-top:6px}
 .pnm-w .staffx .btn{margin-top:6px}
 .pnm-w [hidden]{display:none!important}
+.pnm-w .itabs.ch{grid-template-columns:1fr;gap:10px}
+.pnm-w .itabs.ch button{position:relative;min-height:0;padding:14px 16px;gap:6px}
+.pnm-w .itabs.ch b{font-size:19px}
+.pnm-w .itabs.ch .d{font-size:13.5px;line-height:1.5}
+.pnm-w .itabs.ch .bdg{position:absolute;right:12px;top:12px;font-size:11.5px;font-weight:900;color:#fff;background:var(--red);padding:3px 9px;border-radius:999px}
+.pnm-w .itabs.ch button.ai{border-color:var(--red);border-width:2.5px}
+.pnm-w .itabs.ch button.ai[aria-selected=true]{background:#FFF1EB;color:var(--ink)}
+.pnm-w .itabs.ch button.ai[aria-selected=true] .d{color:var(--ink2)}
+.pnm-w .itabs.ch button:not(.ai)[aria-selected=true]{background:var(--paper);color:var(--ink);border-color:var(--ink)}
+.pnm-w .itabs.ch button:not(.ai)[aria-selected=true] span{color:var(--ink2)}
+.pnm-w .itabs.ch button[aria-selected=false]{opacity:.92}
+.pnm-w .cap{font-size:15px;font-weight:800;margin:4px 0 2px;color:var(--ink)}
+.pnm-w .cap:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:middle}
+.pnm-w .seg.s2{grid-template-columns:1fr 1fr!important}
+.pnm-w .lnote{margin-top:8px!important;color:var(--red-dk)!important;font-weight:700}
+.pnm-w .recp,.pnm-w .pdfb{margin-top:16px}
+.pnm-w .recp h3,.pnm-w .pdfb h3{font-size:17px;margin-bottom:8px}
+.pnm-w .sgl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pnm-w .sgc{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:4px;align-content:start;border:1.5px solid var(--line);border-top:5px solid var(--c);border-radius:8px;padding:10px;background:#fff;min-height:44px}
+.pnm-w .sgc .sbadge{justify-self:start;font-size:9.5px;padding:2px 6px}
+.pnm-w .sgc b{font-size:15px;line-height:1.3}
+.pnm-w .sgc span:last-child{font-size:12.5px;color:var(--ink2);line-height:1.4}
+.pnm-w .sgc[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 1.5px var(--c) inset}
+.pnm-w .sgc:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.pnm-w .pdfb p{font-size:14px;color:var(--ink2)}
+.pnm-w .pdfl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+@media (min-width:640px){.pnm-w .itabs.ch{grid-template-columns:1fr 1fr}
+}
+.pnm-w .badge.b-gu{background:#111;color:#fff;border-color:#111;margin-left:6px}
+.pnm-w .badge.b-pt{background:#fff;color:var(--ink2);border:1px solid var(--line);margin-left:6px}
+.pnm-w .whyh{font-size:12.5px;font-weight:900;color:var(--red-dk);margin:10px 0 2px}
+.pnm-w .chk{list-style:none;padding:0;margin:6px 0 0;font-size:13px;color:var(--mute)}
+.pnm-w .chk li:before{content:"·";margin-right:6px}
 @media (min-width:640px){.pnm-w .seg{grid-template-columns:repeat(3,1fr)}
 .pnm-w .cards{grid-template-columns:1fr 1fr}
 .pnm-w .rel{grid-template-columns:1fr 1fr}
@@ -293,8 +327,7 @@
 }
 @media (prefers-reduced-motion:reduce){.pnm-w,.pnm-w *{transition:none!important}
 }
-
-/* ===== embed theme v9: paulnmark.com contact page ===== */
+/* ===== embed theme v10: paulnmark.com contact page ===== */
 .pnm-w{--red:#E8552A;--red-dk:#c9431c;--ink:#111;--ink2:#333;--line:rgba(17,17,17,.14);--paper:#FFFDF6;font-family:"Pretendard Variable",Pretendard,Inter,"Noto Sans KR",system-ui,sans-serif;color:#111;background:transparent;line-height:1.55;font-size:16px;word-break:keep-all;-webkit-font-smoothing:antialiased;text-align:left;width:100%}
 html.pnm-fun .pnm-w{--paper:#FFF8EE}
 .pnm-w [hidden]{display:none!important}
@@ -319,8 +352,13 @@ html.pnm-fun .pnm-w .btn.ghost{background:#fff;color:#111;border:2.4px solid #11
 html.pnm-fun .pnm-w .leave{border-width:2.4px}
 .pnm-w .itabs{gap:8px;margin:0 0 4px}
 .pnm-w .itabs button,.pnm-w .itabs a{border:1.5px solid #111;border-radius:12px;background:#fff;min-height:58px;padding:9px 12px}
+.pnm-w .itabs.ch button{padding:14px 16px;border-radius:14px}
+.pnm-w .itabs.ch button.ai{border:2.5px solid #E8552A}
+.pnm-w .itabs.ch button.ai[aria-selected=true]{background:#FFF1EB;color:#111}
+.pnm-w .itabs.ch button:not(.ai)[aria-selected=true]{background:#fff;color:#111;border:2.5px solid #111}
+html.pnm-fun .pnm-w .itabs.ch button.ai[aria-selected=true]{background:#FFE7DC}
 html.pnm-fun .pnm-w .itabs button{border-width:2.4px;border-radius:18px}
-.pnm-w .itabs [aria-selected=true]{background:#111;color:#fff}
+.pnm-w .itabs:not(.ch) [aria-selected=true]{background:#111;color:#fff}
 .pnm-w .kind label{border:1.5px solid #111;border-radius:10px;min-height:54px}
 .pnm-w .seg label,.pnm-w .bchips button{border:1.5px solid #111;border-radius:999px;min-height:42px}
 .pnm-w .bchips{gap:6px}
@@ -344,4 +382,6 @@ html.pnm-fun .pnm-w .itabs button{border-width:2.4px;border-radius:18px}
 .pnm-w .aires-h h2{font-size:19px;margin:6px 0 4px}
 .pnm-w [data-addn],.pnm-w #toStaff{display:none!important}
 .pnm-w .staffx h2{font-size:20px}
-@media (min-width:1000px){.pnm-w .aiw{grid-template-columns:400px minmax(0,1fr);gap:28px;padding-bottom:20px}.pnm-w .aiw .lcol{top:100px;max-height:calc(100vh - 116px)}.pnm-w .itabs{max-width:640px}}
+.pnm-w .cap{margin:6px 0 2px}
+.pnm-w .sgc{border-radius:10px}
+@media (min-width:1000px){.pnm-w .aiw{grid-template-columns:400px minmax(0,1fr);gap:28px;padding-bottom:20px}.pnm-w .aiw .lcol.stk{top:100px}.pnm-w .itabs{max-width:none}}
