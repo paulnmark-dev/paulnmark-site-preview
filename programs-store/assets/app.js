@@ -44,14 +44,14 @@ function header(){return '<div class="pv">Preview only · 강사 섭외·견적 
 function footer(){return '<footer class="ft"><div class="wrap">주식회사 폴앤마크 · info@paulnmark.com · 031-718-0199<br>미리보기 시안입니다. 실제 예약이나 결제가 이루어지지 않습니다.</div></footer>';}
 
 /* ===== tabs, contact, submit ===== */
-function itabs(where){return '<div class="itabs" role="tablist" aria-label="문의 방법">'+(where==='quote'?'<button type="button" role="tab" data-mode="ai" aria-controls="p-ai"><b>AI 문의</b><span>바로 확인</span></button><button type="button" role="tab" data-mode="staff" aria-controls="p-staff"><b>담당자 문의</b><span>사람이 직접 답해드려요</span></button>':'<button type="button" role="tab" aria-selected="true"><b>AI 문의</b><span>바로 확인</span></button><a role="tab" aria-selected="false" href="'+ROOT+'quote/?mode=staff"><b>담당자 문의</b><span>사람이 직접 답해드려요</span></a>')+'</div><p class="tel">직접 통화: <a href="tel:0317180199">031-718-0199</a></p>';}
-function leaveHTML(p){return '<div class="leave"><h2>이 조건으로 문의 남기기</h2><p class="note" style="margin-top:2px">연락처를 남기면 지금 조건과 AI 추천 결과가 담당자에게 바로 전달돼요. 맞는 강사가 없어도 담당자가 찾아 드립니다.</p><div class="g2"><div class="fld"><label for="L'+p+'-name">담당자 <i>*</i></label><input class="in" id="L'+p+'-name" data-c="name" autocomplete="name"></div><div class="fld"><label for="L'+p+'-tel">연락처 <i>*</i></label><input class="in" id="L'+p+'-tel" data-c="tel" type="tel" inputmode="tel" autocomplete="tel"></div></div><div class="g2"><div class="fld"><label for="L'+p+'-org">기관</label><input class="in" id="L'+p+'-org" data-c="org" autocomplete="organization"></div><div class="fld"><label for="L'+p+'-email">이메일</label><input class="in" id="L'+p+'-email" data-c="email" type="email" autocomplete="email"></div></div><p class="fyi">결과와 문의 내용은 폴앤마크 담당자에게도 전달됩니다.</p><label class="ck"><input type="checkbox" data-c="ok" id="L'+p+'-ok"><span>문의 안내를 위한 개인정보(담당자, 연락처, 기관, 이메일) 수집과 이용에 동의합니다. <i>*</i></span></label><button type="button" class="btn block" id="L'+p+'-send" style="margin-top:10px">이 조건으로 문의 남기기</button><p class="okmsg" id="L'+p+'-st" role="status"></p></div>';}
+function itabs(where){return '<div class="itabs'+(where==='quote'?' ch':'')+'" role="tablist" aria-label="문의 방법">'+(where==='quote'?'<button type="button" role="tab" data-mode="ai" aria-controls="p-ai" class="ai"><span class="bdg">바로 확인</span><b>AI 문의</b><span class="d">가능한 강사와 추천 프로그램을 보여드리고, 기본 제안서를 발송합니다.</span></button><button type="button" role="tab" data-mode="staff" aria-controls="p-staff"><b>담당자 문의</b><span class="d">보내주신 내용을 바탕으로 컨설팅 후 제안을 진행합니다.</span></button>':'<button type="button" role="tab" aria-selected="true"><b>AI 문의</b><span>바로 확인</span></button><a role="tab" aria-selected="false" href="'+ROOT+'quote/?mode=staff"><b>담당자 문의</b><span>사람이 직접 답해드려요</span></a>')+'</div>'+(where==='quote'?'<p class="cap">조건을 넣으면 강사별 가능 여부를 바로 알려드려요.</p>':'')+'<p class="tel">직접 통화: <a href="tel:0317180199">031-718-0199</a></p>';}
+function leaveHTML(p){return '<div class="leave"><h2>이 조건으로 문의 남기기</h2><p class="note" style="margin-top:2px">연락처를 남기면 지금 조건과 AI 추천 결과가 담당자에게 바로 전달돼요. 맞는 강사가 없어도 담당자가 찾아 드립니다.</p><div class="g2"><div class="fld"><label for="L'+p+'-name">담당자 <i>*</i></label><input class="in" id="L'+p+'-name" data-c="name" autocomplete="name"></div><div class="fld"><label for="L'+p+'-tel">연락처 <i>*</i></label><input class="in" id="L'+p+'-tel" data-c="tel" type="tel" inputmode="tel" autocomplete="tel"></div></div><div class="g2"><div class="fld"><label for="L'+p+'-org">기관</label><input class="in" id="L'+p+'-org" data-c="org" autocomplete="organization"></div><div class="fld"><label for="L'+p+'-email">이메일 <small style="display:inline;color:var(--mute)">(제안서 받을 주소)</small></label><input class="in" id="L'+p+'-email" data-c="email" type="email" autocomplete="email"></div></div><p class="fyi">결과와 문의 내용은 폴앤마크 담당자에게도 전달됩니다.</p><label class="ck"><input type="checkbox" data-c="ok" id="L'+p+'-ok"><span>문의 안내를 위한 개인정보(담당자, 연락처, 기관, 이메일) 수집과 이용에 동의합니다. <i>*</i></span></label><button type="button" class="btn block" id="L'+p+'-send" style="margin-top:10px">이 조건으로 문의 남기기</button><p class="okmsg" id="L'+p+'-st" role="status"></p></div>';}
 function bindLeave(p){var box=$('#leave');if(!box)return;var c=load(KCT,{});$$('[data-c]',box).forEach(function(i){var k=i.getAttribute('data-c');if(k==='ok')i.checked=!!c.ok;else i.value=c[k]||'';i.addEventListener(k==='ok'?'change':'input',function(){var cc=load(KCT,{});cc[k]=k==='ok'?i.checked:i.value;save(KCT,cc);scheduleAuto(p);});});$('#L'+p+'-send').addEventListener('click',function(){sendNow(p,true);});}
 function contactOK(){var c=load(KCT,{});return !!(c.name&&String(c.name).trim()&&c.tel&&String(c.tel).replace(/\D/g,'').length>=9&&c.ok);}
-var LASTREC={m:'',q:''};
+var LASTREC={m:'',q:'',pdf:'',sig:''};
 function payload(p){var c=load(KCT,{});
   if(p==='m'){var sig=brief.sig&&C.sigs[brief.sig];return {type:'AI 문의 (강사 찾기)',org:c.org,name:c.name,tel:c.tel,email:c.email,course:((sig?sig.name+' / ':'')+(brief.topic||'')+(topics().length?' #'+topics().map(topicLabel).join(' #'):'')).trim(),kind:lab(FMTS,F()),budget:budgetText(brief),ppl:brief.ppl,date:brief.date,region:'',want:'',rec:LASTREC.m,msg:'기관 유형: '+lab(ORGS,brief.org)};}
-  var s=ai.course&&C.sigs[ai.course];return {type:'AI 문의',org:c.org,name:c.name,tel:c.tel,email:c.email,course:(s?s.name:'')+(ai.free?(s?' / ':'')+ai.free:''),kind:ai.kind==='talk'?'특강':'강의 · '+lab(LFMTS,ai.lfmt),budget:budgetText(ai),ppl:ai.ppl,date:ai.date,region:ai.region,want:ai.want||'상관없음',rec:LASTREC.q,msg:''};}
+  var s=ai.course&&C.sigs[ai.course];return {type:'AI 문의',org:c.org,name:c.name,tel:c.tel,email:c.email,course:(s?s.name:'')+(ai.free?(s?' / ':'')+ai.free:''),kind:ai.len==='long'?'장기 (여러 회차·연간 과정·컨설팅)':(ai.kind==='talk'?'단기 · 특강':'단기 · 강의 '+lab(LFMTS,ai.lfmt)),budget:ai.len==='long'?'':budgetText(ai),ppl:ai.ppl,date:ai.date,region:ai.region,want:ai.want||'상관없음',rec:LASTREC.q,msg:(LASTREC.pdf?'기본 제안서 발송 요청 (이메일로):\n'+LASTREC.pdf:'기본 제안서: 분야 미정')};}
 function submitForm(p){var b=new URLSearchParams();Object.keys(ENT).forEach(function(k){if(p[k]!=null&&p[k]!=='')b.append('entry.'+ENT[k],String(p[k]));});return fetch(FORM,{method:'POST',mode:'no-cors',body:b}).then(function(){return true;},function(){return false;});}
 var AUTO={t:null,n:0};
 function scheduleAuto(p){clearTimeout(AUTO.t);if(!contactOK()||!$('#leave'))return;AUTO.t=setTimeout(function(){sendNow(p,false);},4000);}
@@ -146,7 +146,7 @@ function careerHTML(ins){
 }
 function cardHTML(ins,hits){
   var st=status(ins), inCart=cart().filter(function(c){return c.name===ins.name;})[0], np=(ins.conditions||{}).note_public;
-  var h='<article class="ic" data-name="'+esc(ins.name)+'"><div class="top"><div class="ph'+(ins.photo?'':' empty')+'">'+(ins.photo?'<img src="'+esc(ins.photo)+'" alt="'+esc(ins.name)+' 강사" loading="lazy">':esc(ins.name.charAt(0)))+'</div><div class="who"><b>'+esc(ins.name)+'</b>'+(ins.role?'<span class="r">'+esc(ins.role)+'</span>':'')+(ins.tagline?'<span class="t">'+esc(ins.tagline)+'</span>':'')+'<span class="badge '+st[0]+'">'+st[1]+'</span>'+(np?'<span class="np">"'+esc(np)+'"</span>':'')+'</div></div>';
+  var h='<article class="ic" data-name="'+esc(ins.name)+'"><div class="top"><div class="ph'+(ins.photo?'':' empty')+'">'+(ins.photo?'<img src="'+esc(ins.photo)+'" alt="'+esc(ins.name)+' 강사" loading="lazy">':esc(ins.name.charAt(0)))+'</div><div class="who"><b>'+esc(ins.name)+'</b>'+(ins.role?'<span class="r">'+esc(ins.role)+'</span>':'')+(ins.tagline?'<span class="t">'+esc(ins.tagline)+'</span>':'')+'<span class="badge '+st[0]+'">'+st[1]+'</span>'+staffBadge(ins)+(np?'<span class="np">"'+esc(np)+'"</span>':'')+'</div></div>';
   if(ins.programs&&ins.programs.length) h+='<div class="ftags">'+ins.programs.map(function(p){return '<span class="'+(hits.indexOf(p)>=0?'hit':'')+'">'+esc(p)+'</span>';}).join('')+'</div>';
   if(ins.videos&&ins.videos.length) h+='<div class="vids one">'+vbox(ins.videos[0])+'</div>';
   h+=careerHTML(ins);
@@ -222,53 +222,117 @@ function bindCards(root){
 function refresh(card,name){var it=cart().filter(function(x){return x.name===name;})[0];var a=$('[data-add]',card),v=$('[data-vid]',card);if(a){a.setAttribute('aria-pressed',it?'true':'false');a.textContent=it?'의뢰함에 담김':'의뢰함에 담기';}if(v){v.setAttribute('aria-pressed',it&&it.video?'true':'false');v.textContent=it&&it.video?'영상 요청됨':'이 강사 영상 받아보기';}}
 
 /* ===== AI 의뢰 ===== */
-var ai=load(KA,null)||{want:'',course:'',free:'',ppl:'',date:'',bt:'',bh:'',region:'',kind:'talk',lfmt:'half'};
+var ai=load(KA,null)||{len:'short',want:'',course:'',free:'',ppl:'',date:'',bt:'',bh:'',region:'',kind:'talk',lfmt:'half'};
 (function(){ if(!load(KA,null)){ ai.bt=brief.bt||'';ai.bh=brief.bh||''; ai.ppl=brief.ppl||''; ai.date=brief.date||''; ai.kind=brief.kind||'talk'; ai.lfmt=brief.lfmt||'half'; ai.course=brief.sig||''; ai.free=brief.topic||''; } })();
+if(!ai.len)ai.len='short'; if(ai.lfmt==='multi')ai.lfmt='half';
 function aiF(){return ai.kind==='talk'?'2h':(ai.lfmt||'half');}
-var LV={'가능':['b-ok',0],'협의 가능':['b-warn',1],'담당자 확인':['b-info',2],'섭외 확인 필요':['b-info',3],'불가':['b-no',4]};
+function aiSigs(){var s=ai.course&&C.sigs[ai.course],ids=[];function addCat(id){var c=catById(id);if(c)c.sigs.forEach(function(x){if(ids.indexOf(x)<0)ids.push(x);});}
+  if(s){ids.push(ai.course);var c0=catOfSig(ai.course);if(c0)addCat(c0.id);}
+  topicsOf(ai.free||'',[]).forEach(function(t){if(t==='dt'){if(ids.indexOf('dt')<0)ids.push('dt');addCat('plan');}else if(t==='4mat'){if(ids.indexOf('4mat')<0)ids.push('4mat');addCat('teach');}else addCat(t);});
+  return ids;}
+function aiPdfs(){var ids=[];function add(k){if(C.pdf&&C.pdf[k]&&ids.indexOf(k)<0)ids.push(k);}
+  if(ai.course&&C.sigs[ai.course]){var c=catOfSig(ai.course);if(c)add(c.id);if(ai.course==='4mat')add('plan');}
+  topicsOf(ai.free||'',[]).forEach(function(t){if(t==='dt')add('plan');else if(t==='4mat'){add('teach');add('plan');}else add(t);});
+  return ids;}
+var LV={'장기 과정은 담당자 협의':['b-info',2],'가능':['b-ok',0],'협의 가능':['b-warn',1],'담당자 확인':['b-info',2],'섭외 확인 필요':['b-info',3],'불가':['b-no',4]};
 function aiTags(){var sig=ai.course&&C.sigs[ai.course];var tps=topicsOf((ai.free||'')+' '+(sig?sig.name:''),sig?[sig.topic]:[]);var tags=tagsForTopics(tps);if(sig)sig.tags.forEach(function(t){if(tags.indexOf(t)<0)tags.push(t);});return {tags:tags,tps:tps};}
+var GUAR_TXT='폴앤마크가 보장하는 전임·전속 강사예요';
+var RT={SAT:'관련 강의 만족도가 높아요',SKILL:'강의력이 뛰어난 강사예요',FLEX:'가격 유연성은 물론, 평균 이상의 강의력을 갖췄어요',FAME:'이 분야의 저명도와 전문성이 높아요',VALUE:'분야 저명도는 보통이지만, 강의비가 합리적이에요',HEART:'진심 어린 마음으로 강의하는 강사예요',FIELD:'현장 경험이 풍부해요',ENGAGE:'참여형 진행이 강점이에요',CUSTOM:'조직 상황에 맞춘 맞춤 설계가 강점이에요',REPEAT:'재의뢰가 많은 강사예요',ENERGY:'에너지 넘치는 진행으로 몰입도가 높아요'};
+var BIGRE=/삼성|LG|SK|현대|포스코|POSCO|롯데|한화|CJ|GS|두산|KT(?![a-z])|신세계|아모레|네이버|카카오|농협|국민은행|KB|신한|하나은행|하나금융|우리은행|대한항공|LS(?![a-z])|효성|코오롱|이마트|미래에셋|메리츠|교보|한국타이어|넥센|대상그룹|대림|아워홈|종근당|S-OIL|에쓰오일|유한킴벌리|한진|기아|녹십자|GC|Yahoo|Google|Microsoft|IBM|SONY|소니|포르쉐|르노|까르띠에|GUCCI|몽클레르|푸르덴셜|대신증권|다케다/;
+var PUBRE=/공사|공단|교육청|교육지원청|시청|구청|도청|군청|진흥원|정부|국회|공무원|교육부|행정안전부|고용노동부|경찰|소방|국방|육군|해군|공군|한국수력원자력|한국전력|대법원|가정법원|행정법원|지방법원|검찰|연구회|문화재단|학생문화원|청소년수련관|Wee 센터/;
+var CERTRE=/Certif|Trainer|Facilitator|퍼실리테이터|Coach|지도자|지도사|상담사|인증|Practitioner|Specialist|Therapist|Teacher|전문가|MC/i;
+var CERTNO=/^(Bachelor|Master of|Diploma|Almost|Numerous|Self-taught|Professional|Market-based|Ongoing)|박사|과정|수료|이수|졸업|컨설팅/;
+var CTOP={'4mat':/4MAT/i,teach:/4MAT|Facilitat|퍼실리테이/i,plan:/4MAT/i,dt:/Design ?thinking|IDEO|디자인 ?씽킹/i,coach:/Coach|코칭|코치/i,lead:/Leader|리더/i,culture:/SmoothTeam|Appreciation|Apperciation|사랑의 언어|Love languages|Lovak/i,sim:/Marketplace/i,team:/레크리에이션|Recreation|SmoothTeam/i,counsel:/상담|Therapist|치료/i,act:/ACT Certified/i};
+function shortEv(s){s=String(s).replace(/^\d{4}(\s*[-~]\s*\d{4})?\.?\s*/,'');var i=s.indexOf(', ');return (i>8?s.slice(0,i):s).trim();}
+function bookTitle(s){s=String(s).replace(/^\d{4}\s+/,'').replace(/\s*[\[(][^\])]*[\])]\s*$/,'').trim();return s;}
+function factOf(ins){if(ins.__f)return ins.__f;var sec=function(re){return (ins.careers||[]).filter(function(s){return re.test(s.title);}).reduce(function(a,s){return a.concat(s.items||[]);},[]);};
+  var certs=sec(/^주요 자격$/).filter(function(x){return CERTRE.test(x)&&!CERTNO.test(x.replace(/^\d{4}\s+/,''));});
+  var books=ins.name==='이정화'?[]:sec(/^저서$/).filter(function(x){return x.length>3&&!/^외 다수$/.test(x);});
+  var media=sec(/^방송이력$/).filter(function(x){return !/관련 도서|\(.*북스\)$/.test(x);});
+  var lec=sec(/강의 이력|주요 경력|주요 이력|^경력$/);
+  var orgs=[];sec(/강의 이력|기업|기관|청소년|주요 경력|주요 이력|^경력$/).forEach(function(l){l.split(/,\s*/).forEach(function(n){n=n.replace(/\s*외 다수$/,'').trim();if(n)orgs.push(n);});});
+  var big=[];orgs.forEach(function(n){if(BIGRE.test(n)&&!PUBRE.test(n)&&big.indexOf(n)<0)big.push(n);});
+  var pub=[];orgs.forEach(function(n){if(PUBRE.test(n)&&pub.indexOf(n)<0)pub.push(n);});
+  var univ=sec(/^대학$/).join(', ').split(/,\s*/).filter(Boolean);lec.forEach(function(l){if(/대학교|University|대학원/.test(l)&&univ.indexOf(l)<0)univ.push(l);});
+  var lec2=sec(/강의 이력/);var exec=lec2.filter(function(l){return /임원|팀장|경영진|CEO|관리자|부서장|본부장|지점장|\bExecs?\b|\bVP\b/.test(l)&&!/학생 팀장/.test(l);});
+  var eng=lec2.filter(function(l){return /English|영어로 강의/.test(l);}).concat(sec(/주요 자격/).filter(function(l){return /한\/영/.test(l);}));
+  var yrs='';lec.concat(sec(/소개/)).some(function(l){var m=l.match(/강의\s*경력\s*(\d+)\s*년|(\d+)\s*년\s*(?:간|이상)?\s*(?:의\s*)?(?:강의|교육)\s*경력/);if(m){yrs=m[1]||m[2];return true;}return false;});
+  ins.__f={certs:certs,books:books,media:media,big:big,pub:pub,univ:univ,exec:exec,eng:eng,years:yrs};return ins.__f;}
+function certFor(F,keys){var hit=null;keys.some(function(k){var re=CTOP[k];if(!re)return false;var c=F.certs.filter(function(x){return re.test(x);});if(c.length){hit=c.filter(function(x){return /Master|Advanced/i.test(x);})[0]||c[0];return true;}return false;});return hit;}
+function factReasons(ins,keys,kwRes){var F=factOf(ins),r=[];
+  var tc=certFor(F,keys||[]);if(tc)r.push({k:'CERT',t:'이 분야 전문 자격을 갖췄어요 ('+shortEv(tc)+')',ev:tc});
+  var rb=(kwRes&&kwRes.length)?F.books.filter(function(b){return kwRes.some(function(re){return re.test(b);});})[0]:null;if(rb)r.push({k:'BOOK',t:'관련 저서가 있어요: 『'+bookTitle(rb)+'』',ev:rb});
+  if(F.exec.length)r.push({k:'EXEC',t:'임원·리더 대상 강의 이력이 있어요',ev:F.exec[0]});
+  if(F.big.length>=3)r.push({k:'BIGCO',t:'대기업 출강 이력이 많아요',ev:F.big.slice(0,3).join(', ')});
+  if(F.media.length)r.push({k:'MEDIA',t:'세바시·방송 출연 강사예요',ev:F.media[0]});
+  var o=[];
+  if(!tc&&F.certs.length)o.push({k:'CERT',t:'전문 자격 보유: '+shortEv(F.certs.filter(function(x){return /Master|Advanced/i.test(x);})[0]||F.certs[0]),ev:F.certs[0],generic:1});
+  if(!rb&&F.books.length)o.push({k:'BOOK',t:'저서가 있어요: 『'+bookTitle(F.books[0])+'』',ev:F.books[0],generic:1});
+  if(F.pub.length)o.push({k:'PUBLIC',t:'공공기관 출강 이력이 있어요',ev:F.pub.slice(0,2).join(', ')});
+  if(F.univ.length)o.push({k:'UNIV',t:'대학 강의 이력이 있어요',ev:F.univ.slice(0,2).join(', ')});
+  if(F.eng.length)o.push({k:'ENG',t:'영어 강의가 가능해요',ev:F.eng[0]});
+  if(F.years)o.push({k:'YEARS',t:'강의 경력 '+F.years+'년',ev:F.years+'년'});
+  return {main:r,other:o};}
 function aiStatus(ins){
-  var f=aiF(), cond=ins.conditions||{}, rs=[], lv;
+  var f=aiF(), cond=ins.conditions||{}, why=[], chk=[], lv;
   var fmtName=f==='2h'?'특강':lab(LFMTS,f);
-  if(cond.formats&&cond.formats.indexOf(fmtName)<0) return {lv:'불가',rs:['특강만 진행하는 강사예요']};
+  if(cond.formats&&cond.formats.indexOf(fmtName)<0) return {lv:'불가',why:[],chk:['특강만 진행하는 강사예요']};
   var fc=feeCheck(ins.name,ai), tk=ai.kind==='talk';
-  if(cond.flexible){lv='협의 가능';rs.push('취지가 맞으면 금액 협의');}
-  else if(fc===null){lv='담당자 확인';rs.push('섭외 조건 확인 중');}
-  else if(fc==='none'){lv='협의 가능';rs.push('예산을 고르면 가능 여부를 바로 볼 수 있어요');}
-  else if(fc==='ok'){lv='가능';rs.push(tk?'예산이 이 강사의 특강 조건에 맞아요':'시간당 예산이 이 강사의 조건에 맞아요');}
-  else if(fc==='warn'){lv='협의 가능';rs.push(tk?'예산이 이 강사의 기본 조건보다 조금 낮아요. 협의해 볼 수 있어요':'시간당 예산이 이 강사의 조건보다 조금 낮아요. 협의해 볼 수 있어요');}
-  else{lv='불가';rs.push(tk?'예산이 이 강사의 최소 조건보다 낮아요':'시간당 예산이 이 강사의 최소 조건보다 낮아요');}
-  if(f==='multi') rs.push('여러 회차는 회차별로 견적을 드려요');
-  if(ai.region&&ai.region!=='온라인'){
-    if(cond.regions==='전국'){ if(cond.note_public) rs.push('"'+cond.note_public+'"'); }
-    else if(METRO.indexOf(ai.region)<0){rs.push('이 지역('+ai.region+')은 출장 협의가 필요해요');if(lv==='가능')lv='협의 가능';}
-  } else if(cond.note_public) rs.push('"'+cond.note_public+'"');
-  rs.push(ai.date?'날짜('+ai.date+')는 강사 일정 확인 필요':'날짜는 강사 일정 확인 필요');
-  return {lv:lv,rs:rs};
+  if(cond.flexible){lv='협의 가능';chk.push('취지가 맞으면 금액 협의');}
+  else if(fc===null){lv='담당자 확인';chk.push('섭외 조건 확인 중');}
+  else if(fc==='none'){lv='협의 가능';chk.push('예산을 고르면 가능 여부를 바로 볼 수 있어요');}
+  else if(fc==='ok'){lv='가능';why.push('예산 안에서 섭외 가능해요');}
+  else if(fc==='warn'){lv='협의 가능';chk.push('예산이 약간 부족해 협의가 필요해요');}
+  else{lv='불가';chk.push(tk?'예산이 이 강사의 최소 조건보다 낮아요':'시간당 예산이 이 강사의 최소 조건보다 낮아요');}
+  if(cond.note_public) why.push('"'+cond.note_public+'"');
+  if(ai.region&&ai.region!=='온라인'&&cond.regions!=='전국'&&METRO.indexOf(ai.region)<0){chk.push('이 지역('+ai.region+')은 출장 협의가 필요해요');if(lv==='가능')lv='협의 가능';}
+  chk.push(ai.date?'날짜('+ai.date+')는 강사 일정 확인 필요':'날짜는 강사 일정 확인 필요');
+  return {lv:lv,why:why,chk:chk};
 }
+function careerHit(ins,tps){var res=(C.topics||[]).filter(function(t){return tps.indexOf(t.id)>=0;}).map(function(t){return t.kw;});var sig=ai.course&&C.sigs[ai.course];if(sig){var ws=sig.name.replace(/[()]/g,'').split(/\s+/).filter(function(w){return w.length>=2;});if(ws.length)res.push(new RegExp(ws.join('|')));}if(!res.length)return '';var hit='';(ins.careers||[]).some(function(s){return /강의 이력|주요 경력|^경력$/.test(s.title)&&(s.items||[]).some(function(it){if(res.some(function(r){return r.test(it);})){hit=it;return true;}return false;});});return hit;}
+function aiKeys(tps){var m={'4mat':['4mat'],ttt:['teach','4mat'],sim:['sim'],dt:['dt'],teamlead:['lead'],viking:['lead'],act:['act','coach'],orgc:['culture'],onboard:['culture','team']};var k=(ai.course&&m[ai.course]?m[ai.course]:[]).concat(tps||[]);var f=ai.free||'';if(/팀빌딩|레크리에이션/.test(f))k.push('team');if(/상담|심리/.test(f))k.push('counsel');if(/시뮬레이션|마켓플레이스|Marketplace/i.test(f))k.push('sim');return k;}
+function aiKws(tps){var res=(C.topics||[]).filter(function(t){return (tps||[]).indexOf(t.id)>=0;}).map(function(t){return t.kw;});var sig=ai.course&&C.sigs[ai.course];if(sig){var ws=sig.name.replace(/[()]/g,'').split(/\s+/).filter(function(w){return w.length>=2;});if(ws.length)res.push(new RegExp(ws.join('|')));}return res;}
+function staffBadge(ins){var s=ins&&ins.staff_type;return s==='전임'||s==='전속'?'<span class="badge b-gu">'+s+'</span>':(s==='파트너'?'<span class="badge b-pt">파트너</span>':'');}
+function buildWhy(ins,hit,base,tps){var w=[],st=ins.staff_type;if(st==='전임'||st==='전속')w.push(GUAR_TXT);(ins.reason_tags||[]).filter(function(k){return RT[k];}).slice(0,2).forEach(function(k){w.push(RT[k]);});
+  var fr=factReasons(ins,aiKeys(tps),aiKws(tps)),pool=fr.main.map(function(x){return x.t;});if(hit.length)pool.push("'"+hit.join(', ')+"' 분야 강사예요");(base||[]).forEach(function(x){pool.push(x);});var ch=careerHit(ins,tps);if(ch)pool.push('관련 출강 이력이 있어요: '+ch);fr.other.forEach(function(x){pool.push(x.t);});
+  pool.forEach(function(x){if(w.length<3&&w.indexOf(x)<0)w.push(x);});
+  return {why:w,extra:(base||[]).filter(function(x){return w.indexOf(x)<0;})};}
 function aiRank(){
   var T=aiTags(), f=aiF(), out=[], wantObj=null;
-  INST.forEach(function(ins,i){var hit=tagHits(ins,T.tags);var s=aiStatus(ins);var rs=s.rs.slice();if(hit.length)rs.unshift("'"+hit.join(', ')+"' 분야 강사예요 (강사 페이지 분야 태그)");out.push({type:'pm',ins:ins,name:ins.name,rel:hit.length,lv:s.lv,rs:rs,i:i});});
+  if(ai.len==='long'){
+    INST.forEach(function(ins,i){if(ins.group!=='프로그램')return;var hit=tagHits(ins,T.tags),cond=ins.conditions||{},chk=['장기 과정은 담당자가 컨설팅 후 제안드려요'];
+      if(ai.region&&ai.region!=='온라인'&&cond.regions!=='전국'&&METRO.indexOf(ai.region)<0)chk.push('이 지역('+ai.region+')은 출장 협의가 필요해요');
+      chk.push(ai.date?'날짜('+ai.date+')는 강사 일정 확인 필요':'날짜는 강사 일정 확인 필요');
+      var bw=buildWhy(ins,hit,cond.note_public?['"'+cond.note_public+'"']:[],T.tps);out.push({type:'pm',ins:ins,name:ins.name,rel:hit.length,lv:'장기 과정은 담당자 협의',why:bw.why,chk:bw.extra.concat(chk),i:i});});
+    out.sort(function(a,b){return (b.rel-a.rel)||(a.i-b.i);});
+    var topL=[];if(ai.want){out.forEach(function(x){if(x.name===ai.want){var w=Object.assign({},x);w.chk=['희망하신 강사예요'].concat(x.chk);topL.push(w);}});}
+    out.forEach(function(x){if(topL.length<3&&x.rel&&!topL.some(function(t){return t.name===x.name;}))topL.push(x);});
+    return {top:topL,others:out.filter(function(x){return !topL.some(function(t){return t.name===x.name;});}),seb:[],tags:T.tags};
+  }
+  INST.forEach(function(ins,i){var hit=tagHits(ins,T.tags);var s=aiStatus(ins);var bw=s.lv==='불가'?{why:[],extra:[]}:buildWhy(ins,hit,s.why,T.tps);out.push({type:'pm',ins:ins,name:ins.name,rel:hit.length,lv:s.lv,why:bw.why,chk:bw.extra.concat(s.chk),i:i});});
   out.sort(function(a,b){if(!!b.rel!==!!a.rel)return b.rel?1:-1;var d=LV[a.lv][1]-LV[b.lv][1];if(d)return d;if(b.rel!==a.rel)return b.rel-a.rel;return a.i-b.i;});
   var seb=[];
-  SEB.forEach(function(s,i){var txt=s.talk;var rel=topicsOf(txt,[]).filter(function(t){return T.tps.indexOf(t)>=0;}).length;var sig=ai.course&&C.sigs[ai.course];if(sig&&txt.indexOf(sig.name.replace(/\s/g,'').slice(0,2))>=0)rel++;seb.push({type:'seb',s:s,name:s.name,rel:rel,lv:f==='2h'?'섭외 확인 필요':'불가',rs:f==='2h'?['세바시 연사 섭외는 폴앤마크가 세바시와 확인 후 회신','세바시 강연: '+s.talk]:['세바시 연사는 특강만 추천해요'],i:i});});
+  SEB.forEach(function(s,i){var txt=s.talk;var rel=topicsOf(txt,[]).filter(function(t){return T.tps.indexOf(t)>=0;}).length;var sig=ai.course&&C.sigs[ai.course];if(sig&&txt.indexOf(sig.name.replace(/\s/g,'').slice(0,2))>=0)rel++;seb.push({type:'seb',s:s,name:s.name,rel:rel,lv:f==='2h'?'섭외 확인 필요':'불가',why:f==='2h'?['세바시 강연 연사예요','세바시 강연: "'+s.talk+'"']:[],chk:f==='2h'?['세바시 연사 섭외는 폴앤마크가 세바시와 확인 후 회신']:['세바시 연사는 특강만 추천해요'],i:i});});
   seb.sort(function(a,b){return (b.rel-a.rel)||(a.i-b.i);});
   if(ai.want){out.concat(seb).forEach(function(x){if(x.name===ai.want)wantObj=x;});}
   var top=[];
-  if(wantObj){var w=Object.assign({},wantObj);w.rs=['희망하신 강사예요'].concat(w.rs);top.push(w);}
+  if(wantObj){var w=Object.assign({},wantObj);w.chk=['희망하신 강사예요'].concat(w.chk);top.push(w);}
   function add(x){if(top.length>=3)return;if(top.some(function(t){return t.name===x.name;}))return;top.push(x);}
   out.forEach(function(x){if(x.rel&&x.lv!=='불가')add(x);});
   if(f==='2h') seb.forEach(function(x){if(x.rel)add(x);});
-  out.forEach(function(x){if(!x.rel&&x.lv==='가능'){var y=Object.assign({},x);y.rs=['이 과정 분야 태그는 없지만 조건이 맞는 폴앤마크 강사예요'].concat(x.rs);add(y);}});
+  out.forEach(function(x){if(!x.rel&&x.lv==='가능'){var y=Object.assign({},x);y.chk=['이 과정 분야 태그는 없지만 조건이 맞는 폴앤마크 강사예요'].concat(x.chk);add(y);}});
   var others=out.filter(function(x){return !top.some(function(t){return t.name===x.name;});});
   var sebMore=f==='2h'?seb.filter(function(x){return !top.some(function(t){return t.name===x.name;});}):[];
   return {top:top,others:others,seb:sebMore,tags:T.tags};
 }
+
 function personRow(x,rank){
   var b=LV[x.lv]||['b-info',2];
   var ph=x.type==='pm'?(x.ins.photo?'<img src="'+esc(x.ins.photo)+'" alt="" loading="lazy">':'<span class="ph0"></span>'):'<img src="'+ytThumb(x.s.video)+'" alt="" loading="lazy" class="sebimg">';
   var role=x.type==='pm'?(x.ins.role||''):(x.s.role||'');
-  var h='<article class="rk'+(rank?' r'+rank:'')+'">'+(rank?'<span class="rkn">'+rank+'순위</span>':'')+'<div class="rkt">'+ph+'<div><b>'+esc(x.name)+'</b><span class="pool">'+(x.type==='pm'?'폴앤마크 강사':'세바시 특강 연사')+(role?' · '+esc(role):'')+'</span><span class="badge '+b[0]+'">'+esc(x.lv)+'</span></div></div><ul class="why">'+x.rs.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul>';
+  var h='<article class="rk'+(rank?' r'+rank:'')+'">'+(rank?'<span class="rkn">'+rank+'순위</span>':'')+'<div class="rkt">'+ph+'<div><b>'+esc(x.name)+'</b><span class="pool">'+(x.type==='pm'?'폴앤마크 강사':'세바시 특강 연사')+(role?' · '+esc(role):'')+'</span><span class="badge '+b[0]+'">'+esc(x.lv)+'</span>'+(x.type==='pm'?staffBadge(x.ins):'')+'</div></div>';
+  if(x.why&&x.why.length) h+='<p class="whyh">추천 이유</p><ul class="why">'+x.why.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul>';
+  if(x.chk&&x.chk.length) h+='<ul class="chk">'+x.chk.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul>';
   if(x.type==='pm') h+='<div class="rka"><button type="button" class="btn sm" data-addn="'+esc(x.name)+'">의뢰함에 담기</button></div>';
   else h+='<div class="rka"><a class="btn ghost sm" href="https://www.youtube.com/watch?v='+esc(x.s.video)+'" target="_blank" rel="noopener">세바시 강연 보기</a><button type="button" class="btn sm" data-addn="'+esc(x.name)+'" data-seb="1">의뢰함에 담기</button></div>';
   return h+'</article>';
@@ -276,9 +340,10 @@ function personRow(x,rank){
 function aiFormHTML(){
   var sigOpts=Object.keys(C.sigs||{}).map(function(k){return '<option value="'+k+'">'+esc(C.sigs[k].name)+'</option>';}).join('');
   return '<form class="panel aif" id="af" novalidate><h2>AI 문의</h2><p class="note" style="margin-top:2px">입력하면 바로 1·2·3순위 강사와 이유를 보여 드려요. 강사료 금액은 보여 드리지 않습니다.</p>'+
+  '<div class="fld"><span class="lb" id="a-ll">과정 길이</span><div class="kind" role="radiogroup" aria-labelledby="a-ll"><label><input type="radio" name="alen" value="short"><span><b>단기</b><small>특강·하루 워크숍</small></span></label><label><input type="radio" name="alen" value="long"><span><b>장기</b><small>여러 회차·연간 과정·컨설팅</small></span></label></div><p class="note lnote" id="a-longnote" hidden>장기 과정은 담당자가 컨설팅 후 제안드려요. 맞는 프로그램과 강사를 먼저 보여드려요.</p></div>'+
   '<div class="fld"><label for="a-course">원하는 교육과정</label><select class="in" id="a-course" name="course"><option value="">직접 입력</option>'+sigOpts+'</select><input class="in" id="a-free" name="free" style="margin-top:8px" autocomplete="off" placeholder="직접 입력하거나 고민을 적어 주세요"></div>'+
-  '<div class="fld"><span class="lb" id="a-lk">종류</span><div class="kind" role="radiogroup" aria-labelledby="a-lk"><label><input type="radio" name="akind" value="talk"><span><b>특강</b><small>2시간 내외</small></span></label><label><input type="radio" name="akind" value="lecture"><span><b>강의 (워크숍)</b><small>반나절 이상</small></span></label></div><div class="lf" id="a-lf"><div class="seg s3" role="radiogroup" aria-label="강의 길이">'+LFMTS.map(function(x){return '<label><input type="radio" name="alfmt" value="'+x[0]+'"><span>'+x[1]+'</span></label>';}).join('')+'</div></div></div>'+
-  '<div class="fld"><span class="lb">비용 (예산)</span><div id="a-bud"></div><small id="a-bh"></small></div>'+
+  '<div id="a-shortonly"><div class="fld"><span class="lb" id="a-lk">종류</span><div class="kind" role="radiogroup" aria-labelledby="a-lk"><label><input type="radio" name="akind" value="talk"><span><b>특강</b><small>2시간 내외</small></span></label><label><input type="radio" name="akind" value="lecture"><span><b>강의 (워크숍)</b><small>반나절 이상</small></span></label></div><div class="lf" id="a-lf"><div class="seg s2" role="radiogroup" aria-label="강의 길이">'+LFMTS.slice(0,2).map(function(x){return '<label><input type="radio" name="alfmt" value="'+x[0]+'"><span>'+x[1]+'</span></label>';}).join('')+'</div></div></div>'+
+  '<div class="fld"><span class="lb">비용 (예산)</span><div id="a-bud"></div><small id="a-bh"></small></div></div>'+
   '<details class="more" id="a-more"><summary>더 정확하게 <small>희망 강사 · 인원 · 일시 · 지역 (선택)</small></summary>'+
   '<div class="fld"><label for="a-want">희망 강사</label><div class="combo"><input class="in" id="a-want" role="combobox" aria-expanded="false" aria-controls="a-list" aria-autocomplete="list" autocomplete="off" placeholder="상관없음 (이름으로 검색)"><button type="button" class="clr" id="a-clr" aria-label="희망 강사 지우기">상관없음</button><ul id="a-list" role="listbox" hidden></ul></div></div>'+
   '<div class="g2"><div class="fld"><label for="a-ppl">인원</label><input class="in" id="a-ppl" name="ppl" type="number" min="1" inputmode="numeric" placeholder="예: 40"></div><div class="fld"><label for="a-date">일시</label><input class="in" id="a-date" name="date" type="date"></div></div>'+
@@ -287,30 +352,39 @@ function aiFormHTML(){
 function drawAI(){
   var el=$('#airesult'); if(!el) return;
   var R=aiRank(), sig=ai.course&&C.sigs[ai.course];
-  var q=[(sig?sig.name:(ai.free||'과정 미정')), ai.kind==='talk'?'특강':'강의 · '+lab(LFMTS,ai.lfmt)];
-  if(ai.ppl)q.push(ai.ppl+'명'); if(ai.date)q.push(ai.date); if(budgetText(ai))q.push(budgetText(ai)); if(ai.region)q.push(ai.region); q.push('희망 강사: '+(ai.want||'상관없음'));
+  var LG=ai.len==='long';
+  var q=[(sig?sig.name:(ai.free||'과정 미정')), LG?'장기 과정':(ai.kind==='talk'?'단기 · 특강':'단기 · 강의 '+lab(LFMTS,ai.lfmt))];
+  if(ai.ppl)q.push(ai.ppl+'명'); if(ai.date)q.push(ai.date); if(!LG&&budgetText(ai))q.push(budgetText(ai)); if(ai.region)q.push(ai.region); q.push('희망 강사: '+(ai.want||'상관없음'));
   var h='<div class="aires-h"><span class="lab">AI 추천 초안, 담당자가 확정</span><h2>추천 강사</h2><div class="sum">'+q.map(function(s){return '<span>'+esc(s)+'</span>';}).join('')+'</div></div>';
+  if(LG) h+='<div class="notice">장기 과정은 담당자가 컨설팅 후 제안드려요. 아래 강사와 프로그램은 참고용 추천입니다.</div>';
   if(!R.top.length) h+='<div class="rec"><b>담당자가 강사를 추천해 드립니다</b><p>지금 조건에 맞는 강사를 바로 고르기 어려워요. 담당자에게 의뢰하시면 맞는 강사를 찾아 연락드립니다.</p></div>';
   h+=R.top.map(function(x,i){return personRow(x,i+1);}).join('');
   if(R.top.length&&R.top.length<3) h+='<p class="note">조건에 맞는 강사가 적어요. 담당자에게 의뢰하시면 조건을 조정해 더 찾아 드려요.</p>';
   if(ai.kind==='talk'&&R.top.some(function(x){return x.type==='seb';})) h+='<p class="note">특강은 폴앤마크 강사를 먼저 추천하고, 그다음 세바시 연사를 보여 드려요. 세바시 연사 섭외는 폴앤마크가 세바시와 확인 후 회신합니다.</p>';
+  var SG=aiSigs(), PD=aiPdfs();
+  h+='<div class="recp"><h3>추천 프로그램</h3>'+(SG.length?'<div class="sgl">'+SG.slice(0,4).map(function(k){var g=C.sigs[k],c=catOfSig(k);return '<button type="button" class="sgc" data-setc="'+k+'" style="--c:'+(c?c.color:'#B82020')+'" aria-pressed="'+(ai.course===k?'true':'false')+'"><span class="sbadge">SIGNATURE</span><b>'+esc(g.name)+'</b><span>'+esc(g.line)+'</span></button>';}).join('')+'</div>':'<p class="note">교육과정을 고르거나 고민을 적으면 맞는 시그니처 프로그램을 골라 드려요.</p>')+'</div>';
+  var pdl=PD.length?PD:Object.keys(C.pdf||{});
+  h+='<div class="pdfb"><h3>기본 제안서</h3><p>입력하신 이메일로 기본 제안서를 보내드립니다.'+(PD.length?'':' 분야를 고르면 맞는 제안서만 골라 드려요.')+'</p><div class="pdfl">'+pdl.map(function(k){return '<a class="btn ghost sm" href="'+esc(C.pdf[k][1])+'" target="_blank" rel="noopener" download>'+esc(PD.length?C.pdf[k][0]:(catById(k)?catById(k).label:k)+' 제안서')+' PDF</a>';}).join('')+'</div></div>';
+  LASTREC.pdf=PD.map(function(k){return C.pdf[k][0]+' ('+C.pdf[k][1]+')';}).join('\n');
+  LASTREC.sig=SG.slice(0,4).map(function(k){return C.sigs[k].name;}).join(', ');
   h+='<button type="button" class="btn block" id="toStaff" style="margin-top:12px">이 추천으로 담당자 문의하기</button>';
   h+='<details class="tgrp"><summary>다른 폴앤마크 강사 '+R.others.length+'명 상태 보기</summary><div class="rkl">'+R.others.map(function(x){return personRow(x,0);}).join('')+'</div></details>';
   if(R.seb.length) h+='<details class="tgrp"><summary>세바시 특강 연사 '+R.seb.length+'명 보기 <small>섭외 확인 필요</small></summary><p class="note">세바시 연사 섭외는 폴앤마크가 세바시와 확인 후 회신합니다. 출처: 세바시 유튜브 채널 강연 제목.</p><div class="rkl">'+R.seb.map(function(x){return personRow(x,0);}).join('')+'</div></details>';
   el.innerHTML=h;
-  LASTREC.q=R.top.length?R.top.map(function(x,i){return (i+1)+'순위 '+x.name+' ('+x.lv+'): '+x.rs.join(' / ');}).join('\n'):'맞는 강사 없음, 담당자 추천 필요'; scheduleAuto('q');
+  LASTREC.q=(R.top.length?R.top.map(function(x,i){return (i+1)+'순위 '+x.name+' ('+x.lv+'): '+(x.why||[]).concat(x.chk||[]).join(' / ');}).join('\n'):'맞는 강사 없음, 담당자 추천 필요')+(LASTREC.sig?'\n추천 프로그램: '+LASTREC.sig:''); scheduleAuto('q'); updSticky();
+  $$('[data-setc]',el).forEach(function(b){b.addEventListener('click',function(){ai.course=b.getAttribute('data-setc');save(KA,ai);var fc=$('#a-course');if(fc)fc.value=ai.course;drawAI();});});
   $$('[data-addn]',el).forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-addn'),c=cart();if(!c.some(function(x){return x.name===n;})){c.push({name:n,video:false,seb:!!b.getAttribute('data-seb')});setCart(c);}b.textContent='의뢰함에 담김';b.setAttribute('aria-pressed','true');toast(n+' 님을 의뢰함에 담았어요');});});
-  $('#toStaff').addEventListener('click',function(){var c=cart();R.top.forEach(function(x){if(!c.some(function(y){return y.name===x.name;}))c.push({name:x.name,video:false,seb:x.type==='seb'});});setCart(c);save('pnm-ai-last',{q:q.join(' · '),top:R.top.map(function(x,i){return (i+1)+'순위 '+x.name+' ('+x.lv+'): '+x.rs.join(' / ');})});setMode('staff');drawQ();var m=$('#q-msg');if(m&&!m.value)m.value='AI 추천 결과로 문의합니다.\n'+q.join(' · ');if(EMB)EMB.scrollIntoView({block:'start'});else window.scrollTo(0,0);});
+  $('#toStaff').addEventListener('click',function(){var c=cart();R.top.forEach(function(x){if(!c.some(function(y){return y.name===x.name;}))c.push({name:x.name,video:false,seb:x.type==='seb'});});setCart(c);save('pnm-ai-last',{q:q.join(' · '),top:R.top.map(function(x,i){return (i+1)+'순위 '+x.name+' ('+x.lv+'): '+(x.why||[]).concat(x.chk||[]).join(' / ');})});setMode('staff');drawQ();var m=$('#q-msg');if(m&&!m.value)m.value='AI 추천 결과로 문의합니다.\n'+q.join(' · ');if(EMB)EMB.scrollIntoView({block:'start'});else window.scrollTo(0,0);});
 }
 function bindAI(){
   var f=$('#af');
   f.course.value=ai.course||''; f.free.value=ai.free||''; f.ppl.value=ai.ppl||''; f.date.value=ai.date||''; f.region.value=ai.region||'';
   $('#a-want').value=ai.want||'';
-  function sync(){$$('input[name=akind]',f).forEach(function(r){r.checked=r.value===ai.kind;});$$('input[name=alfmt]',f).forEach(function(r){r.checked=r.value===ai.lfmt;});$('#a-lf').hidden=ai.kind!=='lecture';var bw=$('#a-bud');bw.innerHTML=budChips(ai,'abud');$$('[data-abud]',bw).forEach(function(b){b.addEventListener('click',function(){var k=ai.kind==='talk'?'bt':'bh',v=b.getAttribute('data-abud');ai[k]=ai[k]===v?'':v;save(KA,ai);sync();drawAI();});});$('#a-bh').textContent=(budgetText(ai)?budgetText(ai)+' · ':'')+(ai.kind==='talk'?'특강 강사료 기준':'강의는 시간당 강사료 기준')+', 부가세 별도';$('#a-clr').hidden=!ai.want;}
+  function sync(){$$('input[name=alen]',f).forEach(function(r){r.checked=r.value===ai.len;});$('#a-shortonly').hidden=ai.len==='long';$('#a-longnote').hidden=ai.len!=='long';$$('input[name=akind]',f).forEach(function(r){r.checked=r.value===ai.kind;});$$('input[name=alfmt]',f).forEach(function(r){r.checked=r.value===ai.lfmt;});$('#a-lf').hidden=ai.kind!=='lecture';var bw=$('#a-bud');bw.innerHTML=budChips(ai,'abud');$$('[data-abud]',bw).forEach(function(b){b.addEventListener('click',function(){var k=ai.kind==='talk'?'bt':'bh',v=b.getAttribute('data-abud');ai[k]=ai[k]===v?'':v;save(KA,ai);sync();drawAI();});});$('#a-bh').textContent=(budgetText(ai)?budgetText(ai)+' · ':'')+(ai.kind==='talk'?'특강 강사료 기준':'강의는 시간당 강사료 기준')+', 부가세 별도';$('#a-clr').hidden=!ai.want;}
   sync();
   function upd(ev){var t=ev.target;if(t.id==='a-want')return;
     ai.course=f.course.value;ai.free=f.free.value;ai.ppl=f.ppl.value;ai.date=f.date.value;ai.region=f.region.value;
-    var k=$('input[name=akind]:checked',f);if(k)ai.kind=k.value;var l=$('input[name=alfmt]:checked',f);if(l)ai.lfmt=l.value;
+    var k=$('input[name=akind]:checked',f);if(k)ai.kind=k.value;var l=$('input[name=alfmt]:checked',f);if(l)ai.lfmt=l.value;var lg=$('input[name=alen]:checked',f);if(lg)ai.len=lg.value;
     save(KA,ai);sync();drawAI();}
   f.addEventListener('input',upd);f.addEventListener('change',upd);
   // combobox
@@ -322,14 +396,18 @@ function bindAI(){
   inp.addEventListener('focus',show);inp.addEventListener('input',show);inp.addEventListener('blur',function(){setTimeout(hide,120);var v=inp.value.trim();var ok=INST.some(function(i){return i.name===v;})||SEB.some(function(s){return s.name===v;});if(!ok&&v!==ai.want){inp.value=ai.want||'';}});
   inp.addEventListener('keydown',function(e){var li=$$('li',list);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(list.hidden)show();li=$$('li',list);act=(act+(e.key==='ArrowDown'?1:-1)+li.length)%li.length;li.forEach(function(x,i){x.setAttribute('aria-selected',i===act?'true':'false');});}else if(e.key==='Enter'){e.preventDefault();if(act>=0&&li[act])choose(li[act].getAttribute('data-v'));}else if(e.key==='Escape'){hide();}});
   $('#a-clr').addEventListener('click',function(){choose('');});
+  var am=$('#a-more'); if(am) am.addEventListener('toggle',updSticky);
+  window.addEventListener('resize',updSticky);
   drawAI();
 }
 
 /* ===== quote / inquiry ===== */
+function updSticky(){var lc=$('.lcol');if(!lc)return;var on=window.innerWidth>=1000&&lc.offsetHeight<window.innerHeight-120;lc.classList.toggle('stk',on);}
+function headerBottom(){var b=0,seen=[];[0.1,0.3,0.5,0.7,0.9].forEach(function(fx){var els=document.elementsFromPoint?document.elementsFromPoint(window.innerWidth*fx,4):[];els.forEach(function(e){for(var n=e;n&&n!==document.body&&n!==document.documentElement;n=n.parentElement){if(seen.indexOf(n)>=0)break;seen.push(n);if(EMB&&EMB.contains(n))break;var p=getComputedStyle(n).position;if(p==='fixed'||p==='sticky'){var r=n.getBoundingClientRect();if(r.top<=8&&r.height<window.innerHeight*0.5)b=Math.max(b,r.bottom);}}});});return b;}
 function goHostForm(){var t=null,s=document.querySelector('._input_form_submit');if(s)t=s.closest('form');
   if(!t)t=document.querySelector('#contact-form')||document.querySelector('.inquiry');
   if(!t){var fs=Array.prototype.slice.call(document.querySelectorAll('form'));t=fs.filter(function(f){return !EMB||!EMB.contains(f);})[0]||null;}
-  var y=t?t.getBoundingClientRect().top+window.pageYOffset-110:document.documentElement.scrollHeight;
+  var y=t?t.getBoundingClientRect().top+window.pageYOffset-(headerBottom()+16):document.documentElement.scrollHeight;
   window.scrollTo(0,Math.max(0,y));
   if(t){var f=t.querySelector('input,textarea');if(f)setTimeout(function(){try{f.focus({preventScroll:true});}catch(e){}},600);}}
 var mode='ai';
