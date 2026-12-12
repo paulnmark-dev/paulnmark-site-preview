@@ -236,7 +236,7 @@ textarea.in{min-height:84px;resize:vertical}
 .rka{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .rkl .rk{margin-top:8px}
 .h2s{font-size:18px;margin-bottom:8px}
-@media (min-width:1000px){.tiles{grid-template-columns:repeat(3,1fr);gap:14px}.tile{padding:18px 18px 16px}.tname{font-size:46px}.tline{font-size:14.5px}.sig-top h1{font-size:42px}.aiw{grid-template-columns:420px minmax(0,1fr);gap:36px}.aiw .aif{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}.itabs{max-width:760px}}
+@media (min-width:1000px){.tiles{grid-template-columns:repeat(3,1fr);gap:14px}.tile{padding:18px 18px 16px}.tname{font-size:46px}.tline{font-size:14.5px}.sig-top h1{font-size:42px}.aiw{grid-template-columns:420px minmax(0,1fr);gap:36px}.aiw .lcol{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;align-self:start}.itabs{max-width:760px}}
 @media (max-width:360px){.tname{font-size:27px}}
 .itabs{margin:0 0 6px}
 #bf .itabs{margin-top:0}
@@ -260,6 +260,14 @@ textarea.in{min-height:84px;resize:vertical}
 .cth{margin-top:14px!important}
 #p-ai .rcol #leave{margin-top:16px}
 @media (min-width:1000px){.bchips{grid-template-columns:repeat(3,1fr)}.vids.one .vbox{flex-basis:100%}}
+.lcol{min-width:0}
+.lcol #leave{margin-top:14px}
+.lcol .leave{margin-bottom:0}
+.fyi{font-size:13px;color:var(--ink2);background:var(--paper);border-radius:4px;padding:8px 10px;margin-top:12px}
+.staffx{max-width:640px}
+.staffx p{margin-top:6px}
+.staffx .btn{margin-top:6px}
+[hidden]{display:none!important}
 /* V5 END */
 @media (min-width:640px){.seg{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:1fr 1fr}.rel{grid-template-columns:1fr 1fr}}
 @media (min-width:1000px){

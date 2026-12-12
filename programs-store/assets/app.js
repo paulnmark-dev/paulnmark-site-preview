@@ -45,7 +45,7 @@ function footer(){return '<footer class="ft"><div class="wrap">주식회사 폴�
 
 /* ===== tabs, contact, submit ===== */
 function itabs(where){return '<div class="itabs" role="tablist" aria-label="문의 방법">'+(where==='quote'?'<button type="button" role="tab" data-mode="ai" aria-controls="p-ai"><b>AI 문의</b><span>바로 확인</span></button><button type="button" role="tab" data-mode="staff" aria-controls="p-staff"><b>담당자 문의</b><span>사람이 직접 답해드려요</span></button>':'<button type="button" role="tab" aria-selected="true"><b>AI 문의</b><span>바로 확인</span></button><a role="tab" aria-selected="false" href="'+ROOT+'quote/?mode=staff"><b>담당자 문의</b><span>사람이 직접 답해드려요</span></a>')+'</div><p class="tel">직접 통화: <a href="tel:0317180199">031-718-0199</a></p>';}
-function leaveHTML(p){return '<div class="leave"><h2>이 조건으로 문의 남기기</h2><p class="note" style="margin-top:2px">연락처를 남기면 지금 조건과 AI 추천 결과가 담당자에게 바로 전달돼요. 맞는 강사가 없어도 담당자가 찾아 드립니다.</p><div class="g2"><div class="fld"><label for="L'+p+'-name">담당자 <i>*</i></label><input class="in" id="L'+p+'-name" data-c="name" autocomplete="name"></div><div class="fld"><label for="L'+p+'-tel">연락처 <i>*</i></label><input class="in" id="L'+p+'-tel" data-c="tel" type="tel" inputmode="tel" autocomplete="tel"></div></div><div class="g2"><div class="fld"><label for="L'+p+'-org">기관</label><input class="in" id="L'+p+'-org" data-c="org" autocomplete="organization"></div><div class="fld"><label for="L'+p+'-email">이메일</label><input class="in" id="L'+p+'-email" data-c="email" type="email" autocomplete="email"></div></div><label class="ck"><input type="checkbox" data-c="ok" id="L'+p+'-ok"><span>문의 안내를 위한 개인정보(담당자, 연락처, 기관, 이메일) 수집과 이용에 동의합니다. <i>*</i></span></label><button type="button" class="btn block" id="L'+p+'-send" style="margin-top:10px">이 조건으로 문의 남기기</button><p class="okmsg" id="L'+p+'-st" role="status"></p></div>';}
+function leaveHTML(p){return '<div class="leave"><h2>이 조건으로 문의 남기기</h2><p class="note" style="margin-top:2px">연락처를 남기면 지금 조건과 AI 추천 결과가 담당자에게 바로 전달돼요. 맞는 강사가 없어도 담당자가 찾아 드립니다.</p><div class="g2"><div class="fld"><label for="L'+p+'-name">담당자 <i>*</i></label><input class="in" id="L'+p+'-name" data-c="name" autocomplete="name"></div><div class="fld"><label for="L'+p+'-tel">연락처 <i>*</i></label><input class="in" id="L'+p+'-tel" data-c="tel" type="tel" inputmode="tel" autocomplete="tel"></div></div><div class="g2"><div class="fld"><label for="L'+p+'-org">기관</label><input class="in" id="L'+p+'-org" data-c="org" autocomplete="organization"></div><div class="fld"><label for="L'+p+'-email">이메일</label><input class="in" id="L'+p+'-email" data-c="email" type="email" autocomplete="email"></div></div><p class="fyi">결과와 문의 내용은 폴앤마크 담당자에게도 전달됩니다.</p><label class="ck"><input type="checkbox" data-c="ok" id="L'+p+'-ok"><span>문의 안내를 위한 개인정보(담당자, 연락처, 기관, 이메일) 수집과 이용에 동의합니다. <i>*</i></span></label><button type="button" class="btn block" id="L'+p+'-send" style="margin-top:10px">이 조건으로 문의 남기기</button><p class="okmsg" id="L'+p+'-st" role="status"></p></div>';}
 function bindLeave(p){var box=$('#leave');if(!box)return;var c=load(KCT,{});$$('[data-c]',box).forEach(function(i){var k=i.getAttribute('data-c');if(k==='ok')i.checked=!!c.ok;else i.value=c[k]||'';i.addEventListener(k==='ok'?'change':'input',function(){var cc=load(KCT,{});cc[k]=k==='ok'?i.checked:i.value;save(KCT,cc);scheduleAuto(p);});});$('#L'+p+'-send').addEventListener('click',function(){sendNow(p,true);});}
 function contactOK(){var c=load(KCT,{});return !!(c.name&&String(c.name).trim()&&c.tel&&String(c.tel).replace(/\D/g,'').length>=9&&c.ok);}
 var LASTREC={m:'',q:''};
@@ -276,12 +276,13 @@ function personRow(x,rank){
 function aiFormHTML(){
   var sigOpts=Object.keys(C.sigs||{}).map(function(k){return '<option value="'+k+'">'+esc(C.sigs[k].name)+'</option>';}).join('');
   return '<form class="panel aif" id="af" novalidate><h2>AI 문의</h2><p class="note" style="margin-top:2px">입력하면 바로 1·2·3순위 강사와 이유를 보여 드려요. 강사료 금액은 보여 드리지 않습니다.</p>'+
-  '<div class="fld"><label for="a-want">희망 강사 <small style="display:inline;color:var(--mute)">(선택)</small></label><div class="combo"><input class="in" id="a-want" role="combobox" aria-expanded="false" aria-controls="a-list" aria-autocomplete="list" autocomplete="off" placeholder="상관없음 (이름으로 검색)"><button type="button" class="clr" id="a-clr" aria-label="희망 강사 지우기">상관없음</button><ul id="a-list" role="listbox" hidden></ul></div></div>'+
   '<div class="fld"><label for="a-course">원하는 교육과정</label><select class="in" id="a-course" name="course"><option value="">직접 입력</option>'+sigOpts+'</select><input class="in" id="a-free" name="free" style="margin-top:8px" autocomplete="off" placeholder="직접 입력하거나 고민을 적어 주세요"></div>'+
-  '<div class="g2"><div class="fld"><label for="a-ppl">인원</label><input class="in" id="a-ppl" name="ppl" type="number" min="1" inputmode="numeric" placeholder="예: 40"></div><div class="fld"><label for="a-date">일시</label><input class="in" id="a-date" name="date" type="date"></div></div>'+
+  '<div class="fld"><span class="lb" id="a-lk">종류</span><div class="kind" role="radiogroup" aria-labelledby="a-lk"><label><input type="radio" name="akind" value="talk"><span><b>특강</b><small>2시간 내외</small></span></label><label><input type="radio" name="akind" value="lecture"><span><b>강의 (워크숍)</b><small>반나절 이상</small></span></label></div><div class="lf" id="a-lf"><div class="seg s3" role="radiogroup" aria-label="강의 길이">'+LFMTS.map(function(x){return '<label><input type="radio" name="alfmt" value="'+x[0]+'"><span>'+x[1]+'</span></label>';}).join('')+'</div></div></div>'+
   '<div class="fld"><span class="lb">비용 (예산)</span><div id="a-bud"></div><small id="a-bh"></small></div>'+
-  '<div class="fld"><label for="a-region">강의장 위치 (시·도)</label><select class="in" id="a-region" name="region"><option value="">선택</option>'+(C.regions||[]).map(function(r){return '<option>'+r+'</option>';}).join('')+'</select></div>'+
-  '<div class="fld"><span class="lb" id="a-lk">종류</span><div class="kind" role="radiogroup" aria-labelledby="a-lk"><label><input type="radio" name="akind" value="talk"><span><b>특강</b><small>2시간 내외</small></span></label><label><input type="radio" name="akind" value="lecture"><span><b>강의 (워크숍)</b><small>반나절 이상</small></span></label></div><div class="lf" id="a-lf"><div class="seg s3" role="radiogroup" aria-label="강의 길이">'+LFMTS.map(function(x){return '<label><input type="radio" name="alfmt" value="'+x[0]+'"><span>'+x[1]+'</span></label>';}).join('')+'</div></div></div></form>';
+  '<details class="more" id="a-more"><summary>더 정확하게 <small>희망 강사 · 인원 · 일시 · 지역 (선택)</small></summary>'+
+  '<div class="fld"><label for="a-want">희망 강사</label><div class="combo"><input class="in" id="a-want" role="combobox" aria-expanded="false" aria-controls="a-list" aria-autocomplete="list" autocomplete="off" placeholder="상관없음 (이름으로 검색)"><button type="button" class="clr" id="a-clr" aria-label="희망 강사 지우기">상관없음</button><ul id="a-list" role="listbox" hidden></ul></div></div>'+
+  '<div class="g2"><div class="fld"><label for="a-ppl">인원</label><input class="in" id="a-ppl" name="ppl" type="number" min="1" inputmode="numeric" placeholder="예: 40"></div><div class="fld"><label for="a-date">일시</label><input class="in" id="a-date" name="date" type="date"></div></div>'+
+  '<div class="fld"><label for="a-region">강의장 위치 (시·도)</label><select class="in" id="a-region" name="region"><option value="">선택</option>'+(C.regions||[]).map(function(r){return '<option>'+r+'</option>';}).join('')+'</select></div></details></form>';
 }
 function drawAI(){
   var el=$('#airesult'); if(!el) return;
@@ -325,12 +326,20 @@ function bindAI(){
 }
 
 /* ===== quote / inquiry ===== */
+function goHostForm(){var t=null,s=document.querySelector('._input_form_submit');if(s)t=s.closest('form');
+  if(!t)t=document.querySelector('#contact-form')||document.querySelector('.inquiry');
+  if(!t){var fs=Array.prototype.slice.call(document.querySelectorAll('form'));t=fs.filter(function(f){return !EMB||!EMB.contains(f);})[0]||null;}
+  var y=t?t.getBoundingClientRect().top+window.pageYOffset-110:document.documentElement.scrollHeight;
+  window.scrollTo(0,Math.max(0,y));
+  if(t){var f=t.querySelector('input,textarea');if(f)setTimeout(function(){try{f.focus({preventScroll:true});}catch(e){}},600);}}
 var mode='ai';
 function setMode(m){mode=m;$$('[data-mode]').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-mode')===m?'true':'false');});$('#p-ai').hidden=m!=='ai';$('#p-staff').hidden=m!=='staff';if(!EMB){try{history.replaceState(null,'','?mode='+m);}catch(e){}}}
 function renderQuote(app){
   var m0=EMB?(EMB.getAttribute('data-mode')||'ai'):new URLSearchParams(location.search).get('mode'); mode=m0==='staff'?'staff':(m0==='ai'?'ai':(cart().length?'staff':'ai'));
   var h=(EMB?'<div class="emb">':header()+'<main class="wrap"><div class="qhead"><div class="eyebrow">문의</div><h1>어떻게 문의할까요?</h1></div>')+itabs('quote')+'';
-  h+='<section id="p-ai" role="tabpanel" class="aiw">'+aiFormHTML()+'<div class="rcol"><div id="airesult" aria-live="polite"></div><section id="leave">'+leaveHTML('q')+'</section></div></section>';
+  h+='<section id="p-ai" role="tabpanel" class="aiw"><div class="lcol">'+aiFormHTML()+'<section id="leave">'+leaveHTML('q')+'</section></div><div class="rcol"><div id="airesult" aria-live="polite"></div></div></section>';
+  if(EMB){h+='<section id="p-staff" role="tabpanel" hidden><div class="panel staffx"><h2>담당자 문의</h2><p>사람이 직접 답해드려요. 아래 문의 양식을 작성해 주세요.</p><p class="tel">직접 통화: <a href="tel:0317180199">031-718-0199</a></p><button type="button" class="btn" id="toForm">문의 양식으로 가기</button></div></section></div>';}
+  else {
   h+='<section id="p-staff" role="tabpanel" hidden><div class="qwrap"><div><h2 class="h2s">의뢰함</h2><div id="ctx"></div><div id="ql"></div><p style="margin-top:10px"><a class="btn ghost sm" href="'+ROOT+'#results">강사 더 보기</a></p><p class="note">부가세 별도, 진단·교재·교통비 별도. 예상 범위이며 정확한 견적은 담당자가 확인 후 보내드립니다.</p></div>';
   h+='<form class="panel f" id="qf" novalidate><h2>담당자 문의</h2><p class="note" style="margin-top:0">사람이 직접 읽고 답해드려요.</p>'+
   '<div class="fld"><label for="q-org">기관 <i>*</i></label><input class="in" id="q-org" name="org" autocomplete="organization" required></div>'+
@@ -339,11 +348,12 @@ function renderQuote(app){
   '<div class="fld"><label for="q-email">이메일 <i>*</i></label><input class="in" id="q-email" name="email" type="email" autocomplete="email" required></div>'+
   '<div class="fld"><label for="q-msg">내용</label><textarea class="in" id="q-msg" name="msg" placeholder="교육 목적, 대상, 원하는 강사 등을 자유롭게 적어 주세요"></textarea></div>'+
   '<label class="ck"><input type="checkbox" id="q-ok" required><span>의뢰 안내를 위한 개인정보(기관, 담당자, 연락처, 이메일) 수집과 이용에 동의합니다. <i style="color:var(--red);font-style:normal">*</i></span></label>'+
-  '<div class="err" id="qerr" role="alert"></div><button class="btn block" type="submit" style="margin-top:6px">담당자에게 보내기</button><p class="okmsg" id="qok" role="status"></p></form></div></section>'+(EMB?'</div>':'</main>'+footer());
+  '<div class="err" id="qerr" role="alert"></div><button class="btn block" type="submit" style="margin-top:6px">담당자에게 보내기</button><p class="okmsg" id="qok" role="status"></p></form></div></section></main>'+footer();}
   app.innerHTML=h;
   $$('[data-mode]').forEach(function(b){b.addEventListener('click',function(){setMode(b.getAttribute('data-mode'));});});
   setMode(mode); bindAI(); bindLeave('q'); drawQ();
-  $('#qf').addEventListener('submit',function(e){
+  var tf=$('#toForm'); if(tf) tf.addEventListener('click',goHostForm);
+  if($('#qf')) $('#qf').addEventListener('submit',function(e){
     e.preventDefault();var f=e.target,err=$('#qerr'),c=cart();
     var v={org:f.org.value.trim(),name:f.name.value.trim(),email:f.email.value.trim(),tel:f.tel.value.trim(),msg:f.msg.value.trim()};
     if(!v.org||!v.name||!v.email||!v.tel){err.textContent='필수 항목을 모두 입력해 주세요.';return;}
