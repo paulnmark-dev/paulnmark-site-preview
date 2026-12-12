@@ -146,7 +146,7 @@ function careerHTML(ins){
 }
 function cardHTML(ins,hits){
   var st=status(ins), inCart=cart().filter(function(c){return c.name===ins.name;})[0], np=(ins.conditions||{}).note_public;
-  var h='<article class="ic" data-name="'+esc(ins.name)+'"><div class="top"><div class="ph'+(ins.photo?'':' empty')+'">'+(ins.photo?'<img src="'+esc(ins.photo)+'" alt="'+esc(ins.name)+' 강사" loading="lazy">':esc(ins.name.charAt(0)))+'</div><div class="who"><b>'+esc(ins.name)+'</b>'+(ins.role?'<span class="r">'+esc(ins.role)+'</span>':'')+(ins.tagline?'<span class="t">'+esc(ins.tagline)+'</span>':'')+'<span class="badge '+st[0]+'">'+st[1]+'</span>'+staffBadge(ins)+(ins.career_years_band?'<span class="cyt">강의 경력 '+esc(ins.career_years_band)+'</span>':'')+(np?'<span class="np">"'+esc(np)+'"</span>':'')+'</div></div>';
+  var h='<article class="ic" data-name="'+esc(ins.name)+'"><div class="top"><div class="ph'+(ins.photo?'':' empty')+'">'+(ins.photo?'<img src="'+esc(ins.photo)+'" alt="'+esc(ins.name)+' 강사" loading="lazy">':esc(ins.name.charAt(0)))+'</div><div class="who"><b>'+esc(ins.name)+'</b>'+(ins.role?'<span class="r">'+esc(ins.role)+'</span>':'')+(ins.tagline?'<span class="t">'+esc(ins.tagline)+'</span>':'')+'<span class="badge '+st[0]+'">'+st[1]+'</span>'+staffBadge(ins)+(cyBand(ins)?'<span class="cyt">강의 경력 '+esc(cyBand(ins))+'</span>':'')+(np?'<span class="np">"'+esc(np)+'"</span>':'')+'</div></div>';
   if(ins.programs&&ins.programs.length) h+='<div class="ftags">'+ins.programs.map(function(p){return '<span class="'+(hits.indexOf(p)>=0?'hit':'')+'">'+esc(p)+'</span>';}).join('')+'</div>';
   if(ins.videos&&ins.videos.length) h+='<div class="vids one">'+vbox(ins.videos[0])+'</div>';
   h+=careerHTML(ins);
@@ -271,7 +271,7 @@ function factReasons(ins,keys,kwRes){var F=factOf(ins),r=[];
   if(F.pub.length)o.push({k:'PUBLIC',t:'공공기관 출강 이력이 있어요',ev:F.pub.slice(0,2).join(', ')});
   if(F.univ.length)o.push({k:'UNIV',t:'대학 강의 이력이 있어요',ev:F.univ.slice(0,2).join(', ')});
   if(F.eng.length)o.push({k:'ENG',t:'영어 강의가 가능해요',ev:F.eng[0]});
-  if(ins.career_years_band)o.push({k:'YEARS',t:'강의 경력 '+ins.career_years_band+(/하$/.test(ins.career_years_band)?'예요':'이에요'),ev:ins.career_years_source||''});
+  var cyb=/^confirmed/.test(ins.career_years_source||'')?ins.career_years_band:'';if(cyb)o.push({k:'YEARS',t:'강의 경력 '+cyb+(/하$/.test(cyb)?'예요':'이에요'),ev:ins.career_years_source||''});
   return {main:r,other:o};}
 function aiStatus(ins){
   var f=aiF(), cond=ins.conditions||{}, why=[], chk=[], lv;
@@ -298,7 +298,8 @@ function buildWhy(ins,hit,base,tps){var w=[],st=ins.staff_type;if(st==='전임'|
   pool.forEach(function(x){if(w.length<3&&w.indexOf(x)<0)w.push(x);});
   return {why:w,extra:(base||[]).filter(function(x){return w.indexOf(x)<0;})};}
 var CYB={'3년 이하':1,'3~5년':2,'5~7년':3,'7~10년':4,'10년 이상':5};
-function cyOK(ins){if(!ai.cy)return true;var b=CYB[ins.career_years_band||'']||0;return ai.cy==='10'?b>=5:b>=3;}
+function cyBand(ins){return ins&&/^confirmed/.test(ins.career_years_source||'')?(ins.career_years_band||''):'';}
+function cyOK(ins){if(!ai.cy)return true;var c=cyBand(ins);if(!c)return true;var b=CYB[c]||0;return ai.cy==='10'?b>=5:b>=3;}
 function stRank(x){if(x.type!=='pm')return 5;var s=x.ins.staff_type;return s==='전임'?0:s==='전속'?1:s==='파트너'?(x.ins.alumni?2:3):4;}
 function lvRank(l){return ({'가능':0,'협의 가능':1,'담당자 확인':2,'불가':9})[l]!==undefined?({'가능':0,'협의 가능':1,'담당자 확인':2,'불가':9})[l]:3;}
 function aiRank(){
@@ -335,10 +336,10 @@ function personRow(x,rank){
   var ph=pm?(x.ins.photo?'<img src="'+esc(x.ins.photo)+'" alt="" loading="lazy">':'<span class="ph0">'+esc(x.name.charAt(0))+'</span>'):'<span class="ph0">'+esc(x.name.charAt(0))+'</span>';
   var role=pm?(x.ins.role||''):(x.s.role||'');
   var v=pm?((x.ins.videos||[])[0]||null):{id:x.s.video,title:'세바시 강연: '+x.s.talk};
-  var h='<article class="rk'+(rank?' r'+rank:'')+'">'+'<div class="rkt">'+ph+'<div class="rkm"><div class="rkn1">'+(rank?'<span class="rkn">'+rank+'</span>':'')+'<b>'+esc(x.name)+'</b>'+(pm?staffBadge(x.ins):'<span class="badge b-pt">세바시</span>')+'</div><span class="badge '+b[0]+'">'+esc(x.lv)+'</span>'+(pm&&x.ins.career_years_band?'<span class="cyt">강의 경력 '+esc(x.ins.career_years_band)+'</span>':'')+'</div></div>';
+  var h='<article class="rk'+(rank?' r'+rank:'')+'">'+'<div class="rkt">'+ph+'<div class="rkm"><div class="rkn1">'+(rank?'<span class="rkn">'+rank+'</span>':'')+'<b>'+esc(x.name)+'</b>'+(pm?staffBadge(x.ins):'<span class="badge b-pt">세바시</span>')+'</div><span class="badge '+b[0]+'">'+esc(x.lv)+'</span>'+(pm&&cyBand(x.ins)?'<span class="cyt">강의 경력 '+esc(cyBand(x.ins))+'</span>':'')+'</div></div>';
   if(x.why&&x.why.length) h+='<ul class="why">'+x.why.slice(0,3).map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul>';
   if(v&&v.id) h+='<a class="rkv" href="https://www.youtube.com/watch?v='+esc(v.id)+'" target="_blank" rel="noopener" aria-label="영상 보기: '+esc(v.title||x.name)+'"><img src="'+ytThumb(v.id)+'" alt="" loading="lazy">'+PLAY+'<span>'+esc(v.title||'')+'</span></a>';
-  var more=[(pm?'폴앤마크 강사':'세바시 특강 연사')+(role?' · '+role:'')].concat(pm&&ai.cy&&!cyOK(x.ins)?['선택하신 강의 경력 조건과 맞지 않거나 확인이 필요해요']:[]).concat(x.chk||[]);
+  var more=[(pm?'폴앤마크 강사':'세바시 특강 연사')+(role?' · '+role:'')].concat(pm&&ai.cy?(!cyBand(x.ins)?['강의 경력 확인 중이에요 (담당자가 확인해 드려요)']:(!cyOK(x.ins)?['선택하신 강의 경력 조건과 맞지 않아요']:[])):[]).concat(x.chk||[]);
   h+='<details class="rkd"><summary>자세히</summary><ul class="chk">'+more.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul></details>';
   h+='<div class="rka">'+(EMB?'<button type="button" class="btn sm" data-pick="'+esc(x.name)+'">이 강사로 문의</button>':'<button type="button" class="btn sm" data-addn="'+esc(x.name)+'"'+(pm?'':' data-seb="1"')+'>의뢰함에 담기</button>')+'</div>';
   return h+'</article>';
