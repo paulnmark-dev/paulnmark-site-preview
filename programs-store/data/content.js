@@ -55,7 +55,7 @@ window.PNM_CONTENT.cats = [
   { id: 'teach', label: '교수법', color: '#60A060', line: '무엇을 전달할까에서, 어떻게 배우게 할까로', count: 7, sigs: ['ttt', '4mat'] },
   { id: 'lead', label: '리더십', color: '#B82020', line: '혼자 이끄는 리더에서, 함께 결정하는 팀으로', count: 6, sigs: ['teamlead', 'viking'] },
   { id: 'coach', label: '코칭', color: '#3088C8', line: '지위로 이끄는 리더에서, 질문으로 깨우는 리더로', count: 9, sigs: ['act'] },
-  { id: 'culture', label: '조직문화', color: '#F07820', line: '서로 틀린 게 아니라, 다르게 말하고 있을 뿐', count: 11, sigs: ['orgc', 'onboard'] }
+  { id: 'culture', label: '조직문화', color: '#F07820', line: '서로 틀린 게 아니라, 다르게 말하고 있을 뿐', count: 11, sigs: ['orgc', 'onboard'], note: '폴앤마크가 만든 조직문화 진단 POCA로 시작합니다.' }
 ];
 /* tags: 강사 카드의 사이트 분야 태그. 태그 가진 강사가 없으면 "담당자가 강사를 추천해 드립니다" */
 window.PNM_CONTENT.sigs = {
