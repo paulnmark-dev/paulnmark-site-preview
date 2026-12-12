@@ -431,7 +431,7 @@ function goHostForm(){var g=syncGenForm();if(g){var yy=g.getBoundingClientRect()
 var mode='ai';
 function setMode(m){mode=m;$$('[data-mode]').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-mode')===m?'true':'false');});$('#p-ai').hidden=m!=='ai';$('#p-staff').hidden=m!=='staff';if(EMB)syncGenForm();if(!EMB){try{history.replaceState(null,'','?mode='+m);}catch(e){}}}
 function renderQuote(app){
-  var m0=EMB?(EMB.getAttribute('data-mode')||'ai'):new URLSearchParams(location.search).get('mode'); mode=m0==='staff'?'staff':(m0==='ai'?'ai':(cart().length?'staff':'ai'));
+  var m0=EMB?(window.PNM_PENDING_MODE||EMB.getAttribute('data-mode')||'ai'):new URLSearchParams(location.search).get('mode'); mode=m0==='staff'?'staff':(m0==='ai'?'ai':(cart().length?'staff':'ai'));
   var h=(EMB?'<div class="emb">':header()+'<main class="wrap"><div class="qhead"><div class="eyebrow">문의</div><h1>어떻게 문의할까요?</h1></div>')+itabs('quote')+'';
   h+='<section id="p-ai" role="tabpanel" class="aiw"><div class="lcol">'+aiFormHTML()+'<section id="leave">'+leaveHTML('q')+'</section></div><div class="rcol"><div id="airesult" aria-live="polite"></div></div></section>';
   if(EMB){h+='<section id="p-staff" role="tabpanel" hidden><div class="panel staffx"><h2>일반 문의 / 컨설팅</h2><p>사람이 직접 답해드려요. 아래 문의 양식을 작성해 주세요.</p><p class="tel">직접 통화: <a href="tel:0317180199">031-718-0199</a></p><button type="button" class="btn" id="toForm">문의 양식으로 가기</button></div></section></div>';}
@@ -447,7 +447,7 @@ function renderQuote(app){
   '<div class="err" id="qerr" role="alert"></div><button class="btn block" type="submit" style="margin-top:6px">담당자에게 보내기</button><p class="okmsg" id="qok" role="status"></p></form></div></section></main>'+footer();}
   app.innerHTML=h;
   $$('[data-mode]').forEach(function(b){b.addEventListener('click',function(){var m=b.getAttribute('data-mode');setMode(m);if(EMB&&m==='staff'&&genForm())goHostForm();});});
-  if(EMB){[400,1500,4000].forEach(function(ms){setTimeout(function(){GF=null;syncGenForm();},ms);});}
+  if(EMB){EMB.setAttribute('data-pnm-ready','1');[400,1500,4000].forEach(function(ms){setTimeout(function(){GF=null;syncGenForm();},ms);});}
   setMode(mode); bindAI(); bindLeave('q'); drawQ();
   var tf=$('#toForm'); if(tf) tf.addEventListener('click',goHostForm);
   if($('#qf')) $('#qf').addEventListener('submit',function(e){
