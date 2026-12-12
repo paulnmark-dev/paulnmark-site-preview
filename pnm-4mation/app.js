@@ -162,7 +162,7 @@ function factReasons(ins,keys,kwRes){var F=factOf(ins),r=[],o=[];
   var tc=certFor(F,keys||[]);if(tc)r.push('이 분야 전문 자격을 갖췄어요 ('+shortEv(tc)+')');
   var rb=(kwRes&&kwRes.length)?F.books.filter(function(b){return kwRes.some(function(re){return re.test(b);});})[0]:null;if(rb)r.push('관련 저서가 있어요: 『'+bookTitle(rb)+'』');
   if(F.exec.length)r.push('임원·리더 대상 강의 이력이 있어요');
-  if(F.big.length>=3)r.push('대기업 출강 이력이 많아요 ('+F.big.slice(0,3).join(', ')+')');
+  if(F.big.length>=3)r.push('대기업 출강 이력이 많아요');
   if(F.media.length)r.push('세바시·방송 출연 강사예요');
   if(!tc&&F.certs.length)o.push('전문 자격 보유: '+shortEv(F.certs.filter(function(x){return /Master|Advanced/i.test(x);})[0]||F.certs[0]));
   if(!rb&&F.books.length)o.push('저서가 있어요: 『'+bookTitle(F.books[0])+'』');
@@ -171,7 +171,10 @@ function factReasons(ins,keys,kwRes){var F=factOf(ins),r=[],o=[];
   if(F.eng.length)o.push('영어 강의가 가능해요');
   var cyb=/^confirmed/.test(ins.career_years_source||'')?ins.career_years_band:'';if(cyb)o.push('강의 경력 '+cyb);
   return {main:r,other:o};}
-function topicsOf(txt,ids){var out=(ids||[]).slice();(C.topics||[]).forEach(function(t){if(out.indexOf(t.id)<0&&txt&&t.kw.test(txt))out.push(t.id);});return out;}
+/* 'AI'는 대소문자 무시 정규식이면 portraits, AIESEC 같은 단어에도 걸려서 엄격한 규칙으로 바꿈 */
+var KW_STRICT={ai:/(^|[^A-Za-z])AI([^A-Za-z]|$)|인공지능|에이전트|생성형|챗GPT|ChatGPT|(^|[^A-Za-z])GPT|(^|[^A-Za-z])(DX|AX)([^A-Za-z]|$)|디지털 전환|자동화/};
+function kwOf(t){return KW_STRICT[t.id]||t.kw;}
+function topicsOf(txt,ids){var out=(ids||[]).slice();(C.topics||[]).forEach(function(t){if(out.indexOf(t.id)<0&&txt&&kwOf(t).test(txt))out.push(t.id);});return out;}
 function tagsForTopics(tps){var fm=C.fieldMap||{},o=[];tps.forEach(function(t){(fm[t]||[]).forEach(function(x){if(o.indexOf(x)<0)o.push(x);});});return o;}
 function careerHit(ins,kws){if(!kws.length)return '';var hit='';(ins.careers||[]).some(function(s){return /강의 이력|주요 경력|^경력$/.test(s.title)&&(s.items||[]).some(function(it){if(kws.some(function(r){return r.test(it);})){hit=it;return true;}return false;});});return hit;}
 function stRank(ins){var s=ins.staff_type;return s==='전임'?0:s==='전속'?1:s==='파트너'?(ins.alumni?2:3):4;}
@@ -181,7 +184,7 @@ function recommend(){
   var tps=topicsOf(txt,fieldIds);
   var tags=tagsForTopics(tps);
   var keys=tps.slice();if(/팀빌딩|레크리에이션/.test(txt))keys.push('team');if(/상담|심리/.test(txt))keys.push('counsel');if(/시뮬레이션|마켓플레이스|Marketplace/i.test(txt))keys.push('sim');
-  var kws=(C.topics||[]).filter(function(t){return tps.indexOf(t.id)>=0;}).map(function(t){return t.kw;});
+  var kws=(C.topics||[]).filter(function(t){return tps.indexOf(t.id)>=0;}).map(kwOf);
   var fmt=cur.form.format, region=cur.form.region;
   var out=INST.map(function(ins,i){
     var hit=(ins.programs||[]).filter(function(p){return tags.indexOf(p)>=0;});
