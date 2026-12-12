@@ -297,6 +297,8 @@ function buildWhy(ins,hit,base,tps){var w=[],st=ins.staff_type;if(st==='전임'|
   var fr=factReasons(ins,aiKeys(tps),aiKws(tps)),pool=fr.main.map(function(x){return x.t;});if(hit.length)pool.push("'"+hit.join(', ')+"' 분야 강사예요");(base||[]).forEach(function(x){pool.push(x);});var ch=careerHit(ins,tps);if(ch)pool.push('관련 출강 이력이 있어요: '+ch);fr.other.forEach(function(x){pool.push(x.t);});
   pool.forEach(function(x){if(w.length<3&&w.indexOf(x)<0)w.push(x);});
   return {why:w,extra:(base||[]).filter(function(x){return w.indexOf(x)<0;})};}
+function stRank(x){if(x.type!=='pm')return 4;var s=x.ins.staff_type;return s==='전임'?0:s==='전속'?1:s==='파트너'?2:3;}
+function lvRank(l){return ({'가능':0,'협의 가능':1,'담당자 확인':2,'불가':9})[l]!==undefined?({'가능':0,'협의 가능':1,'담당자 확인':2,'불가':9})[l]:3;}
 function aiRank(){
   var T=aiTags(), f=aiF(), out=[], wantObj=null;
   if(ai.len==='long'){
@@ -304,13 +306,13 @@ function aiRank(){
       if(ai.region&&ai.region!=='온라인'&&cond.regions!=='전국'&&METRO.indexOf(ai.region)<0)chk.push('이 지역('+ai.region+')은 출장 협의가 필요해요');
       chk.push(ai.date?'날짜('+ai.date+')는 강사 일정 확인 필요':'날짜는 강사 일정 확인 필요');
       var bw=buildWhy(ins,hit,cond.note_public?['"'+cond.note_public+'"']:[],T.tps);out.push({type:'pm',ins:ins,name:ins.name,rel:hit.length,lv:'장기 과정은 담당자 협의',why:bw.why,chk:bw.extra.concat(chk),i:i});});
-    out.sort(function(a,b){return (b.rel-a.rel)||(a.i-b.i);});
+    out.sort(function(a,b){return (stRank(a)-stRank(b))||(b.rel-a.rel)||(a.i-b.i);});
     var topL=[];if(ai.want){out.forEach(function(x){if(x.name===ai.want){var w=Object.assign({},x);w.chk=['희망하신 강사예요'].concat(x.chk);topL.push(w);}});}
     out.forEach(function(x){if(topL.length<3&&x.rel&&!topL.some(function(t){return t.name===x.name;}))topL.push(x);});
     return {top:topL,others:out.filter(function(x){return !topL.some(function(t){return t.name===x.name;});}),seb:[],tags:T.tags};
   }
   INST.forEach(function(ins,i){var hit=tagHits(ins,T.tags);var s=aiStatus(ins);var bw=s.lv==='불가'?{why:[],extra:[]}:buildWhy(ins,hit,s.why,T.tps);out.push({type:'pm',ins:ins,name:ins.name,rel:hit.length,lv:s.lv,why:bw.why,chk:bw.extra.concat(s.chk),i:i});});
-  out.sort(function(a,b){if(!!b.rel!==!!a.rel)return b.rel?1:-1;var d=LV[a.lv][1]-LV[b.lv][1];if(d)return d;if(b.rel!==a.rel)return b.rel-a.rel;return a.i-b.i;});
+  out.sort(function(a,b){var n=(a.lv==='불가')-(b.lv==='불가');if(n)return n;var s=stRank(a)-stRank(b);if(s)return s;var d=lvRank(a.lv)-lvRank(b.lv);if(d)return d;if(b.rel!==a.rel)return b.rel-a.rel;return a.i-b.i;});
   var seb=[];
   SEB.forEach(function(s,i){var txt=s.talk;var rel=topicsOf(txt,[]).filter(function(t){return T.tps.indexOf(t)>=0;}).length;var sig=ai.course&&C.sigs[ai.course];if(sig&&txt.indexOf(sig.name.replace(/\s/g,'').slice(0,2))>=0)rel++;seb.push({type:'seb',s:s,name:s.name,rel:rel,lv:f==='2h'?'섭외 확인 필요':'불가',why:f==='2h'?['세바시 강연 연사예요','세바시 강연: "'+s.talk+'"']:[],chk:f==='2h'?['세바시 연사 섭외는 폴앤마크가 세바시와 확인 후 회신']:['세바시 연사는 특강만 추천해요'],i:i});});
   seb.sort(function(a,b){return (b.rel-a.rel)||(a.i-b.i);});
