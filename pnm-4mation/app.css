@@ -6,8 +6,8 @@ body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",
 .brand b{font-weight:800;letter-spacing:.2px;margin-right:10px}
 .brand span{opacity:.85}
 .tag{font-size:12px;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:3px 10px;white-space:nowrap}
-.wrap{display:grid;grid-template-columns:400px 1fr;gap:20px;max-width:1440px;margin:0 auto;padding:20px 24px}
-.left,.right{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.wrap{display:grid;grid-template-columns:400px minmax(0,1fr);gap:20px;max-width:1440px;margin:0 auto;padding:20px 24px}
+.left,.right{min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
 .left{align-self:start;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
 h2{font-size:17px;margin:14px 0 10px;color:var(--navy)}
 h3{font-size:16px;margin:18px 0 8px;color:var(--navy)}
@@ -64,6 +64,7 @@ table.cur th{background:var(--navy);color:#fff;font-weight:700;white-space:nowra
 .ins img,.ins .ph0{width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--navy)}
 .ins .nm{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .ins .nm b{font-size:16px}
+.ins>div{min-width:0;overflow-wrap:anywhere}
 .rk{font-weight:800;color:#fff;background:var(--navy);border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
 .badge{font-size:12px;font-weight:700;border-radius:4px;padding:1px 7px;border:1px solid var(--navy);color:var(--navy);white-space:nowrap}
 .badge.full{background:var(--navy);color:#fff}
@@ -78,7 +79,7 @@ pre.bundle{white-space:pre-wrap;background:#0f172a;color:#e5e7eb;border-radius:1
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;display:none;z-index:9}
 .foot{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 24px}
 @media (max-width:900px){
-  .wrap{grid-template-columns:1fr;padding:12px}
+  .wrap{grid-template-columns:minmax(0,1fr);padding:12px}
   .left{position:static;max-height:none}
   .steps{grid-template-columns:1fr}
   .kv{grid-template-columns:110px 1fr}
