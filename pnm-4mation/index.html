@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Paul&amp;Mark 컨설팅 통합 AI (내부용)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><b>Paul&amp;Mark × 4MAT®</b><span>컨설팅 통합 AI</span></div>
+  <div class="tag">폴앤마크 내부용 · 미리보기</div>
+</header>
+
+<main class="wrap">
+  <section class="left" aria-label="담당자 요구 입력">
+    <div class="cases">
+      <label for="caseSel">지난 기록</label>
+      <div class="row">
+        <select id="caseSel"><option value="">새 문의</option></select>
+        <button type="button" class="btn ghost sm" id="newCase">새로</button>
+        <button type="button" class="btn ghost sm" id="delCase" title="이 기록 지우기">지우기</button>
+      </div>
+    </div>
+
+    <h2>담당자 요구</h2>
+    <label for="memo">담당자 메일 · 통화 메모 · 제안요청서 붙여넣기</label>
+    <textarea id="memo" rows="9" placeholder="담당자가 보낸 메일이나 통화 메모를 그대로 붙여넣으세요. 고객이 말한 문제는 이 원문에서 그대로 가져옵니다."></textarea>
+
+    <div class="grid2">
+      <div><label for="f_client">고객사</label><input id="f_client" type="text"></div>
+      <div><label for="f_audience">대상 (직급·인원)</label><input id="f_audience" type="text" placeholder="예: 신임 팀장 30명"></div>
+    </div>
+    <label for="f_purpose">교육 목적</label>
+    <input id="f_purpose" type="text">
+
+    <div class="grid2">
+      <div>
+        <label for="f_term">단기 / 장기</label>
+        <select id="f_term"><option value="">선택</option><option>단기 (특강·1회)</option><option>장기 (여러 회차·프로젝트)</option></select>
+      </div>
+      <div>
+        <label for="f_format">진행 형태</label>
+        <select id="f_format"><option value="">선택</option><option value="특강">특강 (2시간 내외)</option><option value="반나절">반나절 (4시간)</option><option value="하루">하루 (7시간)</option><option value="여러 회차">여러 회차</option></select>
+      </div>
+    </div>
+    <div class="grid2">
+      <div><label for="f_duration">총 시간 또는 회차</label><input id="f_duration" type="text" placeholder="예: 2시간 / 4시간 × 2회차"></div>
+      <div><label for="f_budget">예산</label><input id="f_budget" type="text" placeholder="모르면 비워두세요"></div>
+    </div>
+    <div class="grid2">
+      <div><label for="f_region">지역</label><input id="f_region" type="text" placeholder="예: 서울 / 온라인"></div>
+      <div><label for="f_schedule">일정</label><input id="f_schedule" type="text" placeholder="예: 2027년 3월 중"></div>
+    </div>
+
+    <fieldset class="fields">
+      <legend>분야 (여러 개 선택 가능)</legend>
+      <div id="fieldChips" class="chips"></div>
+    </fieldset>
+
+    <div class="actions">
+      <button type="button" class="btn primary" id="runAll">한 번에 만들기</button>
+      <p class="hint">요구 정리 → 교수설계안 → 강사 추천 → 클로드 묶음 순서로 만듭니다. 입력은 이 브라우저에 자동 저장돼요.</p>
+    </div>
+  </section>
+
+  <section class="right" aria-label="결과">
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="brief" class="on">1 요구 정리</button>
+      <button role="tab" data-tab="design">2 교수설계안</button>
+      <button role="tab" data-tab="inst">3 강사 추천</button>
+      <button role="tab" data-tab="bundle">4 클로드 묶음</button>
+    </nav>
+    <div class="panel on" id="p_brief"></div>
+    <div class="panel" id="p_design"></div>
+    <div class="panel" id="p_inst"></div>
+    <div class="panel" id="p_bundle"></div>
+  </section>
+</main>
+
+<footer class="foot">Paul&amp;Mark 내부용 도구 · 강사 데이터는 폴앤마크 강사 페이지 경력 기준 · 강사료는 표시하지 않습니다</footer>
+
+<script src="data/content.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
