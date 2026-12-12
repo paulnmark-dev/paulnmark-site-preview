@@ -484,14 +484,15 @@ sendNow=(function(o){return function(p,manual){TRK.manual=!!manual;try{return o.
 submitForm=(function(o){return function(p){p=p||{};if(!p.lead_id)p.lead_id=newLeadId();var lid=p.lead_id,man=TRK.manual,gen=p.type==='일반 문의 / 컨설팅';
   var top=tTop(),info={lead_id:lid,tab:mode,topic:tTopic(),budget_band:tBud(ai),matched:top.length?'yes':'no',matched_count:top.length,chosen_instructor:ai.want||TRK.chosen||'none'};
   return o(p).then(function(ok){if(ok){TRK.submitted=true;if(gen)track('general_form_submit',{lead_id:lid,where:'widget'});else{info.send_mode=man?'manual':'auto';track(TRK.lead?'lead_update':'lead_submit',info);TRK.lead=1;}}return ok;});};})(submitForm);
-drawAI=(function(o){return function(){var r=o.apply(this,arguments);clearTimeout(TRK.t);TRK.t=setTimeout(function(){var top=tTop();
+function tShown(){clearTimeout(TRK.t);TRK.t=setTimeout(function(){if(mode!=='ai'||!$('#airesult'))return;var top=tTop();
   var ids=top.map(function(x){return (x.ins&&x.ins.key)||x.name;}).join(','),st=top.map(function(x){return x.lv;}).join(','),sig=ids+'|'+st+'|'+tTopic()+'|'+tBud(ai);
-  if(sig===TRK.shown)return;TRK.shown=sig;track('ai_result_shown',{top3_ids:ids||'none',top3_status:st||'none',topic:tTopic(),budget_band:tBud(ai),kind:ai.len==='long'?'long':(ai.kind||'none')});},1200);return r;};})(drawAI);
+  if(sig===TRK.shown)return;TRK.shown=sig;track('ai_result_shown',{top3_ids:ids||'none',top3_status:st||'none',topic:tTopic(),budget_band:tBud(ai),kind:ai.len==='long'?'long':(ai.kind||'none')});},1200);}
+drawAI=(function(o){return function(){var r=o.apply(this,arguments);tShown();return r;};})(drawAI);
 function tField(t){return t.getAttribute('data-c')||t.name||t.id||t.getAttribute('data-abud')&&'budget'||'';}
 function tVal(t){var n=t.name||t.id;if(n==='ppl')return tPpl(t.value);if(t.type==='radio'||t.tagName==='SELECT')return String(t.value||'none').slice(0,40);return t.value?'filled':'empty';}
 function bindTrack(root){if(!root||root.getAttribute('data-pnm-trk'))return;root.setAttribute('data-pnm-trk','1');
   root.addEventListener('click',function(ev){var t=ev.target;if(!t.closest)return;var b;
-    if((b=t.closest('[data-mode]'))){var m=b.getAttribute('data-mode');track('contact_tab_select',{tab:m});if(m==='staff')track('general_form_open',{from:'tab'});return;}
+    if((b=t.closest('[data-mode]'))){var m=b.getAttribute('data-mode');track('contact_tab_select',{tab:m});if(m==='staff')track('general_form_open',{from:'tab'});else setTimeout(tShown,0);return;}
     if((b=t.closest('#toStaff'))){track('general_form_open',{from:'ai_result'});return;}
     if((b=t.closest('#toForm'))){track('general_form_open',{from:'staff_panel'});return;}
     if((b=t.closest('[data-abud]'))&&b.closest('#af')){track('ai_field_change',{field:'budget',value:b.getAttribute('data-abud')});TRK.touched=true;TRK.last='budget';return;}
