@@ -884,7 +884,7 @@ html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .pg-card:nth-child(4n){b
 @media (max-width:760px){html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .hc-top{padding-top:96px}html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .hc-top::after{top:-6px!important;right:0!important;width:58px!important;height:87px!important}html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .hero .eyebrow{padding-right:0}html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .manifesto{padding-top:124px!important}html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .manifesto .wrap::after{top:-114px!important;width:68px!important;height:102px!important}}
 </style>
 <style id="pnm-fun-items">
-/* ===== fun-mode items preview (separate items: tiger / sun mascot / rainbow / calligraphy) · preview only 2026-12-12 · 4MAT accents #B82020 #F07820 #3088C8 #60A060 ===== */
+/* ===== fun-mode items preview (separate items: tiger / sun mascot / rainbow / calligraphy) · preview only 2026-12-12 · colours = fun-mode UFO palette ===== */
 html.pnm-fun .pnm-root .hc-top{display:grid;grid-template-columns:minmax(0,1fr) 41%;--tx:max(28px,calc((100vw - 1200px)/2 + 28px));grid-template-rows:1fr auto auto auto 1fr;column-gap:28px;align-items:start;position:relative;margin-bottom:40px}
 html.pnm-fun .pnm-root .hc-top>.eyebrow{grid-column:1;grid-row:2;position:relative;z-index:1}
 html.pnm-fun .pnm-root .hc-top>.hc-call{grid-column:1;grid-row:3;justify-self:start;position:relative;z-index:1}
@@ -892,11 +892,15 @@ html.pnm-fun .pnm-root .hc-top>.hc-d{grid-column:1;grid-row:4;position:relative;
 html.pnm-fun.pnm-fun.pnm-fun .pnm-root .hc-d{font-size:clamp(52px,6.4vw,94px)!important}
 html.pnm-fun.pnm-fun.pnm-fun .pnm-root .hc-top>.hc-call{font-size:0!important;line-height:0!important;margin:14px 0 22px!important;padding:0!important;background:none!important;transform:none!important;border:0!important;box-shadow:none!important}
 html.pnm-fun .pnm-root .hc-call img{display:block;width:420px;max-width:100%;height:auto}
-html.pnm-fun .pnm-root .hc-top>.pnm-tiger{grid-column:2;grid-row:1 / -1;align-self:end;justify-self:end;display:block;width:calc(100% + var(--tx));height:auto;max-width:none;margin-right:calc(-1 * var(--tx));border-radius:0!important;pointer-events:none;position:relative;z-index:0;margin-top:120px;animation:pnmItemIn .9s cubic-bezier(.2,.7,.2,1) .15s both}
-html.pnm-fun.pnm-fun.pnm-fun .pnm-root .hc-top::after{display:block!important;content:""!important;background:url(sun-4beam.svg) center/contain no-repeat!important;z-index:2}
-html.pnm-fun.pnm-fun.pnm-fun .pnm-root .manifesto .wrap::after{background:url(sun-4beam.svg) center bottom/contain no-repeat!important}
-html.pnm-fun .pnm-root .manifesto .wrap{padding-bottom:170px}
-html.pnm-fun .pnm-root .manifesto .pnm-rbw{position:absolute;left:28px;bottom:0;width:230px;height:auto;pointer-events:none}
+html.pnm-fun .pnm-root .hc-top>.pnm-tiger{grid-column:2;grid-row:1 / -1;align-self:end;justify-self:end;display:block;width:calc(100% + var(--tx));height:auto;max-width:none;margin-right:calc(-1 * var(--tx));border-radius:0!important;pointer-events:none;position:relative;z-index:0;margin-top:150px;animation:pnmItemIn .9s cubic-bezier(.2,.7,.2,1) .15s both}
+html.pnm-fun.pnm-fun.pnm-fun .pnm-root .hc-top::after{display:block!important;content:""!important;background:url(sun.svg) center/contain no-repeat!important;z-index:2}
+html.pnm-fun.pnm-fun.pnm-fun .pnm-root .manifesto .wrap::after{background:url(sun.svg) center bottom/contain no-repeat!important}
+html.pnm-fun .pnm-root .manifesto{position:relative;z-index:1;overflow:visible}
+html.pnm-fun .pnm-root .manifesto>.pnm-rb-peek{position:absolute;top:-38px;left:max(20px,calc((100vw - 1200px)/2 + 20px));width:128px;height:auto;pointer-events:none;transform:rotate(-6deg)}
+html.pnm-fun.pnm-fun.pnm-fun .pnm-root .hc-top>.eyebrow::before,html.pnm-fun.pnm-fun.pnm-fun .pnm-root .manifesto .eyebrow::before{content:""!important;display:inline-block!important;position:static!important;width:12px!important;height:18px!important;margin:0 10px 0 0!important;vertical-align:-4px;background:url(sun.svg) center/contain no-repeat!important;border:0!important;transform:none!important}
+.pnm-items h2::before{content:"";display:inline-block;width:11px;height:16px;margin-right:8px;vertical-align:-3px;background:url(sun.svg) center/contain no-repeat}
+.pnm-foot{background:#fffdf6;padding:8px 20px 40px;text-align:center;border-top:2px dashed #111}
+.pnm-foot img{display:inline-block;width:150px;height:auto;margin-top:-30px}
 @keyframes pnmItemIn{from{transform:translateY(-12px);opacity:0}to{transform:none;opacity:1}}
 html.pnm-fun .pnm-root .hero{overflow-x:clip}
 .pv-bar{font:500 12px/1.4 'Zilla Slab',Pretendard,serif;letter-spacing:.3em;text-transform:uppercase;background:#111;color:#fff;padding:8px 16px;text-align:center}
@@ -905,7 +909,7 @@ html.pnm-fun .pnm-root .hero{overflow-x:clip}
 .pnm-items h2{font:600 13px/1.4 'Zilla Slab',Pretendard,serif;letter-spacing:.24em;text-transform:uppercase;margin:0 auto 24px;max-width:1200px}
 .pnm-items ul{list-style:none;margin:0 auto;padding:0;max-width:1200px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .pnm-items li{background:#fff;border:2px solid #111;border-top-width:8px;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.pnm-items li:nth-child(1){border-top-color:#B82020}.pnm-items li:nth-child(2){border-top-color:#F07820}.pnm-items li:nth-child(3){border-top-color:#3088C8}.pnm-items li:nth-child(4){border-top-color:#60A060}
+.pnm-items li:nth-child(1){border-top-color:#ff6b5e}.pnm-items li:nth-child(2){border-top-color:#2f6fe0}.pnm-items li:nth-child(3){border-top-color:#2fae5a}.pnm-items li:nth-child(4){border-top-color:#ffd21f}
 .pnm-items .it-img{height:240px;display:flex;align-items:center;justify-content:center;padding:16px;background-color:#fffdf6;background-image:conic-gradient(#f1ece0 25%,transparent 0 50%,#f1ece0 0 75%,transparent 0);background-size:20px 20px}
 .pnm-items .it-img img{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
 .pnm-items .it-lb{font-weight:700;font-size:15px;padding:12px 14px;border-top:2px solid #111}
@@ -916,8 +920,8 @@ html.pnm-fun .pnm-root .hero{overflow-x:clip}
  html.pnm-fun.pnm-fun.pnm-fun .pnm-root .hc-d{font-size:clamp(52px,15vw,72px)!important}
  html.pnm-fun .pnm-root .hc-call img{width:260px}
  html.pnm-fun .pnm-root .hc-top>.pnm-tiger{width:76%;max-width:300px;margin:8px -20px 0 auto;align-self:auto}
- html.pnm-fun .pnm-root .manifesto .wrap{padding-bottom:110px}
- html.pnm-fun .pnm-root .manifesto .pnm-rbw{left:20px;width:150px}
+ html.pnm-fun .pnm-root .manifesto>.pnm-rb-peek{top:-28px;width:92px}
+ .pnm-foot img{width:120px}
  .pnm-items{padding:40px 20px 56px}.pnm-items ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.pnm-items .it-img{height:150px;padding:10px}
 }
 @media (prefers-reduced-motion:reduce){html.pnm-fun .pnm-root .hc-top>.pnm-tiger{animation:none}}
@@ -940,13 +944,14 @@ html.pnm-fun .pnm-root .hero{overflow-x:clip}
 <div class="stat"><b>BEST</b><span>롱블랙 베스트 노트</span><small><a href="https://longblack.co/curation/174" target="_blank" rel="noopener">5주년 역대 베스트 노트 선정 (2026.03.04 인터뷰)</a></small></div>
 </div>
 </div></section>
-<section class="sec manifesto"><div class="wrap"><div class="eyebrow">2027 · 폴앤마크가 보는 다음</div><h2 class="mani-h">2027년에도 폴앤마크는 HUMAN을 향합니다.</h2><p class="mani-src">2026년 케임브리지 사전은 올해의 단어로 'human'을 골랐습니다. <a href="https://www.cambridge.org/news-and-insights/human-is-Cambridge-dictionary-word-of-the-year-2026" target="_blank" rel="noopener">출처: Cambridge University Press &amp; Assessment, 2026.11.18</a></p><ol class="mani"><li><b>신뢰</b><span>2027년 AI는 조직문화와 리더십에 '진정한 신뢰'라는 화두를 던집니다.</span></li><li><b>에이전트</b><span>AI 자체보다 에이전트의 시대가 열리고 있습니다. 지금은 올라탈 때입니다.</span></li><li><b>일의 재정의</b><span>일(業)의 정의 자체가 바뀝니다.</span></li><li><b>4MAT</b><span>4MAT은 이 변화에 가장 잘 맞는 프레임워크입니다.</span></li><li><b>세상에 없던 교육</b><span>폴앤마크는 4MAT에 NLP 코칭과 스웨덴, 핀란드, 미국 테네시의 글로벌 도구를 더해 세상에 없던 교육을 계속 만듭니다.</span></li></ol><img class="pnm-rbw" src="rainbow.webp" alt="" aria-hidden="true" width="640" height="391" decoding="async"></div></section>
+<section class="sec manifesto"><img class="pnm-rb-peek" src="rainbow.svg" alt="" aria-hidden="true" width="300" height="180"><div class="wrap"><div class="eyebrow">2027 · 폴앤마크가 보는 다음</div><h2 class="mani-h">2027년에도 폴앤마크는 HUMAN을 향합니다.</h2><p class="mani-src">2026년 케임브리지 사전은 올해의 단어로 'human'을 골랐습니다. <a href="https://www.cambridge.org/news-and-insights/human-is-Cambridge-dictionary-word-of-the-year-2026" target="_blank" rel="noopener">출처: Cambridge University Press &amp; Assessment, 2026.11.18</a></p><ol class="mani"><li><b>신뢰</b><span>2027년 AI는 조직문화와 리더십에 '진정한 신뢰'라는 화두를 던집니다.</span></li><li><b>에이전트</b><span>AI 자체보다 에이전트의 시대가 열리고 있습니다. 지금은 올라탈 때입니다.</span></li><li><b>일의 재정의</b><span>일(業)의 정의 자체가 바뀝니다.</span></li><li><b>4MAT</b><span>4MAT은 이 변화에 가장 잘 맞는 프레임워크입니다.</span></li><li><b>세상에 없던 교육</b><span>폴앤마크는 4MAT에 NLP 코칭과 스웨덴, 핀란드, 미국 테네시의 글로벌 도구를 더해 세상에 없던 교육을 계속 만듭니다.</span></li></ol></div></section>
 <section class="pnm-items" aria-label="아이템 모음"><h2>Items · 따로 보기</h2><ul>
 <li><div class="it-img"><img src="tiger.webp" alt="아이템1 호랑이"></div><div class="it-lb">아이템1 호랑이<small>히어로 오른쪽 메인 그림</small></div></li>
-<li><div class="it-img"><img src="sun-4beam.svg" alt="아이템2 해 마스코트" style="height:100%"></div><div class="it-lb">아이템2 해 마스코트<small>UFO 자리 2곳 (히어로, 매니페스토)</small></div></li>
-<li><div class="it-img"><img src="rainbow.webp" alt="아이템3 무지개"></div><div class="it-lb">아이템3 무지개<small>매니페스토 왼쪽 아래 장식</small></div></li>
+<li><div class="it-img"><img src="sun.svg" alt="아이템2 해 마스코트" style="height:100%"></div><div class="it-lb">아이템2 해 마스코트<small>UFO 자리 2곳 + 소제목 옆 작은 해</small></div></li>
+<li><div class="it-img"><img src="rainbow.svg" alt="아이템3 무지개" style="width:100%"></div><div class="it-lb">아이템3 무지개<small>섹션 모서리, 맨 아래 장식</small></div></li>
 <li><div class="it-img"><img src="calligraphy.webp" alt="아이템4 붓글씨 세상을 바꾸는 교육"></div><div class="it-lb">아이템4 붓글씨<small>‘세상을 바꾸는 교육’ 글자 대신</small></div></li>
 </ul></section>
+<footer class="pnm-foot"><img src="rainbow.svg" alt="" aria-hidden="true" width="300" height="180"></footer>
 </main></div>
 </body>
 </html>

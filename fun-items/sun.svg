@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Paul&Mark fun mode motif · same as UFO motif D (same colours, same beam, same green underside); only the saucer becomes one coral circle · 2026-12-12 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300"><path d="M80 92 L91 92 L57 298 L14 298Z" fill="#ff6b5e" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M91 92 L102 92 L100 298 L57 298Z" fill="#2f6fe0" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M102 92 L113 92 L143 298 L100 298Z" fill="#2fae5a" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M113 92 L124 92 L186 298 L143 298Z" fill="#ffd21f" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+ <ellipse cx="102" cy="64" rx="40" ry="36" fill="#4cc768" stroke="#111" stroke-width="3.5"/>
+ <circle cx="102" cy="48" r="40" fill="#ff6b5e" stroke="#111" stroke-width="3.5"/>
+ <path d="M76 38C79 28 87 21 97 18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+ <circle cx="74" cy="50" r="3" fill="#fff" opacity=".85"/></svg>
