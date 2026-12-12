@@ -887,40 +887,39 @@ html.pnm-fun.pnm-fun :is(.pnm-root,html.pnm-whole>body) .pg-card:nth-child(4n){b
 html:not(.pnm-hero-tiger) .pnm-root .pnm-tw{display:none!important}
 /* ===== fun-mode hero preview: "범 내려온다" tiger replaces the UFO (preview only, variants 2026-12-12) ===== */
 html.pnm-fun.pnm-fun.pnm-hero-tiger .pnm-root .hc-top::after{display:none!important;content:none!important}
-html.pnm-fun.pnm-hero-tiger .pnm-root .hc-top{display:grid;grid-template-columns:minmax(0,1fr) auto;--tx:max(28px,calc((100vw - 1200px)/2 + 28px));grid-template-rows:1fr auto auto auto 1fr;column-gap:28px;align-items:start;position:relative;margin-bottom:40px;min-height:calc(min(42vw,(100vh - 113px) * .767) * 1.304)}
+html.pnm-fun.pnm-hero-tiger .pnm-root .hc-top{display:grid;grid-template-columns:minmax(0,1fr) auto;--tx:max(28px,calc((100vw - 1200px)/2 + 28px));grid-template-rows:1fr auto auto auto 1fr;column-gap:28px;align-items:start;position:relative;margin-bottom:40px;min-height:calc(min(46vw,(100vh - 113px) * 0.8170) * 1.2240)}
 html.pnm-fun.pnm-hero-tiger .pnm-root .hc-top>.eyebrow{grid-column:1;grid-row:2}
 html.pnm-fun.pnm-hero-tiger .pnm-root .hc-top>.hc-ko{grid-column:1;grid-row:3;justify-self:start}
 html.pnm-fun.pnm-hero-tiger .pnm-root .hc-top>.hc-d{grid-column:1;grid-row:4}
 html.pnm-fun.pnm-fun.pnm-fun.pnm-hero-tiger .pnm-root .hc-d{font-size:clamp(52px,6.6vw,98px)!important}
-html.pnm-fun.pnm-hero-tiger .pnm-root .hc-top>.pnm-tw{grid-column:2;grid-row:1 / -1;align-self:center;justify-self:end;display:block;width:min(42vw,calc((100vh - 113px) * .767));height:auto;max-width:none;margin-right:0;border-radius:0!important;pointer-events:none;animation:pnmTigerIn .9s cubic-bezier(.2,.7,.2,1) .15s both}
+html.pnm-fun.pnm-hero-tiger .pnm-root .hc-top>.pnm-tw{grid-column:2;grid-row:1 / -1;align-self:center;justify-self:end;display:block;width:min(46vw,calc((100vh - 113px) * 0.8170));height:auto;max-width:none;margin-right:0;border-radius:0!important;pointer-events:none;animation:pnmTigerIn .9s cubic-bezier(.2,.7,.2,1) .15s both}
 @keyframes pnmTigerIn{from{transform:translateY(-12px);opacity:0}to{transform:none;opacity:1}}
 @media (max-width:760px){
  html.pnm-fun.pnm-hero-tiger .pnm-root .hc-top{grid-template-columns:minmax(0,1fr);grid-template-rows:none;margin-bottom:28px}
  html.pnm-fun.pnm-hero-tiger .pnm-root .hc-top>.eyebrow,html.pnm-fun.pnm-hero-tiger .pnm-root .hc-top>.hc-ko,html.pnm-fun.pnm-hero-tiger .pnm-root .hc-top>.hc-d,html.pnm-fun.pnm-hero-tiger .pnm-root .hc-top>.pnm-tw{grid-column:1;grid-row:auto}
  html.pnm-fun.pnm-fun.pnm-fun.pnm-hero-tiger .pnm-root .hc-d{font-size:clamp(52px,15vw,72px)!important}
- html.pnm-fun.pnm-hero-tiger .pnm-root .hc-top>.pnm-tw{width:76%;max-width:300px;margin:4px -20px 0 auto;align-self:auto}
+ html.pnm-fun.pnm-hero-tiger .pnm-root .hc-top>.pnm-tw{width:70%;max-width:300px;margin:4px 0 0 auto;align-self:auto}
  html.pnm-fun.pnm-fun.pnm-hero-tiger .pnm-root .hc-top{padding-top:0!important}
 }
-@media (max-width:760px){html.pnm-fun.pnm-hero-tiger .pnm-root .pnm-tw>.pnm-sp{width:36%!important}}
 @media (prefers-reduced-motion:reduce){html.pnm-fun.pnm-hero-tiger .pnm-root .hc-top>.pnm-tw{animation:none}}
 html.pnm-fun.pnm-hero-tiger .pnm-root .pnm-tw{position:relative;z-index:0}
-html.pnm-fun.pnm-hero-tiger .pnm-root .pnm-tw>.pnm-tiger{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%),linear-gradient(#000 0 60%,transparent 60%);-webkit-mask-composite:source-over;mask-image:linear-gradient(90deg,transparent 0,#000 5%),linear-gradient(#000 0 60%,transparent 60%);mask-composite:add;display:block;width:100%;height:auto;max-width:none;border-radius:0!important;position:relative;z-index:1}
+html.pnm-fun.pnm-hero-tiger .pnm-root .pnm-tw>.pnm-tiger{display:block;width:100%;height:auto;max-width:none;border-radius:0!important;position:relative;z-index:1}
 html.pnm-fun.pnm-hero-tiger .pnm-root .pnm-tw>.pnm-tbg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:0}
 .pv-bar{font:500 12px/1.4 'Zilla Slab',Pretendard,serif;letter-spacing:.3em;text-transform:uppercase;background:#111;color:#fff;padding:8px 16px;text-align:center}
 html.pnm-fun.pnm-hero-tiger .pnm-root .hero{overflow-x:clip}
 
-html.pnm-fun.pnm-hero-tiger .pnm-root .pnm-tw>.pnm-sp{position:absolute;right:99.5%;top:0;width:96.8%;height:auto;max-width:none;z-index:0;pointer-events:none;border-radius:0!important;}
+html.pnm-fun.pnm-hero-tiger .pnm-root .pnm-tw>.pnm-sp{position:absolute;right:95.33%;top:0;width:46.56%;height:auto;max-width:none;z-index:0;pointer-events:none;border-radius:0!important;}
 html.pnm-fun.pnm-hero-tiger .pnm-root .hc-top>.eyebrow,html.pnm-fun.pnm-hero-tiger .pnm-root .hc-top>.hc-ko,html.pnm-fun.pnm-hero-tiger .pnm-root .hc-top>.hc-d{position:relative;z-index:1}
 
 </style>
 <script id="pnm-hero-pick">(function(){var k='pnm-hero',h=null,q=null;try{q=new URLSearchParams(location.search).get('hero')}catch(e){}if(q==='ufo'||q==='tiger'){h=q}else{try{h=sessionStorage.getItem(k)}catch(e){}if(h!=='ufo'&&h!=='tiger'){h=Math.random()<.5?'ufo':'tiger';try{sessionStorage.setItem(k,h)}catch(e){}}}var d=document.documentElement;d.classList.add('pnm-hero-'+h);d.setAttribute('data-pnm-hero',h)})();</script>
 </head>
 <body>
-<div class="pv-bar">Preview only · 랜덤 히어로: UFO 또는 호랑이 G (방문마다 50/50, ?hero=ufo / ?hero=tiger) · 실서비스 아님</div>
+<div class="pv-bar">Preview only · 랜덤 히어로: UFO 또는 호랑이 M (방문마다 50/50, ?hero=ufo / ?hero=tiger) · 실서비스 아님</div>
 <div class="pnm-root"><main>
 <section class="hero hero-c"><div class="wrap">
 <div class="hc-top"><div class="eyebrow">Paul&amp;Mark · 2007년부터</div><p class="hc-ko">세상을 바꾸는 교육</p>
-<h1 class="display hc-d">True<br> <em>Success</em><br> Makers</h1><div class="pnm-tw"><img class="pnm-sp" src="g/sky-v3.webp" alt="" aria-hidden="true" width="305" height="419" decoding="async" style="width:42.7%"><img class="pnm-tiger" src="g/tiger-v2.webp" alt="" aria-hidden="true" width="714" height="931" decoding="async"></div></div>
+<h1 class="display hc-d">True<br> <em>Success</em><br> Makers</h1><div class="pnm-tw"><img class="pnm-sp" loading="lazy" src="m4/left-m4.webp" alt="" aria-hidden="true" width="399" height="1049" decoding="async" style="width:46.56%"><img class="pnm-tiger" loading="lazy" src="m4/tiger-m4.webp" alt="" aria-hidden="true" width="857" height="1049" decoding="async"></div></div>
 <div class="hc-row"><figure class="hc-ph"><img src="https://cdn.imweb.me/upload/S20240521fcd935dfddbd5/99adff8b3a4b5.jpg" alt="폴앤마크 강연 무대와 객석을 가득 채운 청중" width="1920" height="962"></figure>
 <div class="hc-tx"><p class="lead">폴앤마크는 4MAT을 바탕으로 리더십, 조직문화, 교수법을 설계하는 교육 컨설팅 그룹입니다. 매주 세계의 HR과 교육 변화를 읽고 한국의 언어로 전합니다.</p><ul class="trio"><li>People make people grow</li></ul>
 <div class="cta"><a class="btn" href="/new-contact">교육 문의하기 →</a><a class="btn ghost" href="/new-programs">교육 프로그램</a></div>
