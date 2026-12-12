@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Paul&Mark fun mode mascot · same drawing as UFO motif D, UFO replaced by red sun, 4MAT beam: red, orange, blue, green · 2026-12-12 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300"><path d="M80 92 L91 92 L57 298 L14 298Z" fill="#B82020" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M91 92 L102 92 L100 298 L57 298Z" fill="#F07820" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M102 92 L113 92 L143 298 L100 298Z" fill="#3088C8" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M113 92 L124 92 L186 298 L143 298Z" fill="#60A060" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+ <g stroke="#111" stroke-width="3.5" stroke-linecap="round"><path d="M100 4 V14"/><path d="M50 52 H60"/><path d="M140 52 H150"/><path d="M64 16 L71 23"/><path d="M136 16 L129 23"/><path d="M64 88 L71 81"/><path d="M136 88 L129 81"/></g>
+ <circle cx="100" cy="52" r="34" fill="#B82020" stroke="#111" stroke-width="3.5"/></svg>
