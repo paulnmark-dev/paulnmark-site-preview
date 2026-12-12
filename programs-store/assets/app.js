@@ -412,14 +412,24 @@ function bindAI(){
 /* ===== quote / inquiry ===== */
 function updSticky(){var lc=$('.lcol');if(!lc)return;var on=window.innerWidth>=1000&&lc.offsetHeight<window.innerHeight-120;lc.classList.toggle('stk',on);}
 function headerBottom(){var b=0,seen=[];[0.1,0.3,0.5,0.7,0.9].forEach(function(fx){var els=document.elementsFromPoint?document.elementsFromPoint(window.innerWidth*fx,4):[];els.forEach(function(e){for(var n=e;n&&n!==document.body&&n!==document.documentElement;n=n.parentElement){if(seen.indexOf(n)>=0)break;seen.push(n);if(EMB&&EMB.contains(n))break;var p=getComputedStyle(n).position;if(p==='fixed'||p==='sticky'){var r=n.getBoundingClientRect();if(r.top<=8&&r.height<window.innerHeight*0.5)b=Math.max(b,r.bottom);}}});});return b;}
-function goHostForm(){var t=null,s=document.querySelector('._input_form_submit');if(s)t=s.closest('form');
+var GF=null;
+function gfSafe(el,base){/* climb no higher than an element that contains the widget */if(!el)return null;if(EMB&&el.contains(EMB))return base&&!base.contains(EMB)?base:null;return el;}
+function genForm(){if(!EMB)return null;if(GF&&document.documentElement.contains(GF))return GF;var t=null,sel=EMB.getAttribute('data-general-form');
+  if(sel){try{t=document.querySelector(sel);}catch(e){t=null;}if(t&&(t.contains(EMB)||EMB.contains(t)))t=null;}
+  if(!t){var w=Array.prototype.slice.call(document.querySelectorAll('[data-widget-type="form"]')).filter(function(x){return !EMB.contains(x);})[0];if(w)t=gfSafe(w.closest('[doz_type="widget"]'),w)||w;}
+  if(!t){var s=document.querySelector('._input_form_submit');var f=s&&s.closest('form');if(f&&!EMB.contains(f))t=gfSafe(f.closest('[doz_type="widget"]'),f)||f;}
+  if(!t){var fs=Array.prototype.slice.call(document.querySelectorAll('form,.form-builder')).filter(function(x){return !EMB.contains(x)&&(EMB.compareDocumentPosition(x)&4);});if(fs[0])t=gfSafe(fs[0].closest('section,.doc-section,[doz_type="widget"]'),fs[0])||fs[0];}
+  GF=t;if(t&&t.getAttribute('data-pnm-disp')===null)t.setAttribute('data-pnm-disp',t.style.display||'');return t;}
+function syncGenForm(){var t=genForm();if(!t)return null;var on=mode==='staff';t.style.display=on?t.getAttribute('data-pnm-disp'):'none';t.setAttribute('data-pnm-general',on?'shown':'hidden');return t;}
+function goHostForm(){var g=syncGenForm();if(g){var yy=g.getBoundingClientRect().top+window.pageYOffset-(headerBottom()+16);window.scrollTo(0,Math.max(0,yy));var ff=g.querySelector('input,textarea');if(ff)setTimeout(function(){try{ff.focus({preventScroll:true});}catch(e){}},600);return;}
+  var t=null,s=document.querySelector('._input_form_submit');if(s)t=s.closest('form');
   if(!t)t=document.querySelector('#contact-form')||document.querySelector('.inquiry');
   if(!t){var fs=Array.prototype.slice.call(document.querySelectorAll('form'));t=fs.filter(function(f){return !EMB||!EMB.contains(f);})[0]||null;}
   var y=t?t.getBoundingClientRect().top+window.pageYOffset-(headerBottom()+16):document.documentElement.scrollHeight;
   window.scrollTo(0,Math.max(0,y));
   if(t){var f=t.querySelector('input,textarea');if(f)setTimeout(function(){try{f.focus({preventScroll:true});}catch(e){}},600);}}
 var mode='ai';
-function setMode(m){mode=m;$$('[data-mode]').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-mode')===m?'true':'false');});$('#p-ai').hidden=m!=='ai';$('#p-staff').hidden=m!=='staff';if(!EMB){try{history.replaceState(null,'','?mode='+m);}catch(e){}}}
+function setMode(m){mode=m;$$('[data-mode]').forEach(function(b){b.setAttribute('aria-selected',b.getAttribute('data-mode')===m?'true':'false');});$('#p-ai').hidden=m!=='ai';$('#p-staff').hidden=m!=='staff';if(EMB)syncGenForm();if(!EMB){try{history.replaceState(null,'','?mode='+m);}catch(e){}}}
 function renderQuote(app){
   var m0=EMB?(EMB.getAttribute('data-mode')||'ai'):new URLSearchParams(location.search).get('mode'); mode=m0==='staff'?'staff':(m0==='ai'?'ai':(cart().length?'staff':'ai'));
   var h=(EMB?'<div class="emb">':header()+'<main class="wrap"><div class="qhead"><div class="eyebrow">문의</div><h1>어떻게 문의할까요?</h1></div>')+itabs('quote')+'';
@@ -436,7 +446,8 @@ function renderQuote(app){
   '<label class="ck"><input type="checkbox" id="q-ok" required><span>의뢰 안내를 위한 개인정보(기관, 담당자, 연락처, 이메일) 수집과 이용에 동의합니다. <i style="color:var(--red);font-style:normal">*</i></span></label>'+
   '<div class="err" id="qerr" role="alert"></div><button class="btn block" type="submit" style="margin-top:6px">담당자에게 보내기</button><p class="okmsg" id="qok" role="status"></p></form></div></section></main>'+footer();}
   app.innerHTML=h;
-  $$('[data-mode]').forEach(function(b){b.addEventListener('click',function(){setMode(b.getAttribute('data-mode'));});});
+  $$('[data-mode]').forEach(function(b){b.addEventListener('click',function(){var m=b.getAttribute('data-mode');setMode(m);if(EMB&&m==='staff'&&genForm())goHostForm();});});
+  if(EMB){[400,1500,4000].forEach(function(ms){setTimeout(function(){GF=null;syncGenForm();},ms);});}
   setMode(mode); bindAI(); bindLeave('q'); drawQ();
   var tf=$('#toForm'); if(tf) tf.addEventListener('click',goHostForm);
   if($('#qf')) $('#qf').addEventListener('submit',function(e){
