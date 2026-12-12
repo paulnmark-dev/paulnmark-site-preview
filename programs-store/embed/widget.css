@@ -1,4 +1,4 @@
-/* Paul&Mark AI 문의 위젯 v18 (미리보기). 모든 규칙은 #pnm-ai-inquiry.pnm-w 안에서만 적용 */
+/* Paul&Mark AI 문의 위젯 v19 (미리보기). 모든 규칙은 #pnm-ai-inquiry.pnm-w 안에서만 적용 */
 #pnm-ai-inquiry.pnm-w{--red:#c61b2b;--red-dk:#9e1422;--ink:#141414;--ink2:#3a3a3a;--mute:#6b6b6b;--line:#e4e1dc;--paper:#faf8f4;--ok:#1f7a45;--okbg:#e8f5ec;--warn:#9a5b00;--warnbg:#fdf2dc;--no:#8a8a8a;--nobg:#f1f1f1;--info:#2b5c9e;--infobg:#e8f0fb;--serif:"Fraunces","Noto Serif KR",Georgia,serif;--sans:"Pretendard","Inter","Noto Sans KR",system-ui,sans-serif}
 #pnm-ai-inquiry.pnm-w,#pnm-ai-inquiry.pnm-w *{box-sizing:border-box;margin:0;padding:0}
 #pnm-ai-inquiry.pnm-w{-webkit-text-size-adjust:100%;scroll-padding-top:72px;scroll-padding-bottom:90px}
@@ -481,3 +481,7 @@ html.pnm-fun #pnm-ai-inquiry.pnm-w .itabs.ch button:not(.ai)[aria-selected=true]
 #pnm-ai-inquiry.pnm-w .badge.b-al{white-space:nowrap;margin-left:0;padding:2px 8px;font-size:12px;font-weight:700}
 #pnm-ai-inquiry.pnm-w .badge.b-al:before{display:none}
 #pnm-ai-inquiry.pnm-w .cyt{display:block;font-size:13px;color:#6B6B6B;margin-top:8px;font-weight:400}
+/* v19: normal wrapping inside widget (site sets nowrap on label/button/.btn) */
+#pnm-ai-inquiry.pnm-w,#pnm-ai-inquiry.pnm-w :is(label,button,a,span,p,li,small,b,strong,i,div,h2,h3,summary,.btn){white-space:normal!important;overflow-wrap:break-word}
+#pnm-ai-inquiry.pnm-w .itabs b,#pnm-ai-inquiry.pnm-w .badge,#pnm-ai-inquiry.pnm-w .itabs .bdg,#pnm-ai-inquiry.pnm-w .rkn{white-space:nowrap!important}
+#pnm-ai-inquiry.pnm-w .fyi{margin-top:16px;font-size:13px;line-height:1.5;color:#6B6B6B}
