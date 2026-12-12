@@ -485,6 +485,7 @@ body{font-size:16px}.wrap{padding:0 20px}
 .ct-fields li{border:1px solid var(--line);padding:14px 16px;font-size:15px;color:var(--mute)}
 .ct-fields li.w{grid-column:1/-1;min-height:96px}
 .ct-box .btn{width:100%;justify-content:center;padding:18px 22px;font-size:17px}
+.ct-status{font-size:15px;margin:4px 0 0}.ct-status:empty{display:none}.ct-inquiry{display:grid;gap:10px;margin-top:22px}.ct-inquiry label{font-size:14px;font-weight:700;margin-top:4px}.ct-inquiry input,.ct-inquiry textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);background:#fff;color:#111;padding:12px 14px;font:inherit;font-size:15px}.ct-inquiry textarea{resize:vertical;min-height:120px}.ct-inquiry input:focus-visible,.ct-inquiry textarea:focus-visible{outline:2px solid #B82020;outline-offset:2px}.ct-inquiry .ct-privacy{font-size:13px;line-height:1.5;color:var(--mute);margin:8px 0}.ct-inquiry button{border:0;cursor:pointer}
 @media (max-width:900px){.hc-row,.ct-c{grid-template-columns:1fr;gap:28px}.hc-stats{margin-top:48px}.ct-box{padding:26px}.ct-fields{grid-template-columns:1fr}}
 
 /* look (default theme only) */
