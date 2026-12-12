@@ -4,37 +4,37 @@ var root=document.getElementById('quick-proposal'); if(!root) return;
 var BASE=root.getAttribute('data-base')||'';
 var SITE='https://en.paulnmark.com/';
 var AREAS={
- ai:{name:'AI',program:'Generative AI for Work Innovation',prog:'c-ai-genai',
+ ai:{name:'AI',topic:'AI at work',program:'Generative AI for Work Innovation',prog:'c-ai-genai',
   kw:['ai','a.i','generative','chatgpt','gpt','copilot','agent','agents','automation','automate','digital','ax','dx','data','prompt','tool','tools','llm'],
   why:'AI tools are spreading faster than shared ways of working with them. When each person uses AI alone, individual speed goes up but the team does not always get better.',
   what:'How AI changes everyday work, which tasks to hand to AI and which to keep, and a few team rules for using AI well and safely.',
   practice:'participants redesign one real task of their own with AI',
   whatif:'Each person leaves with one task redesigned with AI, and the team agrees on how to share prompts, agents and results.'},
- plan:{name:'Planning & Delivery',program:'4MAT Planning · Report Writing & Reporting Skills',prog:'c-plan-4mat',
+ plan:{name:'Planning & Delivery',topic:'planning and delivery',program:'4MAT Planning · Report Writing & Reporting Skills',prog:'c-plan-4mat',
   kw:['report','reports','reporting','planning','plan','proposal','proposals','presentation','presentations','present','slides','slide','ppt','powerpoint','speech','storytelling','story','writing','write','pitch','logic','message','delivery','persuade','persuasion'],
   why:'Good ideas get lost when the message is not clear. Leaders keep asking the same question: so what are you trying to say?',
   what:'Thinking habits that find the core message, a simple structure that puts the message first, and delivery that people can follow.',
   practice:'participants rebuild one real report, plan or presentation from their own work',
   whatif:'Each person applies the message-first structure to their next real report or presentation, with a one-page check sheet.'},
- teach:{name:'Teaching & Facilitation',program:'Teaching Methods (4MAT) · 4MAT Train-the-Trainer',prog:'c-teach-4mat',
+ teach:{name:'Teaching & Facilitation',topic:'teaching and learning design',program:'Teaching Methods (4MAT) · 4MAT Train-the-Trainer',prog:'c-teach-4mat',
   kw:['teach','teaching','teacher','teachers','trainer','trainers','instructor','instructors','facilitator','facilitation','facilitate','lecture','lectures','class','classes','curriculum','course','learning design','instructional','students','student','in-house trainer','educator','education','school'],
   why:'Content alone does not change people. How the learning is designed decides whether people remember and use it.',
   what:'The 4MAT cycle (Why, What, How, What if), how different learners take in information, and how to design a session that starts from the learner.',
   practice:'participants redesign one of their own lessons or sessions with the 4MAT cycle and try it out',
   whatif:'Each instructor or teacher runs one redesigned session in their real setting and brings it back for feedback.'},
- lead:{name:'Leadership',program:'Team Lead & Middle Manager Leadership',prog:'c-lead-team',
+ lead:{name:'Leadership',topic:'leadership',program:'Team Lead & Middle Manager Leadership',prog:'c-lead-team',
   kw:['leader','leaders','leadership','manager','managers','management','team lead','team leader','supervisor','supervisors','executive','executives','decision','decisions','delegation','delegate','promotion','promoted','new leader','middle manager','store manager','boss'],
   why:'Leaders are asked to get results and grow people at the same time, often without being shown how.',
   what:'How a leader sees people, information, results and the future as one picture, and the first questions new and middle leaders face.',
   practice:'leaders work on real situations from their own teams and practice the conversations they need to have',
   whatif:'Each leader picks one team situation, tries a new approach in the next two weeks, and shares what happened.'},
- coach:{name:'Coaching',program:'Feedback · Growth Mindset',prog:'c-coach-feedback',
+ coach:{name:'Coaching',topic:'coaching and feedback',program:'Feedback · Growth Mindset',prog:'c-coach-feedback',
   kw:['coach','coaching','feedback','mindset','motivation','motivate','stress','burnout','wellbeing','well-being','one-on-one','1:1','growth','resilience','confidence','question','questions','praise','recognition'],
   why:'People grow through conversations, but feedback often feels either too soft to help or too harsh to hear.',
   what:'Coaching questions, feedback that is clear without being harsh, and the mindset that leads to different actions in the same situation.',
   practice:'participants practice real feedback and coaching conversations in pairs and small groups',
   whatif:'Each person holds one real coaching or feedback conversation after the program and reflects on it with a simple guide.'},
- culture:{name:'Culture & Teams',program:'4MAT Team Communication',prog:'c-cul-4mat',
+ culture:{name:'Culture & Teams',topic:'team culture and communication',program:'4MAT Team Communication',prog:'c-cul-4mat',
   kw:['culture','team','teams','teamwork','collaboration','collaborate','silo','silos','conflict','conflicts','onboarding','new hire','new hires','newcomer','communication','communicate','trust','engagement','change','merger','values','vision','retention','relationship','relationships','generation','generations','mz','cross-cultural','global','diversity','alignment','organization development','team building','teambuilding'],
   why:'People in one team think and work differently. Without a shared language, those differences turn into friction instead of strength.',
   what:'How different people take in and process information, a shared language for those differences, and team agreements that people actually keep.',
@@ -42,7 +42,7 @@ var AREAS={
   whatif:'The team agrees on two or three working agreements and checks them together after a few weeks.'}
 };
 var FORMATS={
- talk:{label:'2-hour talk',how:function(a){return 'A 2-hour talk that follows the 4MAT cycle in one session: open with your situation, share one clear frame on '+a.name.toLowerCase()+', try one short exercise, and close with one action each person will take.';}},
+ talk:{label:'2-hour talk',how:function(a){return 'A 2-hour talk that follows the 4MAT cycle in one session: open with your situation, share one clear frame on '+a.topic+', try one short exercise, and close with one action each person will take.';}},
  half:{label:'Half day',how:function(a){return 'Half day (about 4 hours): 1) Why: participants name the situation in their own words. 2) What: the key ideas. 3) How: '+a.practice+'. 4) What if: each person plans one change for next week.';}},
  full:{label:'Full day',how:function(a){return 'Full day (about 8 hours): morning for the Why and What with your real cases, afternoon for the How, where '+a.practice+', then a What if session where teams commit to concrete next steps.';}},
  event:{label:'Full event incl. operations',how:function(a){return 'A full event designed and run with you: we plan the program around your goal, bring the trainers, and can take on the operations on the day, with sessions where '+a.practice+'. We will scope it together.';}},
@@ -114,7 +114,8 @@ function generate(e){
  var f=root.querySelector('form'),d={};['org','name','email','phone','otype','head','fmt','challenge'].forEach(function(n){d[n]=f.elements[n].value.trim();});
  var text=norm(d.challenge),areaK=pickArea(text,d.otype),a=AREAS[areaK],fm=FORMATS[d.fmt],cases=pickCases(text,areaK,d.otype);
  var q=quote(d.challenge);
- var p={why:'You wrote: \u201c'+q+'\u201d. '+a.why+' For a '+TYPES[d.otype].toLowerCase()+' group of about '+d.head+' people at '+d.org+', we would start from that situation, not from theory.',
+ var qq=/[.!?]$/.test(q)?q:q+'.';
+ var p={why:'You wrote: \u201c'+qq+'\u201d '+a.why+' For about '+d.head+' people at '+d.org+', we would start from that situation, not from theory.',
   what:a.what, how:fm.how(a), whatif:a.whatif+' A short follow-up after the program checks what actually changed.',
   program:a.program, area:a.name, pdf:BASE+'assets/proposals/paulnmark-proposal-'+areaK+'.pdf', progUrl:'programs.html#'+a.prog, cases:cases, price:price(d.otype,d.fmt)};
  last={d:d,p:p};
@@ -133,7 +134,7 @@ function mailto(){
  var d=last.d,p=last.p;
  var lines=['Quick proposal inquiry from en.paulnmark.com','','Organization: '+d.org,'Name: '+d.name,'Email: '+d.email,'Phone: '+d.phone,'Organization type: '+TYPES[d.otype],'Headcount: '+d.head,'Format: '+FORMATS[d.fmt].label,'Consent: yes','','Challenge:',d.challenge,'','Auto-generated draft (4MAT):','Why: '+p.why,'What: '+p.what,'How: '+p.how,'What if: '+p.whatif,'Best-matching program: '+p.program+' ('+p.area+')','Estimated budget: '+priceText(p.price)];
  if(p.cases.length) lines.push('Similar cases: '+p.cases.map(function(c){return c.client+' ('+c.did+')';}).join('; '));
- var body=lines.join('\n'); if(body.length>1800) body=body.slice(0,1797)+'...';
+ var body=lines.join('\n'); if(body.length>1300){ lines=lines.filter(function(l){return l.indexOf('How: ')!==0&&l.indexOf('What: ')!==0;}); body=lines.join('\n'); } if(body.length>1300) body=body.slice(0,1297)+'...';
  return 'mailto:info@paulnmark.com?subject='+encodeURIComponent('Quick proposal: '+d.org+' ('+FORMATS[d.fmt].label+')')+'&body='+encodeURIComponent(body);
 }
 root.querySelector('form').addEventListener('submit',generate);
