@@ -47,3 +47,29 @@ window.PNM_CONTENT = {
     culture: { title: '조직문화', why: ['POCA 진단으로 우리 문화 보기'], what: ['일을 잘한다는 건 뭘까? (Expectation)', '우리가 일하는 방식 정하기 (Well-Functioning Group)'], how: ['문제 선택과 문제 정의 (Payoff-Effort Matrix)', '사와바 코칭 대화'], if: ['팀별 조직문화 개선 캠페인', 'Feedback Workshop'] }
   }
 };
+
+/* SIGNATURE START: 시그니처 분야와 프로그램 (초안, 형 확인). line: 사이트 문구 그대로, src:'draft' 는 사이트 문구가 없어 재웅이가 쓴 한 줄 */
+window.PNM_CONTENT.cats = [
+  { id: 'ai', label: 'AI', color: '#3088C8', line: 'AI를 쓰는 법보다, AI 에이전트와 함께 일하는 법', count: 5, sigs: ['ax', 'agent'] },
+  { id: 'plan', label: '기획력', color: '#F07820', line: '"그래서 하고 싶은 말이 뭔데?"에 답하는 힘', count: 9, sigs: ['dt', 'sim'] },
+  { id: 'teach', label: '교수법', color: '#60A060', line: '무엇을 전달할까에서, 어떻게 배우게 할까로', count: 7, sigs: ['ttt', '4mat'] },
+  { id: 'lead', label: '리더십', color: '#B82020', line: '혼자 이끄는 리더에서, 함께 결정하는 팀으로', count: 6, sigs: ['teamlead', 'viking'] },
+  { id: 'coach', label: '코칭', color: '#3088C8', line: '지위로 이끄는 리더에서, 질문으로 깨우는 리더로', count: 9, sigs: ['act'] },
+  { id: 'culture', label: '조직문화', color: '#F07820', line: '서로 틀린 게 아니라, 다르게 말하고 있을 뿐', count: 11, sigs: ['orgc', 'onboard'] }
+];
+/* tags: 강사 카드의 사이트 분야 태그. 태그 가진 강사가 없으면 "담당자가 강사를 추천해 드립니다" */
+window.PNM_CONTENT.sigs = {
+  ax: { name: 'AX 전환', line: 'AI 시대, 문제를 다시 정의하는 마인드셋', src: 'site', topic: 'ai', tags: ['AI'] },
+  agent: { name: 'AI Agent', line: 'AI를 검색창이 아니라 동료로 쓰는 법', src: 'site', topic: 'ai', tags: ['AI'] },
+  dt: { name: '디자인씽킹', line: '진짜 문제를 발견하고, 진짜 해결책을 찾는 사용자 중심 방식', src: 'site', topic: 'dt', tags: ['디자인씽킹'] },
+  sim: { name: '경영전략 시뮬레이션', line: '게임으로 배우는 MBA, 가상 회사를 직접 경영한다', src: 'site', topic: 'plan', tags: ['마켓플레이스'] },
+  ttt: { name: '사내강사 양성과정', line: '우리 조직 안에서 4MAT을 가르칠 사람을 키운다', src: 'site', topic: 'teach', tags: ['교수법', '러닝퍼실리테이션'] },
+  '4mat': { name: '4MAT', line: '사람마다 배우는 방식이 다르다는 데서 출발한 학습 사이클', src: 'site', topic: '4mat', tags: ['4MAT'] },
+  teamlead: { name: '팀장 리더십', line: '팀장이 처음 맞는 질문들에 함께 답한다', src: 'site', topic: 'lead', tags: ['리더십'] },
+  viking: { name: '바이킹 리더십', line: '바이킹의 의사결정에서 배우는 새로운 리더십', src: 'site', topic: 'lead', tags: ['리더십'] },
+  act: { name: 'ACT 코칭', line: '질문으로 스스로 답을 찾게 돕는 코칭', src: 'draft', topic: 'coach', tags: ['코칭'] },
+  orgc: { name: '조직문화 컨설팅', line: '우리 문화를 숫자로 보고, 1년 뒤 변화를 확인한다', src: 'site', topic: 'culture', tags: ['조직문화'] },
+  onboard: { name: '신입사원 온보딩', line: '첫 출근부터 원팀이 되기까지', src: 'site', topic: 'culture', tags: ['온보딩'] }
+};
+window.PNM_CONTENT.regions = ['서울', '경기', '인천', '강원', '충북', '충남', '대전', '세종', '전북', '전남', '광주', '경북', '경남', '대구', '울산', '부산', '제주', '온라인'];
+/* SIGNATURE END */
