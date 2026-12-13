@@ -301,12 +301,34 @@ footer img{height:40px;width:auto}
 .ls.pick li a{display:grid;grid-template-columns:1fr;gap:10px;align-items:center;padding:14px 0}
 .ls.pick li a:hover h4{color:var(--red)}
 .ls.pick .no{font-size:13px;font-weight:900;color:var(--sub)}
+
+/* shared site nav */
+header nav.snav{gap:24px}
+header nav.snav a.cur{color:var(--red);box-shadow:inset 0 -2px 0 var(--red);padding-bottom:4px}
+header nav.snav .mtog{display:none;width:42px;height:38px;border:1.6px solid var(--ink);background:#fff;color:var(--ink);font-size:20px;font-weight:800;line-height:1;cursor:pointer;align-items:center;justify-content:center;font-family:inherit}
+.mmenu{display:none;border-top:1px solid var(--line);background:#fff}
+.mmenu a{display:block;padding:15px 0;border-bottom:1px solid var(--line);font-size:16px;font-weight:800}
+.mmenu a:last-child{border-bottom:0}
+.mmenu a.cur{color:var(--red)}
+@media (max-width:960px){
+ header nav.snav{gap:8px}
+ header nav.snav a.nl2{display:none!important}
+ header nav.snav .mtog{display:inline-flex}
+ .mmenu.open{display:block}
+}
+
+header nav.snav a.sub{font-size:13.5px;font-weight:600;color:var(--sub)}
+header nav.snav a.sub.cur{color:var(--red)}
+header nav.snav a.my2{border:1.6px solid var(--ink);padding:8px 12px;font-size:14px;box-shadow:none}
+header nav.snav a.my2.cur{border-color:var(--red)}
 </style></head><body>
 <div class="mock">시안 · 실제 강의실 아님 · 화면 구성만 보여 주는 디자인 목업이에요</div>
 <header><div class="wrap">
  <a class="logo" href="v7.html"><img src="img/al-logo.png" alt="About Learning"><span>4MAT KOREA</span></a>
- <nav><a class="bk" href="v7.html">← 강의 소개</a><a class="nbtn" href="#">내 강의실</a></nav>
-</div></header>
+ <nav class="snav"><a class="nl2" href="v7.html">4MAT 강의</a><a class="nl2" href="v7.html#store">4MAT Store</a><a class="nl2 sub" href="about.html">4MAT 알아보기</a><a class="nl2 my2 cur" href="classroom-demo.html" aria-current="page">내 강의실</a><a class="nbtn" href="https://paulnmark.com/new-contact?type=4mat-runner">수강 문의</a><button class="mtog" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu">☰</button></nav>
+</div>
+<div class="mmenu" id="mmenu"><div class="wrap"><a href="v7.html">4MAT 강의</a><a href="v7.html#store">4MAT Store</a><a href="about.html">4MAT 알아보기</a><a class="cur" aria-current="page" href="classroom-demo.html">내 강의실</a></div></div>
+</header>
 <main class="cr"><div class="wrap">
  <div class="crh"><div><div class="eyebrow">내 강의실 · 4MAT 러너</div><h1>4MAT 러너 온라인 강의</h1></div><p class="small">결제한 계정으로 로그인하면 보이는 화면 <span class="tbd">로그인 연결 확인 필요</span></p></div>
  <div class="crg">
@@ -335,17 +357,20 @@ footer img{height:40px;width:auto}
    </div>
    <div class="card exam">
     <h3>이해 확인 시험</h3>
-    <p>4편을 다 본 뒤 응시해 주세요. 답안을 확인한 뒤 수료를 안내해 드려요.</p>
+    <p>4편을 다 본 뒤 응시해 주세요. 답안을 확인한 뒤 합격하면 수료증을 이메일로 보내 드려요.</p>
     <a class="btn" href="#" style="margin-top:12px;width:100%">시험 보기 →</a>
     <p class="small"><span class="tbd" style="margin-left:0">시험지 준비 중</span></p>
    </div>
    <div class="card cert">
-    <h3>시험을 통과하면</h3>
-    <ul><li>4MAT 러너 수료</li><li>LTM 진단 코드 안내</li><li>인터프리터 과정 신청 가능</li></ul>
-    <p class="small"><span class="tbd" style="margin-left:0">수료·코드 안내 방식 확인 필요</span></p>
+    <h3>시험에 합격하면</h3>
+    <ul><li>수료증 이메일 발송 (답안 확인 후)</li><li>LTM 진단 코드 안내</li><li>인터프리터 과정 신청 가능</li></ul>
+    <p class="small"><span class="tbd" style="margin-left:0">코드 안내 방식 확인 필요</span></p>
    </div>
   </aside>
  </div>
 </div></main>
 <footer><div class="wrap"><div><b>About Learning 한국 · 운영 주식회사 폴앤마크</b><br>4MAT® is a registered trademark of About Learning, Inc.</div></div></footer>
+<script>
+(function(){var b=document.querySelector('.mtog'),m=document.getElementById('mmenu');if(!b||!m)return;b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'✕':'☰';b.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');});})();
+</script>
 </body></html>
