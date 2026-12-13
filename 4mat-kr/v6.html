@@ -147,6 +147,10 @@ nav .nbtn:hover{color:#fff}
 .rule p{font-size:14.5px;color:#333;margin-top:6px;line-height:1.65}
 .grp a{color:var(--red);font-weight:800}
 
+.vph{aspect-ratio:16/9;background:#111;position:relative;margin-bottom:44px}
+.vph>span{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.14em;padding:8px 12px}
+.vph>b{position:absolute;left:24px;top:22px;color:#fff;font-size:clamp(22px,3vw,34px);font-weight:900;letter-spacing:-.03em;line-height:1.15}
+.how .mods li{grid-template-columns:64px 1fr}
 .agrid{display:grid;grid-template-columns:420px 1fr;gap:64px;align-items:center;margin-top:48px}
 .agrid img{width:100%;height:auto}
 .qs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
@@ -277,6 +281,7 @@ footer img{height:40px;width:auto}
  <div class="sh"><div><div class="eyebrow">대표 상품 · 온라인 동영상 강의</div><h2>4MAT 러너</h2></div><p>4MAT의 첫 과정. 네 가지 유형과 4MAT 사이클을 배우고, 내 유형을 해석합니다.</p></div>
  <div class="cgrid">
   <div>
+   <div class="vph" role="img" aria-label="4MAT 러너 맛보기 영상 자리"><b>4MAT 러너<br>맛보기 영상</b><span>촬영 예정</span></div>
    <div class="blk">
     <h3>이런 걸 배워요</h3>
     <ul class="learn">
@@ -315,6 +320,18 @@ footer img{height:40px;width:auto}
    <p class="off">결제 오픈 전이라 문의로 접수해요.<br>오프라인 러너는 매월 개강해요. 정가 150,000원, 얼리버드 · 데스커 홍대 · 폴앤마크 강의장은 10만원.</p>
   </aside>
  </div>
+</div></section>
+
+<section class="sec how" id="how"><div class="wrap">
+ <div class="sh"><div><div class="eyebrow">HOW IT WORKS</div><h2>이렇게 수강해요</h2></div><p>소개는 가입 없이 보고, 수강은 회원으로. <span class="tbd">강의실 오픈 방식·공개 시점 확인 필요</span></p></div>
+ <ol class="mods">
+  <li><span class="n">01</span><div><h4>강의 소개는 가입 없이 보기</h4><p>이 페이지와 강의 구성은 누구나 볼 수 있어요.</p></div></li>
+  <li><span class="n">02</span><div><h4>회원으로 로그인하고 수강권 구매</h4><p>카카오 · 네이버 간편 로그인으로 들어와 폴앤마크 스토어에서 결제해요. 책만 살 때는 비회원도 돼요.</p></div></li>
+  <li><span class="n">03</span><div><h4>교재 『아기 돼지 4형제』 배송</h4><p>결제할 때 적은 주소로 책을 보내 드려요. 수강료에 포함돼요.</p></div></li>
+  <li><span class="n">04</span><div><h4>온라인 강의실에서 시청</h4><p>결제한 계정으로 강의실에 들어가 영상 약 4편을 봐요.</p></div></li>
+  <li><span class="n">05</span><div><h4>다 본 뒤 이해 확인 시험</h4><p>영상 내용을 확인하는 짧은 시험을 봐요.</p></div></li>
+  <li><span class="n">06</span><div><h4>러너 수료</h4><p>시험을 통과하면 러너 수료, LTM 진단 코드를 받고 인터프리터 과정을 신청할 수 있어요.</p></div></li>
+ </ol>
 </div></section>
 
 <section class="sec store" id="store"><div class="wrap">
@@ -367,6 +384,8 @@ footer img{height:40px;width:auto}
  <div class="sh"><div><div class="eyebrow">FAQ</div><h2>자주 묻는 질문</h2></div></div>
  <details open><summary>어떻게 신청하나요?</summary><p>"수강 문의하기"를 눌러 남겨 주시면 폴앤마크가 연락드려요. 결제 상품이 열리면 바로 결제할 수 있게 바꿀 예정이에요.</p></details>
  <details><summary>도서와 진단 코드는 어떻게 받나요?</summary><p>러너 교재 『아기 돼지 4형제』는 배송해 드리고, LTM 진단 코드는 이메일로 보내 드려요.</p></details>
+ <details><summary>회원가입이 필요한가요?</summary><p>강의 소개는 가입 없이 볼 수 있어요. 수강권 구매와 시청은 회원으로 로그인해야 해요. 책만 구매할 때는 비회원도 가능해요.</p></details>
+ <details><summary>영상은 언제 볼 수 있나요?</summary><p>촬영 후 공개 예정이에요. <span class="tbd">공개 시점 확인 필요</span></p></details>
  <details><summary>4MAT이 처음이어도 괜찮나요?</summary><p>네. 러너는 4MAT의 첫 과정이라 처음 듣는 분을 기준으로 만들었어요.</p></details>
  <details><summary>수강료는 얼마인가요?</summary><p>러너 정가는 온라인·오프라인 모두 150,000원이에요. 온라인 동영상 수강권은 지금 오픈 기념가 100,000원이고 교재 배송이 포함돼요. 오프라인은 개강 2주 전까지 신청하거나(얼리버드) 데스커 홍대 · 폴앤마크 강의장에서 들으면 10만원이에요.</p></details>
  <details><summary>현장에서 직접 듣고 싶어요.</summary><p>오프라인 러너는 매월 열려요. 데스커 홍대와 폴앤마크 강의장에서 들으면 10만원이에요.</p></details>
