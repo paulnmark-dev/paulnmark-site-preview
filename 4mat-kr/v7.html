@@ -340,6 +340,7 @@ header nav.snav a.my2.cur{border-color:var(--red)}
 .nextln a{color:var(--red);font-weight:800;margin-left:6px}
 .pagetop{padding-top:64px!important}
 @media (max-width:960px){ .pagetop{padding-top:40px!important} }
+.pc .cd{display:block;color:var(--red);font-size:12.5px;font-weight:800;margin:4px 0 2px}
 </style>
 </head>
 <body class="hasbar">
@@ -461,7 +462,7 @@ header nav.snav a.my2.cur{border-color:var(--red)}
 </div></section>
 
 <section class="sec store" id="store" style="padding-top:24px"><div class="wrap">
- <div class="sh"><div><div class="eyebrow">4MAT STORE</div><h2>4MAT Store</h2></div><p>4MAT 관련 책만 모았어요. 구매와 배송은 폴앤마크 스토어에서 그대로 진행돼요. 4MAT 책에는 1회용 온라인 진단 코드가 들어 있어요. 4MAT 책은 LTM 학습유형 진단, 『수업의 신』은 TSI 교수 스타일 진단.</p></div>
+ <div class="sh"><div><div class="eyebrow">4MAT STORE</div><h2>4MAT Store</h2></div><p>진단을 해보고 싶다면 책으로 시작하세요. 진단 코드(1회)가 들어 있는 책이 가장 부담 없어요. 구매와 배송은 폴앤마크 스토어에서 그대로 진행돼요.</p></div>
  <div class="sgrid" id="storeGrid"></div>
  <p class="nextln">4MAT 진단은 4MAT 교육을 받은 분만 구매할 수 있어요. 러너 수강권에는 LTM 진단 코드가 포함되고, 인터프리터 과정을 마치면 공식 진단을 구매해 전달할 수 있어요.</p>
  <div class="smeta"><span id="storeChecked">가격·재고는 폴앤마크 스토어 기준</span><a href="https://paulnmark.com/shop">폴앤마크 스토어에서 구매하기 →</a></div>
@@ -491,6 +492,7 @@ header nav.snav a.my2.cur{border-color:var(--red)}
         <div class="im"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"></div>
         <span class="ty">${esc(p.type)}${p.badge ? ' · ' + esc(p.badge) : ''}</span>
         <h4>${esc(p.name)}</h4>
+        ${p.code ? `<span class="cd">${esc(p.code)} 진단 코드 1회 포함</span>` : ''}
         <div class="p">${p.sale ? `<del>${won(p.price)}</del>${won(p.sale)}` : won(p.price)}</div>
         <span class="go">스토어에서 보기 →</span>
       </a>`).join('');
