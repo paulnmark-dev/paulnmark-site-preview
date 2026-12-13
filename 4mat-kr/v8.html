@@ -160,11 +160,16 @@ nav .nbtn:hover{color:#fff}
 .q b{font-size:24px;font-weight:900;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
 .q b i{width:12px;height:12px;display:inline-block}
 .q span{display:block;font-size:15px;color:#333;margin-top:6px}
-.res{display:grid;grid-template-columns:repeat(3,1fr);margin-top:36px;border-top:3px solid var(--ink)}
+.res{display:grid;grid-template-columns:repeat(2,1fr);margin-top:36px;border-top:3px solid var(--ink)}
 .res div{padding:22px 18px 0 0}
 .res div+div{border-left:1px solid var(--line);padding-left:20px}
 .res b{display:block;font-size:26px;font-weight:900;letter-spacing:-.03em;line-height:1.15}
 .res span{display:block;font-size:13.5px;color:var(--sub);margin-top:8px}
+.res .nw{white-space:nowrap}
+.res .cl{grid-column:1/-1;border-left:0!important;padding-left:0!important;margin-top:22px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}
+.res .cl p{margin:0;padding:20px 18px 0 0}
+.res .cl p+p{border-left:1px solid var(--line);padding-left:20px}
+.res .cl b{font-size:20px;word-break:keep-all}
 
 .faq .wrap{max-width:900px}
 details{border-bottom:1px solid var(--line);padding:22px 0}
@@ -245,6 +250,10 @@ footer img{height:40px;width:auto}
  .q:nth-child(even){padding-left:0}
  .res{grid-template-columns:1fr}
  .res div{padding:18px 0!important;border-left:0!important;border-bottom:1px solid var(--line)}
+ .res .cl{grid-template-columns:1fr;margin-top:0;border-top:0}
+ .res .cl p{padding:0 0 14px}
+ .res .cl p+p{border-left:0;padding-left:0}
+ .res .nw{white-space:normal}
  summary{font-size:16.5px}
  .final .btn{flex:1}
 }
@@ -453,8 +462,8 @@ header nav.snav a.my2.cur{border-color:var(--red)}
    </div>
    <div class="res">
     <div><b>1979</b><span>버니스 매카시 박사가 만든 4MAT</span></div>
-    <div><b>40년+ · 50개국+</b><span>40년 넘는 연구, 50개국 이상에서 사용</span></div>
-    <div><b style="font-size:20px;word-break:keep-all">Harvard Medical School · IKEA · Aveda</b><span>세계의 4MAT 고객사</span><b style="font-size:20px;word-break:keep-all;margin-top:14px">삼성전자 · Apple Developer Academy</b><span>폴앤마크 국내 고객사</span></div>
+    <div><b class="nw">40년+ · 50개국+</b><span>40년 넘는 연구, 50개국 이상에서 사용</span></div>
+    <div class="cl"><p><b>Harvard Medical School · IKEA · Aveda</b><span>세계의 4MAT 고객사</span></p><p><b>삼성전자 · Apple Developer Academy</b><span>폴앤마크 국내 고객사</span></p></div>
    </div>
   </div>
  </div>
