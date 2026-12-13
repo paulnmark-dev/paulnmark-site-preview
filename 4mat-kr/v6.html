@@ -248,6 +248,27 @@ footer img{height:40px;width:auto}
  summary{font-size:16.5px}
  .final .btn{flex:1}
 }
+
+.world .lg{display:grid;grid-template-columns:repeat(5,1fr);margin-top:36px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.world .lg div{height:112px;display:flex;align-items:center;justify-content:center;padding:14px 18px;background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.world .lg img{max-width:100%;max-height:64px;width:auto;height:auto;object-fit:contain}
+.world .src{font-size:13px;color:var(--sub);margin-top:12px}
+.world details{padding:20px 0}
+.world details:first-of-type{margin-top:28px;border-top:1px solid var(--line)}
+.world summary small{font-size:14px;font-weight:600;color:var(--sub);margin-left:6px}
+.world .nl{list-style:none;columns:3;column-gap:32px;margin-top:16px;font-size:14px;line-height:1.5;color:#333}
+.world .nl li{break-inside:avoid;padding:5px 0;border-bottom:1px solid var(--line)}
+.world .nl li.more{color:var(--sub);border-bottom:0}
+.clients .cl{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--sub);margin-right:8px}
+@media (max-width:960px){
+ .world .lg{grid-template-columns:repeat(3,1fr)}
+ .world .lg div{height:86px;padding:10px 12px}
+ .world .lg img{max-height:48px}
+ .world .nl{columns:2;column-gap:20px;font-size:13.5px}
+}
+@media (max-width:420px){
+ .world .nl{columns:1}
+}
 </style>
 </head>
 <body>
@@ -274,7 +295,7 @@ footer img{height:40px;width:auto}
   <div class="f"><b>10만원</b><strong>온라인 오픈 기념가 · 정가 15만원</strong><small>교재 배송 포함 · 오프라인은 얼리버드 · 데스커 홍대 · 폴앤마크 강의장 10만원</small></div>
   <div class="f"><b>+2</b><strong>함께 받는 것</strong><small>교재 『아기 돼지 4형제』 · LTM 학습유형 진단 코드</small></div>
  </div>
- <p class="clients"><b>SK AIGEN · Apple Developer Academy · 세바시</b> · 삼성전자 · SK텔레콤 · LG전자 · 현대자동차그룹 · 고려대학교 외</p>
+ <p class="clients"><span class="cl">폴앤마크 국내 고객사</span><b>SK AIGEN · 세바시</b> · 삼성전자 · SK하이닉스 · SK텔레콤 · LG전자 · 현대자동차그룹 · 고려대학교 외 320+</p>
 </div></section>
 
 <section class="sec course" id="course" style="margin-top:72px"><div class="wrap">
@@ -378,6 +399,35 @@ footer img{height:40px;width:auto}
    </div>
   </div>
  </div>
+</div></section>
+
+<section class="sec world" id="world" style="padding-top:24px"><div class="wrap">
+ <div class="sh"><div><div class="eyebrow">TRANSFORMING TOGETHER</div><h2>세계에서 4MAT을 쓰는 곳</h2></div><p>About Learning(미국)이 함께한 해외 기관이에요. 출처: aboutlearning.com</p></div>
+ <div class="lg">
+  <div><img src="img/clients/al-01.png" alt="Boeing" loading="lazy"></div>
+  <div><img src="img/clients/al-02.png" alt="IKEA" loading="lazy"></div>
+  <div><img src="img/clients/al-03.jpeg" alt="Jaguar Land Rover" loading="lazy"></div>
+  <div><img src="img/clients/al-04.png" alt="Apple Developer Academy" loading="lazy"></div>
+  <div><img src="img/clients/al-05.jpeg" alt="Mercedes-Benz" loading="lazy"></div>
+  <div><img src="img/clients/al-06.png" alt="Aveda" loading="lazy"></div>
+  <div><img src="img/clients/al-07.png" alt="3M" loading="lazy"></div>
+  <div><img src="img/clients/al-08.png" alt="DESKER" loading="lazy"></div>
+  <div><img src="img/clients/al-09.jpeg" alt="3CE Stylenanda" loading="lazy"></div>
+  <div><img src="img/clients/al-10.png" alt="SK hynix" loading="lazy"></div>
+  <div><img src="img/clients/al-11.jpeg" alt="Merck" loading="lazy"></div>
+  <div><img src="img/clients/al-12.png" alt="Samsung" loading="lazy"></div>
+  <div><img src="img/clients/al-13.png" alt="About Learning 원본 로고 (기관명 확인 필요)" loading="lazy"></div>
+  <div><img src="img/clients/al-14.jpeg" alt="U.S. Department of Defense" loading="lazy"></div>
+  <div><img src="img/clients/al-15.jpeg" alt="Porsche" loading="lazy"></div>
+  <div><img src="img/clients/al-16.png" alt="Mastercard" loading="lazy"></div>
+  <div><img src="img/clients/al-17.jpeg" alt="Harvard" loading="lazy"></div>
+  <div><img src="img/clients/al-18.png" alt="Center for Creative Leadership" loading="lazy"></div>
+  <div><img src="img/clients/al-19.png" alt="Cleveland Clinic" loading="lazy"></div>
+  <div><img src="img/clients/al-20.png" alt="U.S. Navy" loading="lazy"></div>
+ </div>
+ <p class="src">로고와 기관명은 About Learning 공식 사이트 기준이에요.</p>
+ <details><summary><span>교육기관 전체 목록 <small>35곳 외</small></span></summary><ul class="nl"><li>Harvard Medical School</li><li>Cleveland Clinic</li><li>Jefferson County Schools</li><li>Yonkers Public Schools</li><li>Adams State University</li><li>University of Minnesota</li><li>Boise State University</li><li>Sheridan College</li><li>Central Connecticut State University</li><li>Long Beach City College</li><li>NC State University</li><li>Weber State University</li><li>Carroll Community College</li><li>Columbia College</li><li>Concordia University</li><li>Doane College</li><li>Eastern Kentucky University</li><li>Hamline University</li><li>Humber College</li><li>Ivy Tech Community College</li><li>Metropolitan State University</li><li>Mid American Nazarene University</li><li>Nyack College</li><li>Oral Roberts University</li><li>Pentecostal Theological Seminary</li><li>Sam Houston State University</li><li>Southeastern Louisiana University</li><li>University of New Mexico</li><li>University of Scranton</li><li>University of Virginia, School of Education</li><li>University of West Florida</li><li>University of Wisconsin</li><li>Volunteer State Community College</li><li>Western Piedmont Community College</li><li>Valencia Community College</li><li class="more">…and more.</li></ul></details>
+ <details><summary><span>기업·공공기관 전체 목록 <small>37곳 외</small></span></summary><ul class="nl"><li>IKEA</li><li>3M</li><li>The Department of Housing and Urban Development</li><li>The Smithsonian Institution</li><li>The U.S. Department of Justice</li><li>The U.S. Navy</li><li>Arizona Supreme Court</li><li>Aveda, a Division of Estee Lauder</li><li>BlueCross BlueShield</li><li>Bodycote Testing Group</li><li>SK Telecom</li><li>SK Broadband</li><li>Rainmaker Academy</li><li>Samsung</li><li>Sotheby&#39;s</li><li>Sun Life Financial</li><li>Sutter Home Health</li><li>Stylenanda, L&#39;Oreal</li><li>The Center for Creative Leadership</li><li>Boeing Corporation</li><li>Bruegger&#39;s Bagels</li><li>Cabela&#39;s Sporting Goods</li><li>Centura Health</li><li>Compassion International</li><li>Johnsonville Sausage</li><li>Kiewit</li><li>Merck &amp; Co., Inc.</li><li>Merck Electronics</li><li>Meeting Professionals International</li><li>Neill Corp</li><li>National Institute of Corrections</li><li>Princess Cruises</li><li>Dillards</li><li>Disney Institute</li><li>Estee Lauder</li><li>Farmers Dairy</li><li>Fidelity Investments</li><li class="more">…and more.</li></ul></details>
 </div></section>
 
 <section class="sec faq" id="faq" style="padding-top:24px"><div class="wrap">
