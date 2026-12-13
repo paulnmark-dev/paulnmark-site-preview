@@ -5,346 +5,325 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>4MAT 한국 · About Learning 한국 (미리보기)</title>
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{
-  --red:#B82020; --orange:#F07820; --blue:#3088C8; --green:#60A060;
-  --ink:#141414; --sub:#5b5b5b; --line:#e6e2da; --bg:#faf8f4; --card:#ffffff;
-}
+:root{--navy:#112236;--blue:#194583;--yellow:#FFB029;--bg:#F4F5F7;--red:#C8262C;--orange:#F07F22;--green:#5FA55A;--sky:#3A8DCB}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+body{font-family:"Noto Sans KR",sans-serif;color:var(--navy);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.preview-bar{background:#fff4c2;color:#3a3200;font-size:13px;text-align:center;padding:8px 12px}
-.chk{display:inline-block;background:#fff4c2;color:#3a3200;border:1px solid #e6cf6a;border-radius:6px;font-size:12px;font-weight:600;padding:1px 7px;margin-left:4px;vertical-align:middle;white-space:nowrap}
-
-/* header */
-header{position:sticky;top:0;z-index:10;background:rgba(250,248,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
-.logo .dots{display:grid;grid-template-columns:repeat(2,9px);gap:3px}
-.logo .dots i{width:9px;height:9px;border-radius:2px;display:block}
-.logo small{font-weight:500;color:var(--sub);font-size:13px}
-nav a{font-size:14px;color:var(--sub);margin-left:18px}
-nav a.cta{color:#fff;background:var(--ink);padding:8px 14px;border-radius:999px}
-@media(max-width:720px){nav a:not(.cta){display:none} .logo small{display:none}}
-
+img{max-width:100%;display:block}
+.en{font-family:Montserrat,"Noto Sans KR",sans-serif}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.pv{background:#FFF3C4;color:#5a4500;font-size:13px;text-align:center;padding:7px 12px}
+.tbd{display:inline-block;background:#FFE58A;color:#5a4500;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;vertical-align:middle;margin-left:6px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e6e8ec}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+header .logo{display:flex;align-items:center;gap:12px}
+header .logo img{height:44px;width:auto}
+header .logo span{font-size:13px;font-weight:700;color:var(--blue);border-left:1px solid #d5d9e0;padding-left:12px}
+nav{display:flex;gap:28px;align-items:center;font-size:15px;font-weight:500}
+nav a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;border-radius:8px;padding:14px 26px;font-size:16px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-y{background:var(--yellow);color:var(--navy)}
+.btn-b{background:var(--blue);color:#fff}
+.btn-o{border:2px solid rgba(255,255,255,.8);color:#fff}
+.btn-sm{padding:10px 18px;font-size:14px}
 /* hero */
-.hero{padding:48px 0 56px}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--red);text-transform:uppercase}
-.hero h1{font-size:clamp(30px,6vw,56px);line-height:1.18;letter-spacing:-.03em;margin:12px 0 14px;font-weight:800}
-.hero p.lead{font-size:clamp(16px,2.2vw,19px);color:var(--sub);max-width:620px}
-.video{margin-top:28px;position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:
-  linear-gradient(135deg,var(--red) 0 25%,var(--orange) 25% 50%,var(--blue) 50% 75%,var(--green) 75% 100%);box-shadow:0 20px 50px rgba(0,0,0,.12)}
-.video::after{content:"";position:absolute;inset:0;background:rgba(10,10,10,.45)}
-.video .inner{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
-.play{width:76px;height:76px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
-.play::before{content:"";border-left:24px solid var(--ink);border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
-.video .tag{font-size:14px;background:rgba(255,255,255,.18);border:1px dashed rgba(255,255,255,.7);padding:4px 12px;border-radius:999px}
-.offer{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
-.offer b{font-size:18px}
-.offer .meta{color:var(--sub);font-size:14px}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:700;font-size:16px;padding:14px 22px;border-radius:999px;white-space:nowrap}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-.btn:hover{filter:brightness(1.08)}
-
-/* sections */
-section.sec{padding:64px 0;border-top:1px solid var(--line)}
-.sec h2{font-size:clamp(24px,4vw,36px);letter-spacing:-.025em;line-height:1.25;margin:8px 0 10px;font-weight:800}
-.sec .desc{color:var(--sub);max-width:640px;margin-bottom:28px}
-
-/* types */
-.types{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-@media(min-width:900px){.types{grid-template-columns:repeat(4,1fr)}}
-.type{border-radius:18px;padding:22px 18px;color:#fff;min-height:220px;display:flex;flex-direction:column}
-.type .shape{font-size:28px;line-height:1;margin-bottom:14px;opacity:.95}
-.type .q{font-size:26px;font-weight:800;letter-spacing:-.02em}
-.type .name{font-size:14px;opacity:.9;margin-bottom:10px}
-.type .ask{font-weight:700;font-size:16px;margin-bottom:6px}
-.type .en{font-size:13px;opacity:.85;margin-top:auto}
-.t1{background:var(--red)} .t2{background:var(--blue)} .t3{background:var(--green)} .t4{background:var(--orange)}
-.cycle-note{margin-top:16px;font-size:14px;color:var(--sub)}
-
-/* founder */
-.founder{display:grid;gap:24px;align-items:center}
-@media(min-width:820px){.founder{grid-template-columns:1fr 1.3fr}}
-.portrait{aspect-ratio:4/5;border-radius:20px;background:#e9e5dc;display:flex;align-items:center;justify-content:center;color:#8a857b;font-size:14px;text-align:center;padding:20px;border:1px dashed #cfc9bd}
-.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
-.fact b{display:block;font-size:22px;letter-spacing:-.02em}
-.fact span{font-size:13px;color:var(--sub)}
-
-/* audience */
-.aud{display:grid;gap:14px}
-@media(min-width:760px){.aud{grid-template-columns:repeat(2,1fr)}}
-.acard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column}
-.acard .k{font-size:13px;font-weight:700;color:var(--sub)}
-.acard h3{font-size:20px;margin:4px 0 8px;letter-spacing:-.02em}
-.acard p{color:var(--sub);font-size:15px}
-.acard ul{margin:10px 0 0 18px;color:var(--sub);font-size:14px}
-.acard .more{margin-top:auto;padding-top:14px;font-weight:700;font-size:14px;color:var(--red)}
-.pc{margin-top:12px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.pc div{font-size:13px;border-radius:10px;padding:8px 10px;background:#f6f4ef}
-.pc div b{display:block;font-size:14px}
-
+.hero{position:relative;color:#fff;background:var(--navy) url(img/hero-bg.png) center/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,34,54,.92) 0%,rgba(17,34,54,.72) 55%,rgba(17,34,54,.45) 100%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-top:96px;padding-bottom:96px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--yellow);text-transform:uppercase;margin-bottom:18px}
+.hero h1{font-size:clamp(44px,6.4vw,84px);line-height:1.02;font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero .ko{font-size:clamp(22px,2.6vw,32px);font-weight:900;margin-top:22px;letter-spacing:-.01em}
+.hero p.sub{font-size:17px;opacity:.85;margin-top:14px;max-width:520px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.vslot{aspect-ratio:16/9;border-radius:16px;overflow:hidden;position:relative;background:#0b1726;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.vslot .ring{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+.play{width:76px;height:76px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center}
+.play:after{content:"";border-left:24px solid var(--navy);border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+.vslot .cap{font-size:15px;font-weight:700}
+.vslot .bars{position:absolute;left:0;right:0;bottom:0;height:6px;display:flex}
+.vslot .bars i{flex:1}
+/* stats */
+.stats{background:var(--navy);color:#fff;border-top:1px solid rgba(255,255,255,.08)}
+.stats .wrap{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding-top:44px;padding-bottom:44px}
+.stats b{display:block;font-family:Montserrat;font-size:clamp(40px,5vw,56px);font-weight:800;line-height:1.1}
+.stats span{font-size:16px;opacity:.85}
+/* slogan marquee */
+.marq{background:var(--yellow);overflow:hidden;white-space:nowrap;padding:16px 0}
+.marq div{display:inline-block;animation:mq 30s linear infinite;font-family:Montserrat;font-weight:800;font-size:22px;color:var(--navy)}
+.marq div span{margin:0 28px}
+.marq div span:after{content:"●";font-size:10px;margin-left:56px;vertical-align:middle;opacity:.5}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+section{padding:96px 0}
+.sec-t{font-size:clamp(30px,3.6vw,44px);font-weight:900;letter-spacing:-.02em;line-height:1.2}
+.sec-t .en{display:block;font-size:14px;letter-spacing:.14em;color:var(--blue);text-transform:uppercase;font-weight:700;margin-bottom:12px}
+.lead{font-size:18px;color:#46566b;margin-top:16px;max-width:640px}
+/* train smarter */
+.smart .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.smart h2{font-size:clamp(30px,3.4vw,42px);font-weight:900;line-height:1.25;letter-spacing:-.02em}
+.smart .trust{margin-top:22px;font-size:16px;color:#46566b}
+.smart .trust b{color:var(--navy)}
+.vid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(17,34,54,.2);background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* why */
+.why{background:var(--bg)}
+.why .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+.cycle{background:#fff;border-radius:50%;padding:18px;box-shadow:0 20px 50px rgba(17,34,54,.12)}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.q{background:#fff;border-radius:14px;padding:22px;border-top:5px solid}
+.q h3{font-family:Montserrat;font-size:22px;font-weight:800}
+.q h4{font-size:15px;font-weight:700;margin:2px 0 8px}
+.q p{font-size:14px;color:#56657a;line-height:1.55}
+/* mccarthy */
+.mc .wrap{display:grid;grid-template-columns:360px 1fr;gap:56px;align-items:center}
+.mc img{border-radius:18px;box-shadow:0 20px 50px rgba(17,34,54,.18)}
+.mc blockquote{font-size:20px;line-height:1.7;margin-top:20px;color:#2b3b50}
+.mc .yr{font-family:Montserrat;font-weight:800;font-size:64px;color:var(--yellow);line-height:1}
+/* help */
+.help{background:var(--blue);color:#fff}
+.help .sec-t .en{color:var(--yellow)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:32px}
+.card h3{font-size:22px;font-weight:900}
+.card h3 small{display:block;font-family:Montserrat;font-size:13px;letter-spacing:.1em;color:var(--yellow);font-weight:700;margin-bottom:6px}
+.card ul{list-style:none;margin:18px 0 24px}
+.card li{padding:9px 0 9px 26px;position:relative;border-bottom:1px solid rgba(255,255,255,.1);font-size:15.5px}
+.card li:before{content:"?";position:absolute;left:0;top:9px;font-family:Montserrat;font-weight:800;color:var(--yellow)}
+.aud{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.aud a{background:#fff;color:var(--blue);font-weight:700;border-radius:999px;padding:9px 18px;font-size:14px}
+/* stories */
+.stories .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+.st{border:1px solid #e3e6eb;border-radius:16px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;min-height:220px;transition:box-shadow .2s}
+.st:hover{box-shadow:0 14px 36px rgba(17,34,54,.12)}
+.st h3{font-family:Montserrat;font-size:19px;font-weight:800}
+.st p{font-size:15px;color:#46566b;margin-top:10px}
+.st span{font-size:13px;font-weight:700;color:var(--blue);margin-top:18px}
+.quote{margin-top:48px;background:var(--bg);border-radius:20px;padding:44px;display:grid;grid-template-columns:80px 1fr;gap:20px}
+.quote .mk{font-family:Montserrat;font-size:90px;line-height:.8;color:var(--yellow);font-weight:800}
+.quote p{font-size:18px;line-height:1.75;color:#2b3b50}
+.quote cite{display:block;margin-top:16px;font-style:normal;font-weight:700}
+.quote cite small{font-weight:400;color:#6b7a8f;margin-left:8px}
 /* path */
-.path{display:grid;gap:14px}
-@media(min-width:900px){.path{grid-template-columns:repeat(5,1fr)}}
-.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;position:relative}
-.step .no{font-size:13px;font-weight:800;color:var(--sub)}
-.step h3{font-size:19px;margin:6px 0 4px;letter-spacing:-.02em}
-.step .when{font-size:13px;color:var(--sub);margin-bottom:8px}
-.step p{font-size:14px;color:var(--sub)}
-.step .price{margin-top:auto;padding-top:14px;font-size:14px}
-.step .price b{font-size:18px}
-.step.main{border:2px solid var(--red)}
-.step .bar{height:5px;border-radius:5px;margin-bottom:14px}
-.fine{font-size:13px;color:var(--sub);margin-top:14px}
+.path{background:var(--navy);color:#fff}
+.path .sec-t .en{color:var(--yellow)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px}
+.s{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.s .n{font-family:Montserrat;font-weight:800;color:var(--yellow);font-size:14px}
+.s h3{font-size:19px;font-weight:900;margin:6px 0 4px}
+.s .meta{font-size:12.5px;opacity:.7}
+.s p{font-size:14px;opacity:.85;margin-top:10px;flex:1}
+.s .price{margin-top:14px;font-size:13.5px;border-top:1px solid rgba(255,255,255,.14);padding-top:12px}
+.s .price b{font-size:17px;color:var(--yellow)}
+.s.main{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}
+.s.main .n{color:var(--navy)}
+.s.main .price{border-color:rgba(17,34,54,.2)}
+.s.main .price b{color:var(--navy)}
+.path .note{font-size:13px;opacity:.7;margin-top:18px}
+/* final */
+.final{text-align:center;background:linear-gradient(135deg,var(--blue),var(--navy));color:#fff}
+.final h2{font-family:Montserrat;font-size:clamp(34px,5vw,60px);font-weight:800;line-height:1.1}
+.final p{font-size:20px;font-weight:700;margin-top:14px}
+.final .cta{margin-top:30px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.colorbar{display:flex;height:6px}.colorbar i{flex:1}
+footer{background:#0b1726;color:#aeb8c6;font-size:14px;padding:44px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer img{height:46px;width:auto;background:#fff;border-radius:8px;padding:6px 10px}
+footer b{color:#fff}
+@media (max-width:960px){
+ nav{display:none}
+ .hero .wrap,.smart .wrap,.why .wrap,.mc .wrap{grid-template-columns:1fr}
+ .hero .wrap{padding-top:64px;padding-bottom:64px;gap:36px}
+ .mc .wrap{gap:28px}.mc img{max-width:320px}
+ .cards{grid-template-columns:1fr}
+ .stories .grid{grid-template-columns:1fr 1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ .cycle{max-width:380px;margin:0 auto}
+ section{padding:72px 0}
+}
+@media (max-width:560px){
+ header .logo span{display:none}
+ header .logo img{height:36px}
+ .stats .wrap{grid-template-columns:1fr;gap:22px}
+ .quad{grid-template-columns:1fr}
+ .stories .grid,.steps{grid-template-columns:1fr}
+ .quote{grid-template-columns:1fr;padding:28px}.quote .mk{font-size:60px}
+ .btn{padding:13px 20px;font-size:15px}
+ .marq div{font-size:18px}
+}
 
-/* cases */
-.cases{display:grid;gap:14px}
-@media(min-width:760px){.cases{grid-template-columns:repeat(3,1fr)}}
-.case{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column}
-.case .k{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--sub)}
-.case h3{font-size:18px;margin:6px 0 8px;letter-spacing:-.02em}
-.case p{font-size:14px;color:var(--sub)}
-.case a{margin-top:auto;padding-top:14px;font-weight:700;font-size:14px;color:var(--red)}
-.case.empty{border-style:dashed;background:transparent;align-items:flex-start;justify-content:center}
-
-/* final cta */
-.final{background:var(--ink);color:#fff;border-radius:24px;padding:40px 24px;text-align:center;margin:64px 0}
-.final h2{font-size:clamp(24px,4vw,34px);letter-spacing:-.02em;margin-bottom:10px}
-.final p{opacity:.75;margin-bottom:22px}
-footer{border-top:1px solid var(--line);padding:28px 0 48px;font-size:13px;color:var(--sub)}
-footer b{color:var(--ink)}
-
-/* mobile sticky buy */
-.mbuy{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:none}
-.mbuy a{display:flex;justify-content:center;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-@media(max-width:720px){.mbuy{display:block} footer{padding-bottom:96px}}
+.kr{background:#fff}
+.kr .main3{display:grid;grid-template-columns:1.2fr 1.2fr 1fr;gap:18px;margin-top:40px}
+.kc{border-radius:18px;padding:30px;color:#fff;display:flex;flex-direction:column;min-height:260px}
+.kc .tag{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--yellow)}
+.kc h3{font-family:Montserrat,"Noto Sans KR";font-size:26px;font-weight:800;margin:8px 0 10px;line-height:1.2}
+.kc p{font-size:15px;opacity:.9;flex:1}
+.kc a{margin-top:16px;font-weight:700;font-size:14px;color:var(--yellow)}
+.logos{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.logos span{border:1px solid #e1e5eb;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500;color:#33445a;background:#fafbfc}
+.diag{background:var(--bg)}
+.dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #dfe3e9;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700;color:var(--blue);margin-top:16px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px;counter-reset:f}
+.fl{background:#fff;border-radius:16px;padding:22px;position:relative}
+.fl b{font-family:Montserrat;color:var(--blue);font-size:13px}
+.fl h4{font-size:17px;font-weight:900;margin:6px 0}
+.fl p{font-size:14px;color:#56657a}
+.dcards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.dc{background:#fff;border-radius:16px;padding:22px;border:1px solid #e3e6eb;display:flex;flex-direction:column}
+.dc .k{font-family:Montserrat;font-weight:800;font-size:20px}
+.dc .t{font-size:14px;font-weight:700;color:var(--blue)}
+.dc p{font-size:13.5px;color:#56657a;margin-top:8px;flex:1}
+.dc .pr{font-family:Montserrat;font-weight:800;font-size:20px;margin-top:12px}
+.q .ty{display:inline-block;font-size:12px;font-weight:700;background:var(--bg);border-radius:6px;padding:2px 8px;margin-bottom:8px}
+@media (max-width:960px){.kr .main3{grid-template-columns:1fr}.flow,.dcards{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.flow,.dcards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+<div class="pv">미리보기 화면이에요. 실제 4mat.co.kr에는 아직 안 올렸어요. <span class="tbd">확인 필요</span> 표시는 채워야 할 곳이에요.</div>
+<header><div class="wrap">
+ <a class="logo" href="#"><img src="img/al-logo.png" alt="About Learning"><span>한국</span></a>
+ <nav><a href="#korea">한국 사례</a><a href="#why">왜 4MAT</a><a href="#diagnosis">진단</a><a href="#help">솔루션</a><a href="#stories">성공 사례</a><a href="#path">전문가 과정</a>
+ <a class="btn btn-b btn-sm" href="https://paulnmark.com/new-learning-path">수강하기</a></nav>
+</div></header>
 
-<div class="preview-bar">미리보기 화면이에요. 실제 4mat.co.kr에는 아직 안 올렸어요. 노란 표시는 확인이 필요한 곳이에요.</div>
+<section class="hero" style="padding:0"><div class="wrap">
+ <div>
+  <div class="eyebrow">4MAT 전문가 양성 · About Learning 한국</div>
+  <h1 class="en">Bringing<br><em>Learning</em><br>to Life</h1>
+  <div class="ko">세상을 바꾸는 교육, 4MAT</div>
+  <p class="sub">모든 사람이 배우도록 가르침을 설계합니다. 역동적인 교수설계의 기준이 되는 프레임워크로 배움에 생명을 불어넣으세요.</p>
+  <div class="cta"><a class="btn btn-y" href="https://paulnmark.com/new-learning-path">온라인 4MAT 러너 수강하기 &rsaquo;</a><a class="btn btn-o" href="#path">전문가 과정 보기</a></div>
+ </div>
+ <div class="vslot"><div class="ring"><div class="play"></div><div class="cap">영상 자리: 형 소개 영상 <span class="tbd">확인 필요</span></div></div><div class="bars"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--green)"></i><i style="background:var(--sky)"></i></div></div>
+</div></section>
 
-<header>
-  <div class="wrap">
-    <a class="logo" href="#top">
-      <span class="dots"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--blue)"></i><i style="background:var(--green)"></i></span>
-      4MAT 한국 <small>About Learning 한국</small>
-    </a>
-    <nav>
-      <a href="#why">왜 4MAT</a>
-      <a href="#founder">만든 사람</a>
-      <a href="#who">누구를 위한가</a>
-      <a href="#path">전문가 과정</a>
-      <a href="#cases">사례</a>
-      <a class="cta" href="https://paulnmark.com/new-learning-path">수강하기</a>
-    </nav>
+<div class="stats"><div class="wrap">
+ <div><b>45K+</b><span>4MAT 교육 이수자</span></div>
+ <div><b>20M</b><span>4MAT으로 배운 학습자</span></div>
+ <div><b>45+</b><span>년의 경험</span></div>
+</div></div>
+
+<div class="marq" aria-hidden="true"><div><span>TEACH like a Master</span><span>LEAD like a Pro</span><span>Bring LEARNING to Life!</span><span>Breathe LIFE into Work!</span><span>TEACH like a Master</span><span>LEAD like a Pro</span><span>Bring LEARNING to Life!</span><span>Breathe LIFE into Work!</span></div></div>
+
+<section class="smart"><div class="wrap">
+ <div>
+  <h2>더 똑똑하게 가르치세요.<br>뇌가 배우는 방식대로 설계했습니다.</h2>
+  <p class="trust"><b>40년 넘는 연구 · 50개국 이상</b><br>Grundfos, Aveda, CCL이 신뢰합니다.</p>
+  <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px"><a class="btn btn-y" href="https://paulnmark.com/new-learning-path">프로그램 보기</a><a class="btn btn-b" href="https://paulnmark.com/new-learning-path">진단 받아 보기</a></div>
+ </div>
+ <div class="vid"><iframe src="https://fast.wistia.net/embed/iframe/8zsh8c1goq?playerColor=194583&videoFoam=false" title="Why Most Training Fails · Creators of 4MAT" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+</div></section>
+
+
+<section class="kr" id="korea"><div class="wrap">
+ <h2 class="sec-t"><span class="en">4MAT in Korea</span>한국에서 4MAT과 함께한 곳</h2>
+ <p class="lead">미국 About Learning의 한국 파트너 폴앤마크가 기업, 대학, 교육 현장에 4MAT을 전합니다.</p>
+ <div class="main3">
+  <div class="kc" style="background:linear-gradient(150deg,#C8262C,#7d1418)"><span class="tag">AI 인재육성 · 2026</span><h3>SK AIGEN<br><small style="font-size:16px;font-weight:700">SK 아이젠</small></h3><p>SK의 2년제 청년 인재육성 프로그램. 문제해결 분야 커리큘럼에 4MAT을 적용하기로 최종 확정했습니다.</p><a href="https://paulnmark.com/new-insight-009">기사 읽기 &rsaquo;</a></div>
+  <div class="kc" style="background:linear-gradient(150deg,#2b2b2e,#000)"><span class="tag">혁신 교육</span><h3>Apple Developer<br>Academy</h3><p>커리큘럼 기획 협업, Challenge Based Learning 코칭, LEARNER 컨셉 교육, Professional Learning Days 프로그램(2023 PLD 워크숍 비즈니스 코치)을 함께했습니다.</p><a href="https://paulnmark.com/new-programs">프로그램 보기 &rsaquo;</a></div>
+  <div class="kc" style="background:linear-gradient(150deg,#194583,#0e2a52)"><span class="tag">교육 콘텐츠</span><h3>세바시</h3><p>세바시 교육콘텐츠연구소, 세바시 청소년 캠프, 세바시 X 폴앤마크 글로벌 컨퍼런스. 최재웅 대표는 세바시 강연에 여러 차례 출연했습니다.</p><a href="https://paulnmark.com/new-about">더 보기 &rsaquo;</a></div>
+ </div>
+ <div class="logos">
+  <span>삼성전자 · 삼성인력개발원</span><span>SK하이닉스 · SK텔레콤</span><span>LG전자 · LG에너지솔루션</span><span>현대자동차그룹 · 기아</span><span>포스코</span><span>CJ ENM · CJ올리브영</span><span>한화생명 · 삼성생명</span><span>아모레퍼시픽 · 신세계</span><span>우아한형제들 · LG AI연구원</span><span>고려대학교 사범대학 미래교육연구원</span>
+ </div>
+ <p style="font-size:14px;color:#56657a;margin-top:16px">4MAT 과정 예: SK텔레콤 4MAT 사내강사 양성 · 삼성화재 신입구성원 4MAT 팀커뮤니케이션 · 고려대 미래교육포럼 '수업을 바꾸는 4MAT 학습법'(2023.04)</p>
+</div></section>
+<section class="why" id="why"><div class="wrap">
+ <img class="cycle" src="img/4mat-cycle.jpg" alt="4MAT 사이클: Why, What, How, If">
+ <div>
+  <h2 class="sec-t"><span class="en">Why 4MAT?</span>사람은 네 가지 질문으로 배웁니다</h2>
+  <div class="quad">
+   <div class="q" style="border-color:var(--red)"><span class="ty">1유형 · 인간중심</span><h3>WHY?</h3><h4>나에게 의미 만들기</h4><p>함께 나누고 협력하기. 서로의 관점을 탐색하고, 교류를 이끌고, 개인적인 연결을 만듭니다.</p></div>
+   <div class="q" style="border-color:var(--blue)"><span class="ty">2유형 · 분석중심</span><h3>WHAT?</h3><h4>명확히 하고 알려주기</h4><p>핵심 개념을 세우고 탐구합니다. 계획하고 정리하며, 믿을 수 있는 데이터로 결정합니다.</p></div>
+   <div class="q" style="border-color:var(--green)"><span class="ty">3유형 · 목표중심</span><h3>HOW?</h3><h4>시험하고, 실험하고, 문제 풀기</h4><p>배운 것을 실제로 써 봅니다. 시제품을 만들고 다듬으며, 실행하고 다시 초점을 맞춥니다.</p></div>
+   <div class="q" style="border-color:var(--orange)"><span class="ty">4유형 · 비전중심</span><h3>WHAT IF?</h3><h4>평가하고, 바꾸고, 새롭게 하기</h4><p>새로운 시도를 북돋습니다. 성과를 평가하고 다듬으며, 개인과 조직에 미친 영향을 돌아봅니다.</p></div>
   </div>
-</header>
+ </div>
+</div></section>
 
-<main id="top">
-  <!-- 1. HERO: 동영상 강의 홍보 -->
-  <section class="hero">
-    <div class="wrap">
-      <div class="eyebrow">4MAT 전문가 양성 · About Learning 한국</div>
-      <h1>더 잘 가르치는 방법,<br>더 잘 배우는 방법.</h1>
-      <p class="lead">사람마다 배우는 방식이 다르다는 데서 출발한 4MAT. 나를 이해하는 데서 시작해 다른 사람을 가르치는 데까지 단계별로 배웁니다.</p>
 
-      <div class="video" role="img" aria-label="소개 영상 자리">
-        <div class="inner">
-          <div class="play" aria-hidden="true"></div>
-          <div class="tag">영상 자리: 형 소개 영상 <span class="chk">확인 필요</span></div>
-        </div>
-      </div>
+<section class="diag" id="diagnosis"><div class="wrap">
+ <div class="dhead"><div>
+  <h2 class="sec-t"><span class="en">Official 4MAT Assessment</span>정식 4MAT 진단으로 시작하세요</h2>
+  <p class="lead">나는 어떤 방식으로 배우고, 가르치고, 이끄는 사람일까요? 5분이면 충분합니다.</p>
+  <span class="badge">● 미국 About Learning 공식 한국 파트너 운영 · Powered by 4MAT®</span>
+ </div><a class="btn btn-b" href="https://4mat.org/ko">진단 코드 구매하기 &rsaquo;</a></div>
+ <div class="flow">
+  <div class="fl"><b>STEP 1</b><h4>진단 선택 &amp; 결제</h4><p>원하는 진단을 고르고 결제합니다.</p></div>
+  <div class="fl"><b>STEP 2</b><h4>이메일로 코드 받기</h4><p>결제하면 입력한 이메일로 진단 코드가 옵니다.</p></div>
+  <div class="fl"><b>STEP 3</b><h4>코드 입력 &amp; 진단</h4><p>코드를 넣으면 바로 진단이 시작됩니다.</p></div>
+  <div class="fl"><b>STEP 4</b><h4>해석 &amp; 4MAT 러너</h4><p>내 유형을 4MAT 러너 과정에서 해석하고 활용합니다.</p></div>
+ </div>
+ <div class="dcards">
+  <div class="dc"><span class="k">LTM</span><span class="t">학습 유형 진단</span><p>학습자로서의 강점과 약점, 정보를 인식하고 처리하는 고유한 스타일을 보여줍니다. 4MAT 시스템의 기초입니다.</p><span class="pr">₩66,300</span></div>
+  <div class="dc"><span class="k">TSI</span><span class="t">교수 스타일 진단</span><p>촉진자, 정보 제공자, 코치, 평가자. 교육자의 네 가지 역할에서 나의 강점을 찾습니다.</p><span class="pr">₩59,600</span></div>
+  <div class="dc"><span class="k">LBI</span><span class="t">리더십 행동 진단</span><p>14가지 핵심 리더십 요소로 나의 리더십 패턴이 조직에 미치는 영향을 봅니다.</p><span class="pr">₩79,500</span></div>
+  <div class="dc"><span class="k">HMI</span><span class="t">뇌반구 사고 유형 진단</span><p>구조와 언어, 패턴과 이미지 중 내 뇌가 선호하는 정보 처리 방식을 봅니다.</p><span class="pr">₩53,000</span></div>
+ </div>
+ <p style="font-size:13px;color:#6b7a8f;margin-top:16px">가격은 4mat.org 기준. 4MAT 관련 도서에는 LTM 진단 코드(1회용), 『수업의 신』에는 TSI 코드가 들어 있습니다. 결과 보고서 샘플 <span class="tbd">확인 필요</span></p>
+</div></section>
+<section class="mc" id="mccarthy"><div class="wrap">
+ <img src="img/mccarthy.png" alt="버니스 매카시 박사">
+ <div>
+  <h2 class="sec-t"><span class="en">Who is Dr. Bernice McCarthy?</span>4MAT을 만든 사람, 버니스 매카시 박사</h2>
+  <div class="yr" style="margin-top:24px">1979</div>
+  <blockquote>4MAT 모델은 1979년, 교실에서 25년을 가르친 수상 경력의 교사 버니스 매카시 박사가 만들었습니다. 그녀의 목표는 교사가 더 많은 학생에게, 더 자주 다가갈 수 있는 단순하고 효과적인 모델을 만드는 것이었습니다.</blockquote>
+  <div style="display:flex;gap:18px;margin-top:22px;font-weight:700;color:var(--blue)"><a href="https://www.aboutlearning.com/story">그녀의 이야기 &rsaquo;</a><a href="https://www.aboutlearning.com/mccarthy-bio">약력 &rsaquo;</a></div>
+ </div>
+</div></section>
 
-      <div class="offer">
-        <div>
-          <b>온라인 4MAT 러너</b>
-          <div class="meta">4시간 · 4MAT의 네 가지 유형과 사이클을 배우고 내 유형을 해석합니다 · 100,000원 · 4MAT 도서와 LTM 진단 코드 포함</div>
-          <div class="meta" style="margin-top:4px">동영상 강의로 여는 시점 <span class="chk">확인 필요</span></div>
-        </div>
-        <a class="btn" href="https://paulnmark.com/new-learning-path">온라인 4MAT 러너 수강하기 →</a>
-      </div>
-    </div>
-  </section>
+<section class="help" id="help"><div class="wrap">
+ <h2 class="sec-t"><span class="en">How can we help you?</span>무엇을 도와드릴까요?</h2>
+ <div class="cards">
+  <div class="card"><h3><small>K12 &amp; HIGHER EDUCATION</small>학교 · 대학 솔루션</h3>
+   <ul><li>어떻게 하면 모든 학생이 수업에 집중할까요?</li><li>어떻게 하면 수업을 재미있고 몰입되게 만들까요?</li><li>어떻게 하면 학생에게 진짜 변화를 일으킬까요?</li><li>학습 기준에 맞게 과정을 어떻게 설계할까요?</li><li>내가 좋은 교사인지 어떻게 알 수 있을까요?</li><li>리더로서 선생님들을 어떻게 도울까요?</li></ul>
+   <a class="btn btn-y btn-sm" href="https://paulnmark.com/new-learning-path">교육 솔루션 보기</a></div>
+  <div class="card"><h3><small>CORPORATE &amp; WORKPLACE</small>기업 · 일터 솔루션</h3>
+   <ul><li>동료가 자신의 강점과 약점을 더 깊이 생각하게 하려면?</li><li>다양성을 존중하는 끈끈한 팀을 만들려면?</li><li>성과가 측정되는 직무 교육을 설계하려면?</li><li>모두가 몰입하는 발표는 어떻게 구성할까요?</li></ul>
+   <a class="btn btn-y btn-sm" href="https://paulnmark.com/new-learning-path">기업 솔루션 보기</a></div>
+ </div>
+ <div class="aud"><a href="https://paulnmark.com/new-learning-path">선생님을 위한 4MAT 교수법</a><a href="https://paulnmark.com/new-learning-path">4MAT 팀 커뮤니케이션</a><a href="https://paulnmark.com/new-learning-path">4MAT 사내강사 양성</a><a href="https://paulnmark.com/new-learning-path">영·유아 교육기관용</a><a href="https://paulnmark.com/new-learning-path">4MAT for Parents</a></div>
+</div></section>
 
-  <!-- 2. 왜 4MAT -->
-  <section class="sec" id="why">
-    <div class="wrap">
-      <div class="eyebrow">Why 4MAT?</div>
-      <h2>사람은 네 가지 질문으로 배웁니다</h2>
-      <p class="desc">4MAT은 인간이 배움에 접근하는 네 가지 근원적인 질문에서 시작합니다. 이 네 질문을 한 바퀴 도는 수업은 모든 학습자에게 닿습니다.</p>
-      <div class="types">
-        <div class="type t1"><div class="shape">●</div><div class="q">WHY</div><div class="name">1유형 · 인간중심</div><div class="ask">나는 왜 이것을 배워야 하는가?</div><div class="en">개인적 의미 만들기 · 나누고 대화하기</div></div>
-        <div class="type t2"><div class="shape">■</div><div class="q">WHAT</div><div class="name">2유형 · 분석중심</div><div class="ask">내가 배워야 할 것은 무엇인가?</div><div class="en">핵심 개념 세우기 · 정보 명확히 하기</div></div>
-        <div class="type t3"><div class="shape">▲</div><div class="q">HOW</div><div class="name">3유형 · 목표중심</div><div class="ask">이것을 어떻게 활용할 수 있는가?</div><div class="en">시도하고 실험하기 · 문제 해결하기</div></div>
-        <div class="type t4"><div class="shape">★</div><div class="q">IF</div><div class="name">4유형 · 비전중심</div><div class="ask">이것으로 어떤 새로운 가능성을 만들 수 있는가?</div><div class="en">평가하고 적용하기 · 새롭게 바꾸기</div></div>
-      </div>
-      <p class="cycle-note">WHY → WHAT → HOW → IF. 4MAT 학습 사이클입니다.</p>
-    </div>
-  </section>
+<section class="stories" id="stories"><div class="wrap">
+ <h2 class="sec-t"><span class="en">Global Success Stories</span>세계에서 4MAT으로 바뀐 조직들</h2>
+ <div class="grid">
+  <a class="st" href="https://www.aboutlearning.com/case-aveda"><div><h3>Aveda</h3><p>몰입하는 교육 경험으로 차별점을 만들다</p></div><span>전체 사례 읽기 &rsaquo;</span></a>
+  <a class="st" href="https://www.aboutlearning.com/case-ccl"><div><h3>Center for Creative Leadership</h3><p>"디자인을 전략적 강점으로" 자리매김하다</p></div><span>전체 사례 읽기 &rsaquo;</span></a>
+  <a class="st" href="https://www.aboutlearning.com/case-grundfos"><div><h3>Grundfos Pumps</h3><p>4MAT으로 영업 역량을 키우다</p></div><span>전체 사례 읽기 &rsaquo;</span></a>
+  <a class="st" href="https://www.aboutlearning.com/"><div><h3>Holland America Line</h3><p>다양한 청중을 몰입시키다</p></div><span>전체 사례 읽기 &rsaquo;</span></a>
+ </div>
+ <div class="quote"><div class="mk">“</div><div>
+  <p>이 과정이 정말 좋아요! 4MAT은 오래전부터 알았지만, 이제야 더 깊이 이해하기 시작한 느낌이에요. 매카시 박사님의 강의는 명쾌하고 예시가 생생합니다. 서두르지 않고 제 속도로 배울 수 있어서 좋았고, 박사님의 피드백은 큰 동기가 됐어요. 배움이 사람답고 연결된 경험으로 느껴졌습니다.</p>
+  <cite>Summer Jeongin Park<small>기업가 · 교육자</small></cite></div></div>
+ </div></section>
 
-  <!-- 3. 버니스 매카시 -->
-  <section class="sec" id="founder">
-    <div class="wrap founder">
-      <div class="portrait">버니스 매카시 박사 사진 자리<br><span class="chk" style="margin-top:8px">사진 사용 확인 필요</span></div>
-      <div>
-        <div class="eyebrow">만든 사람</div>
-        <h2>버니스 매카시 박사</h2>
-        <p class="desc" style="margin-bottom:0">4MAT은 1979년, 교실에서 25년을 가르친 교사 버니스 매카시 박사가 만들었습니다. 목표는 하나였습니다. 선생님이 더 많은 학생에게, 더 자주 닿을 수 있는 단순하고 효과적인 모델.</p>
-        <div class="facts">
-          <div class="fact"><b>1979</b><span>4MAT 탄생</span></div>
-          <div class="fact"><b>40년+</b><span>연구</span></div>
-          <div class="fact"><b>50개국+</b><span>활용</span></div>
-        </div>
-        <p class="fine">미국 About Learning의 4MAT을 폴앤마크가 한국에서 진행합니다.</p>
-      </div>
-    </div>
-  </section>
+<section class="path" id="path"><div class="wrap">
+ <h2 class="sec-t"><span class="en">4MAT Certification Path</span>나를 이해하는 데서, 가르치는 데까지</h2>
+ <p class="lead" style="color:#c9d3df">사람마다 배우는 방식이 다르다는 데서 출발한 4MAT을 나를 이해하는 데서 시작해 다른 사람을 가르치는 데까지 단계별로 배웁니다.</p>
+ <div class="steps">
+  <div class="s"><div class="n">00 입구</div><h3>진단과 도서</h3><div class="meta">진단과 도서로 먼저 만나는 4MAT</div><p>4MAT 관련 도서에는 나의 사고 유형을 보는 LTM 온라인 진단 코드(1회용)가, 『수업의 신』에는 나의 교수 유형을 보는 TSI 코드가 들어 있습니다.</p><div class="price"><a href="https://paulnmark.com/new-learning-path"><b style="font-size:14px">도서 보기 &rsaquo;</b></a></div></div>
+  <div class="s main"><div class="n">01 · 매월 개강</div><h3>4MAT 러너</h3><div class="meta">4시간</div><p>4시간 동안 4MAT의 네 가지 유형과 사이클을 배우고 내 유형을 해석합니다.</p><div class="price">온라인 <b>100,000원</b><br>오프라인 · 데스커 라운지 <b>150,000원</b><br><small>개강 2주 전까지 얼리버드 10만원</small></div></div>
+  <div class="s"><div class="n">02</div><h3>4MAT 인터프리터</h3><div class="meta">1일 · 격월 · 러너 수료자</div><p>다른 사람의 4MAT 진단 결과를 해석하고 대화로 풀어 주는 단계입니다.</p><div class="price">가격은 개강 시 안내</div></div>
+  <div class="s"><div class="n">03</div><h3>4MAT 트레이너</h3><div class="meta">3일</div><p>자기 조직에서 4MAT을 강의할 수 있도록 훈련합니다.</p><div class="price">가격은 개강 시 안내</div></div>
+  <div class="s"><div class="n">04</div><h3>4MAT 어드밴스드 트레이너</h3><div class="meta">2.5~3일</div><p>트레이너를 양성하는 단계로, 최종 발표로 마무리합니다.</p><div class="price">가격은 개강 시 안내</div></div>
+ </div>
+ <p class="note">온라인·오프라인 모두 4MAT 도서와 LTM 진단 코드 포함. 수강 신청과 결제는 폴앤마크 사이트에서 진행됩니다. 온라인 러너를 동영상 강의로 여는 시점 <span class="tbd">확인 필요</span></p>
+</div></section>
 
-  <!-- 4. 누구를 위한가 -->
-  <section class="sec" id="who">
-    <div class="wrap">
-      <div class="eyebrow">누구를 위한가</div>
-      <h2>가르치고, 이끌고, 키우는 모든 사람에게</h2>
-      <p class="desc">4MAT을 대상에 맞게 넓힌 과정입니다. 지금 신청할 수 있습니다.</p>
-      <div class="aud">
-        <div class="acard">
-          <div class="k">학교 · 선생님</div>
-          <h3>선생님을 위한 4MAT 교수법</h3>
-          <p>모든 학생이 참여하는 수업을 설계합니다.</p>
-          <a class="more" href="https://paulnmark.com/new-learning-path">과정 보기 →</a>
-        </div>
-        <div class="acard">
-          <div class="k">기업 · 기관</div>
-          <h3>우리 조직 안에서 진행하기</h3>
-          <p>조직 단위로 맞춰 진행합니다.</p>
-          <ul><li>4MAT 팀 커뮤니케이션</li><li>4MAT 교수법</li><li>4MAT 조직 리더십</li><li>4MAT 사내강사 양성</li></ul>
-          <a class="more" href="https://paulnmark.com/new-learning-path">과정 보기 →</a>
-        </div>
-        <div class="acard">
-          <div class="k">영·유아 교육기관</div>
-          <h3>영·유아 교육기관을 위한 4MAT</h3>
-          <p>영·유아 교육기관에 맞게 넓힌 4MAT 과정입니다.</p>
-          <a class="more" href="https://paulnmark.com/new-learning-path">과정 보기 →</a>
-        </div>
-        <div class="acard">
-          <div class="k">학부모</div>
-          <h3>4MAT for Parents</h3>
-          <p>나와 내 아이는 어떤 유형일까요? 서로를 더 깊이 이해하고 최고의 궁합이 되는 방법을 알아봅니다.</p>
-          <div class="pc">
-            <div><b>공감가득 WHY</b>감정과 교감을 중시하는 아이</div>
-            <div><b>논리정연 WHAT</b>지식과 사실을 탐구하는 아이</div>
-            <div><b>목표성취 HOW</b>직접 해보며 익히는 아이</div>
-            <div><b>자유창의 IF</b>상상하고 새롭게 시도하는 아이</div>
-          </div>
-          <p class="fine">지금 4mat.co.kr의 부모·아이 궁합 내용을 여기로 옮겼어요. 원래 진단 화면 연결 <span class="chk">확인 필요</span></p>
-          <a class="more" href="https://paulnmark.com/new-learning-path">과정 보기 →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. 전문가 단계 -->
-  <section class="sec" id="path">
-    <div class="wrap">
-      <div class="eyebrow">4MAT 전문가 양성</div>
-      <h2>나를 이해하는 데서, 가르치는 데까지</h2>
-      <p class="desc">단계별로 배웁니다.</p>
-      <div class="path">
-        <div class="step">
-          <div class="bar" style="background:#cfc9bd"></div>
-          <div class="no">00 · 입구</div>
-          <h3>진단과 도서</h3>
-          <p>4MAT 관련 도서에는 나의 사고 유형을 보는 LTM 온라인 진단 코드(1회용)가, 『수업의 신』에는 나의 교수 유형을 보는 TSI 코드가 들어 있습니다.</p>
-          <div class="price"><a class="more" style="color:var(--red);font-weight:700" href="https://paulnmark.com/new-learning-path">도서 보기 →</a></div>
-        </div>
-        <div class="step main">
-          <div class="bar" style="background:var(--red)"></div>
-          <div class="no">01 · 매월 개강</div>
-          <h3>4MAT 러너</h3>
-          <div class="when">4시간</div>
-          <p>4MAT의 네 가지 유형과 사이클을 배우고 내 유형을 해석합니다.</p>
-          <div class="price">온라인 <b>100,000원</b><br>오프라인 · 데스커 라운지 <b>150,000원</b><br><span style="color:var(--sub);font-size:13px">개강 2주 전까지 얼리버드 10만원</span></div>
-        </div>
-        <div class="step">
-          <div class="bar" style="background:var(--blue)"></div>
-          <div class="no">02 · 1일 · 격월</div>
-          <h3>4MAT 인터프리터</h3>
-          <div class="when">러너 수료자</div>
-          <p>다른 사람의 4MAT 진단 결과를 해석하고 대화로 풀어 주는 단계입니다.</p>
-          <div class="price">가격은 개강 시 안내</div>
-        </div>
-        <div class="step">
-          <div class="bar" style="background:var(--green)"></div>
-          <div class="no">03 · 3일</div>
-          <h3>4MAT 트레이너</h3>
-          <p>자기 조직에서 4MAT을 강의할 수 있도록 훈련합니다.</p>
-          <div class="price">가격은 개강 시 안내</div>
-        </div>
-        <div class="step">
-          <div class="bar" style="background:var(--orange)"></div>
-          <div class="no">04 · 2.5~3일</div>
-          <h3>4MAT 어드밴스드 트레이너</h3>
-          <p>트레이너를 양성하는 단계로, 최종 발표로 마무리합니다.</p>
-          <div class="price">가격은 개강 시 안내</div>
-        </div>
-      </div>
-      <p class="fine">온라인·오프라인 모두 4MAT 도서와 LTM 진단 코드 포함. 온라인: 4MAT 도서 배송 + LTM 진단 코드 자동 발송(준비 중).</p>
-      <div style="margin-top:22px"><a class="btn" href="https://paulnmark.com/new-learning-path">과정 신청하기 →</a></div>
-    </div>
-  </section>
-
-  <!-- 6. 사례 -->
-  <section class="sec" id="cases">
-    <div class="wrap">
-      <div class="eyebrow">사례</div>
-      <h2>4MAT과 함께하는 곳</h2>
-      <p class="desc">교수설계가 바뀌면 배움이 바뀝니다.</p>
-      <div class="cases">
-        <div class="case">
-          <div class="k">대학 · 청년 인재육성</div>
-          <h3>SK 아이젠(SK AIGEN)</h3>
-          <p>SK의 청년 인재육성 프로그램 SK 아이젠의 문제해결 분야 커리큘럼에 4MAT을 적용하기로 최종 확정했습니다. 2027년부터 함께합니다.</p>
-          <a href="https://paulnmark.com/new-insight-009">기사 읽기 →</a>
-        </div>
-        <div class="case">
-          <div class="k">대학 · 미래교육포럼</div>
-          <h3>고려대학교 미래교육연구원</h3>
-          <p>2023년 4월, 고려대학교 사범대학 미래교육연구원 초청으로 ‘수업을 바꾸는 4MAT 학습법’ 미래교육포럼을 진행했습니다.</p>
-          <a href="https://paulnmark.com/new-insight-009">기사 읽기 →</a>
-        </div>
-        <div class="case empty">
-          <div class="k">다른 사례</div>
-          <h3>기업 · 학교 · 영·유아 사례 <span class="chk">확인 필요</span></h3>
-          <p>형이 고른 사례만 넣을게요. 광주 유치원 사례도 생기면 여기에.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="wrap">
-    <div class="final">
-      <h2>오늘, 4MAT 러너로 시작하세요</h2>
-      <p>4시간 · 온라인 100,000원 · 4MAT 도서와 LTM 진단 코드 포함</p>
-      <a class="btn" href="https://paulnmark.com/new-learning-path">온라인 4MAT 러너 수강하기 →</a>
-    </div>
-  </div>
-</main>
-
-<footer>
-  <div class="wrap">
-    <b>About Learning 한국 · 운영 폴앤마크</b><br>
-    주식회사 폴앤마크 · 대표자 최재웅 · info@paulnmark.com<br>
-    4MAT은 미국 About Learning의 교수설계 모델입니다.
-  </div>
-</footer>
-
-<div class="mbuy"><a class="btn" href="https://paulnmark.com/new-learning-path">온라인 4MAT 러너 수강하기 →</a></div>
-</body>
-</html>
+<section class="final"><div class="wrap">
+ <h2>Bringing Learning to Life</h2>
+ <p>세상을 바꾸는 교육, 4MAT</p>
+ <div class="cta"><a class="btn btn-y" href="https://paulnmark.com/new-learning-path">온라인 4MAT 러너 수강하기 &rsaquo;</a><a class="btn btn-o" href="https://paulnmark.com/contacts">단체 과정 문의</a></div>
+</div></section>
+<div class="colorbar"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--green)"></i><i style="background:var(--sky)"></i></div>
+<footer><div class="wrap">
+ <div><b>About Learning 한국 · 운영 폴앤마크</b><br>Brain-based learning by Dr. Bernice McCarthy (1979)<br>4MAT®은 About Learning, Inc.의 등록상표입니다.</div>
+ <img src="img/powered-by-4mat.png" alt="Powered by 4MAT">
+</div></footer>
+</body></html>
