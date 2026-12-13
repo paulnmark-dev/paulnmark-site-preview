@@ -377,15 +377,66 @@ header nav.snav a.my2.cur{border-color:var(--red)}
 <body>
 <header><div class="wrap">
  <a class="logo" href="v8.html"><img src="img/al-logo.png" alt="About Learning"><span>4MAT KOREA</span></a>
- <nav class="snav"><a class="nl2" href="v8-runner.html">4MAT 러너</a><a class="nl2" href="v8-path.html">4MAT 인증강사 과정</a><a class="nl2 cur" href="v8-store.html" aria-current="page">4MAT Store</a><a class="nl2 my2" href="v8-classroom.html">내 강의실</a><a class="nbtn" href="v8-contact.html?type=runner-online">수강 문의</a><button class="mtog" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu">☰</button></nav>
+ <nav class="snav"><a class="nl2" href="v8-runner.html">4MAT 러너</a><a class="nl2" href="v8-path.html">4MAT 인증강사 과정</a><a class="nl2" href="v8-sebasi.html">세바시 × 4MAT</a><a class="nl2 cur" href="v8-store.html" aria-current="page">4MAT Store</a><a class="nl2 my2" href="v8-classroom.html">내 강의실</a><a class="nbtn" href="v8-contact.html?type=runner-online">수강 문의</a><button class="mtog" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mmenu">☰</button></nav>
 </div>
-<div class="mmenu" id="mmenu"><div class="wrap"><a href="v8.html">홈</a><a href="v8-runner.html">4MAT 러너</a><a href="v8-path.html">4MAT 인증강사 과정</a><a href="v8-store.html" class="cur" aria-current="page">4MAT Store</a><a href="v8-classroom.html">내 강의실</a></div></div>
+<div class="mmenu" id="mmenu"><div class="wrap"><a href="v8.html">홈</a><a href="v8-runner.html">4MAT 러너</a><a href="v8-path.html">4MAT 인증강사 과정</a><a href="v8-sebasi.html">세바시 × 4MAT</a><a href="v8-store.html" class="cur" aria-current="page">4MAT Store</a><a href="v8-classroom.html">내 강의실</a></div></div>
 </header>
-<section class="sec store" id="store" style="padding-top:56px"><div class="wrap">
- <div class="sh"><div><div class="eyebrow">4MAT STORE</div><h2>4MAT Store</h2></div><p>진단을 해보고 싶다면 책으로 시작하세요. 진단 코드(1회)가 들어 있는 책이 가장 부담 없어요. 구매와 배송은 폴앤마크 스토어에서 그대로 진행돼요.</p></div>
+<section class="sec store" id="dx" style="padding-top:56px"><div class="wrap">
+ <style>
+.dxg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.dxg .dx{border:1.6px solid var(--ink);padding:22px 20px;background:#fff}
+.dxg .dx .k{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--red)}
+.dxg .dx h3{font-size:22px;font-weight:900;letter-spacing:-.03em;margin-top:6px}
+.dxg .dx p{font-size:15px;color:var(--sub);margin-top:6px;line-height:1.55}
+.dxr{margin-top:18px;padding:20px 22px;background:var(--soft);border-left:4px solid var(--red)}
+.dxr b{font-size:17px;font-weight:900}
+.dxr p{margin-top:6px;font-size:15px;line-height:1.6;color:#333}
+.dxr .cta{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
+.dxf{margin-top:34px}
+.dxf .fl{font-size:15px;font-weight:900}
+.dxf ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;border-top:1.6px solid var(--ink)}
+.dxf ol li{padding:16px 14px 16px 0;border-right:1px solid var(--line);margin-right:14px}
+.dxf ol li:last-child{border-right:0}
+.dxf ol b{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--red)}
+.dxf ol span{display:block;font-size:17px;font-weight:800;margin-top:6px;line-height:1.4}
+.dxv{margin-top:14px;display:flex;align-items:center;gap:16px;padding:18px 20px;border:1.6px dashed #bbb;background:#fff}
+.dxv .ic{flex:none;width:64px;aspect-ratio:16/9;background:#eee;position:relative}
+.dxv .ic:after{content:"";position:absolute;left:27px;top:10px;border-left:12px solid #999;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.dxv b{display:block;font-size:16px;font-weight:800}
+.dxv small{display:block;font-size:14px;color:var(--sub);margin-top:2px}
+.bkh{margin-top:8px;font-size:22px;font-weight:900;letter-spacing:-.03em}
+.bkp{font-size:15px;color:var(--sub);margin-top:4px}
+@media (max-width:860px){.dxg{grid-template-columns:1fr}.dxf ol{grid-template-columns:1fr 1fr}.dxf ol li{border-right:0;border-bottom:1px solid var(--line);margin-right:0;padding:14px 8px 14px 0}.dxr .cta .btn{width:100%}}
+</style>
+ <div class="sh"><div><div class="eyebrow">4MAT STORE</div><h2>4MAT 진단</h2></div><p>사람마다 배우고, 가르치고, 이끄는 방식이 달라요. 4MAT 공식 진단으로 나의 유형을 알아요.</p></div>
+ <div class="dxg">
+  <div class="dx"><span class="k">LTM</span><h3>학습 유형 진단</h3><p>나는 어떻게 배우는 사람일까. 네 가지 학습 유형 중 나의 방식을 알아요.</p></div>
+  <div class="dx"><span class="k">TSI</span><h3>교수 유형 진단</h3><p>나는 어떻게 가르치는 사람일까. 나의 가르치는 방식과 강점을 알아요.</p></div>
+  <div class="dx"><span class="k">LBI</span><h3>리더십 진단</h3><p>나는 어떻게 이끄는 사람일까. 4MAT으로 보는 나의 리더십 방식이에요.</p></div>
+ </div>
+ <div class="dxr"><b>진단 코드 구매</b> <span class="tbd">구매 권한·결제 준비 중</span>
+  <p>진단 코드 단품 구매는 4MAT 인터프리터 수료자부터 가능해요. 가격은 수료 후 안내해요. 처음이라면 진단 코드가 함께 오는 4MAT 책이나 4MAT 러너로 시작하세요.</p>
+  <div class="cta"><a class="btn" href="v8-path.html">인터프리터 과정 보기 →</a><a class="btn ghost" href="v8-contact.html?type=etc">진단 문의</a></div>
+ </div>
+ <div class="dxf">
+  <div class="fl">진단은 이렇게 진행돼요 <span class="tbd">발송 방법·시점 확인 필요</span></div>
+  <ol>
+   <li><b>01</b><span>구매</span></li>
+   <li><b>02</b><span>진단 코드 발송</span></li>
+   <li><b>03</b><span>진단하기</span></li>
+   <li><b>04</b><span>4MAT 기본 설명 영상 보기</span></li>
+  </ol>
+  <div class="dxv"><span class="ic" aria-hidden="true"></span><div><b>4MAT 기본 설명 영상 <span class="tbd">영상 제작 중</span></b><small>폴앤마크와 세바시 유튜브에 올라갈 예정이에요.</small></div></div>
+ </div>
+</div></section>
+
+<section class="sec store" id="store" style="padding-top:24px"><div class="wrap">
+ <div class="sh"><div><div class="eyebrow">4MAT BOOKS</div><h2>진단이 함께하는 4MAT 책</h2></div><p>구매하면 진단 코드를 보내 드려요 (LTM/TSI). 구매와 배송은 폴앤마크 스토어에서 진행돼요.</p></div>
  <div class="sgrid" id="storeGrid"></div>
- <div class="rule" style="margin-top:36px"><b>4MAT 진단 코드</b><p>러너는 진단 코드가 들어 있는 4MAT 책으로 진단을 시작해요. 진단 코드만 따로 사는 건 4MAT 인터프리터부터 가능해요. 러너 수강권에는 LTM 진단 코드가 포함돼요.</p></div>
- <p class="nextln">러너 수강권에는 교재 『아기 돼지 4형제』가 포함돼요.<a href="v8-runner.html">4MAT 러너 보기 →</a></p>
+ <h3 class="bkh" style="margin-top:44px">함께 읽는 4MAT 책</h3>
+ <p class="bkp">4MAT을 더 깊이 이해하는 책이에요.</p>
+ <div class="sgrid" id="storeGrid2" style="margin-top:16px"></div>
+ <p class="nextln" style="margin-top:28px">러너 수강권에는 교재 『아기 돼지 4형제』와 LTM 진단 코드가 포함돼요.<a href="v8-runner.html">4MAT 러너 보기 →</a></p>
  <div class="smeta"><span id="storeChecked">가격·재고는 폴앤마크 스토어 기준</span><a href="https://paulnmark.com/shop">폴앤마크 스토어에서 구매하기 →</a></div>
 </div></section>
 <footer><div class="wrap">
@@ -394,21 +445,23 @@ header nav.snav a.my2.cur{border-color:var(--red)}
 </div></footer>
 <script>
 (async () => {
-  const grid = document.getElementById('storeGrid');
+  const grid = document.getElementById('storeGrid'); const grid2 = document.getElementById('storeGrid2');
   const won = n => n.toLocaleString('ko-KR') + '원';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   try {
     const r = await fetch('store.json?t=' + Date.now());
     const d = await r.json();
-    grid.innerHTML = d.products.map(p => `
+    const card = p => `
       <a class="pc" href="${esc(p.url)}" target="_blank" rel="noopener">
         <div class="im"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy"></div>
         <span class="ty">${esc(p.type)}${p.badge ? ' · ' + esc(p.badge) : ''}</span>
         <h4>${esc(p.name)}</h4>
-        ${p.code ? `<span class="cd">${esc(p.code)} 진단 코드 1회 포함</span>` : ''}
+        ${p.code ? `<span class="cd">${esc(p.code)} 진단 코드 1회 · 구매 후 보내 드려요</span>` : ''}
         <div class="p">${p.sale ? `<del>${won(p.price)}</del>${won(p.sale)}` : won(p.price)}</div>
         <span class="go">스토어에서 보기 →</span>
-      </a>`).join('');
+      </a>`;
+    grid.innerHTML = d.products.filter(p => p.code).map(card).join('');
+    grid2.innerHTML = d.products.filter(p => !p.code).map(card).join('');
     if (d.checkedAt) {
       const t = new Date(d.checkedAt);
       document.getElementById('storeChecked').textContent = `가격·재고는 폴앤마크 스토어 기준 · ${t.getFullYear()}.${t.getMonth()+1}.${t.getDate()} 확인`;
