@@ -1,0 +1,87 @@
+{
+ "source": "https://paulnmark.com/shop",
+ "checkedAt": "2026-12-13T08:16:35.745Z",
+ "note": "가격·재고는 폴앤마크 스토어 기준",
+ "products": [
+  {
+   "idx": 20,
+   "name": "4MAT 강의법 (개정판)",
+   "type": "도서",
+   "price": 25000,
+   "sale": null,
+   "badge": "BEST",
+   "url": "https://paulnmark.com/shop/?idx=20",
+   "image": "https://cdn-optimized.imweb.me/upload/S20240521fcd935dfddbd5/d6c9a4d45fe5a.jpg?w=800"
+  },
+  {
+   "idx": 22,
+   "name": "학습을 바꾸는 4MAT",
+   "type": "도서",
+   "price": 20000,
+   "sale": null,
+   "badge": "BEST",
+   "url": "https://paulnmark.com/shop/?idx=22",
+   "image": "https://cdn-optimized.imweb.me/upload/S20240521fcd935dfddbd5/6557b5c50a1ec.jpg?w=800"
+  },
+  {
+   "idx": 21,
+   "name": "학부모를 바꾸는 4MAT",
+   "type": "도서",
+   "price": 20000,
+   "sale": null,
+   "badge": "BEST",
+   "url": "https://paulnmark.com/shop/?idx=21",
+   "image": "https://cdn-optimized.imweb.me/upload/S20240521fcd935dfddbd5/9e167508aa708.jpg?w=800"
+  },
+  {
+   "idx": 74,
+   "name": "수업의 신",
+   "type": "도서",
+   "price": 20000,
+   "sale": null,
+   "badge": null,
+   "url": "https://paulnmark.com/shop/?idx=74",
+   "image": "https://cdn-optimized.imweb.me/upload/S20240521fcd935dfddbd5/16740cdc86070.jpg?w=800"
+  },
+  {
+   "idx": 88,
+   "name": "선생님 필독서 4MAT (4MAT 강의법 개정판 + 학습을 바꾸는 4MAT)",
+   "type": "도서세트",
+   "price": 45000,
+   "sale": null,
+   "badge": null,
+   "url": "https://paulnmark.com/shop/?idx=88",
+   "image": "https://cdn-optimized.imweb.me/upload/S20240521fcd935dfddbd5/7d1d891a22778.jpg?w=800"
+  },
+  {
+   "idx": 92,
+   "name": "학부모 필독서 4MAT (학부모를 바꾸는 4MAT + 학습을 바꾸는 4MAT)",
+   "type": "도서세트",
+   "price": 40000,
+   "sale": null,
+   "badge": null,
+   "url": "https://paulnmark.com/shop/?idx=92",
+   "image": "https://cdn-optimized.imweb.me/upload/S20240521fcd935dfddbd5/f82225556d478.jpg?w=800"
+  },
+  {
+   "idx": 75,
+   "name": "선생님 필독서2 (수업의 신 + 강의력)",
+   "type": "도서세트",
+   "price": 40000,
+   "sale": null,
+   "badge": null,
+   "url": "https://paulnmark.com/shop/?idx=75",
+   "image": "https://cdn-optimized.imweb.me/upload/S20240521fcd935dfddbd5/36b6bbc3e5dec.jpg?w=800"
+  },
+  {
+   "idx": 90,
+   "name": "아기 돼지 4형제 + 학부모를 바꾸는 4MAT",
+   "type": "도서세트",
+   "price": 35000,
+   "sale": 31500,
+   "badge": "10%",
+   "url": "https://paulnmark.com/shop/?idx=90",
+   "image": "https://cdn-optimized.imweb.me/upload/S20240521fcd935dfddbd5/7d32a78ce071c.jpg?w=800"
+  }
+ ]
+}
