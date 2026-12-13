@@ -39,6 +39,28 @@ nav .btn{padding:10px 20px;font-size:14px;color:var(--ink)}
 /* hero */
 .hero{position:relative;min-height:720px;background:linear-gradient(90deg,var(--deep) 0%,#1e2633 38%,var(--ph) 70%,var(--ph) 100%);overflow:hidden}
 @media print{.pv{display:none}}
+.hero .ring{position:absolute;z-index:0;width:560px;aspect-ratio:1;right:calc(max(0px,calc((100vw - 1200px)/2 - 40px)) - 10px);top:120px;border-radius:50%;
+ background:conic-gradient(from 0deg,var(--red) 0 23.5%,transparent 0 25%,var(--sky) 0 48.5%,transparent 0 50%,var(--green) 0 73.5%,transparent 0 75%,var(--orange) 0 98.5%,transparent 0 100%);
+ -webkit-mask:radial-gradient(circle,transparent 63.5%,#000 64%,#000 67%,transparent 67.5%);mask:radial-gradient(circle,transparent 63.5%,#000 64%,#000 67%,transparent 67.5%);opacity:.9}
+.hero .photo{z-index:1}
+.ring-l{position:absolute;font-family:Montserrat;font-weight:800;font-size:13px;letter-spacing:.12em;z-index:1}
+/* marquee */
+.marq{background:#0B0F14;overflow:hidden;white-space:nowrap;padding:18px 0;border-bottom:1px solid var(--line)}
+.marq div{display:inline-block;animation:mq 36s linear infinite;font-family:Montserrat;font-weight:800;font-size:20px;letter-spacing:.02em}
+.marq span{margin:0 26px}.marq i{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:middle}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* why */
+.why{background:#0E1218;padding:100px 0;border-bottom:1px solid var(--line)}
+.why .wrap{display:grid;grid-template-columns:440px 1fr;gap:64px;align-items:center}
+.why .cyc{background:#fff;border-radius:50%;padding:16px;box-shadow:0 0 0 10px rgba(255,255,255,.04)}
+.why h2{font-size:clamp(28px,3.2vw,40px);font-weight:900;letter-spacing:-.02em;line-height:1.25}
+.why .k{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--y)}
+.qs{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qq{border-left:4px solid;padding:12px 16px;background:rgba(255,255,255,.04);border-radius:0 12px 12px 0}
+.qq b{font-family:Montserrat;font-weight:800;font-size:18px}
+.qq span{display:block;font-size:14px;color:rgba(255,255,255,.78)}
+.res{margin-top:28px;display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.res b{display:block;color:#fff;font-size:16px}
 .hero .photo{position:absolute;right:max(0px,calc((100vw - 1200px)/2 - 40px));bottom:0;height:94%;max-height:760px;aspect-ratio:886/1140;
  background:url(img/choi.jpg) center bottom/cover no-repeat;
  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 82%,transparent 100%),linear-gradient(0deg,#000 80%,#000 100%);
@@ -186,6 +208,8 @@ footer img{height:40px;width:auto;background:#fff;border-radius:8px;padding:5px 
 
 @media (max-width:980px){
  nav a:not(.btn){display:none}
+ .hero .ring{right:auto;left:50%;transform:translateX(-50%);top:96px;width:min(86vw,440px)}
+ .why .wrap{grid-template-columns:1fr;gap:40px}.why .cyc{max-width:340px;margin:0 auto}
  .hero{min-height:auto;background:linear-gradient(180deg,var(--ph) 0%,var(--ph) 52%,var(--deep) 100%)}
  .hero .photo{position:relative;right:auto;margin:0 auto;height:auto;width:min(68vw,360px);max-height:none;
   -webkit-mask-image:linear-gradient(0deg,transparent 0%,#000 26%),linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%);-webkit-mask-composite:source-in;
@@ -204,7 +228,9 @@ footer img{height:40px;width:auto;background:#fff;border-radius:8px;padding:5px 
  .logo span{display:none}
  .hero h1{font-size:46px}
  .hero .who{gap:6px}
- .hero .cta .btn{flex:1}
+ .hero .cta .btn{flex:1;white-space:nowrap;padding:15px 14px}
+ .qs{grid-template-columns:1fr}
+ .marq div{font-size:16px}
  .strip .wrap{flex-direction:column;align-items:flex-start;gap:14px}
  .strip .names{gap:6px 16px;font-size:15px}
  .course,.next,.inst,.rf{padding:76px 0}
@@ -231,6 +257,7 @@ footer img{height:40px;width:auto;background:#fff;border-radius:8px;padding:5px 
 </div></header>
 
 <section class="hero">
+ <div class="ring" aria-hidden="true"></div>
  <div class="photo" role="img" aria-label="최재웅"></div>
  <div class="wrap"><div class="copy">
   <span class="kick">4MAT 러너 · 온라인 과정</span>
@@ -243,11 +270,32 @@ footer img{height:40px;width:auto;background:#fff;border-radius:8px;padding:5px 
 </section>
 <div class="cbar"><i style="background:var(--red)"></i><i style="background:var(--orange)"></i><i style="background:var(--green)"></i><i style="background:var(--sky)"></i></div>
 
+<div class="marq" aria-hidden="true"><div>
+ <span>TEACH like a Master</span><i style="background:var(--red)"></i><span>LEAD like a Pro</span><i style="background:var(--sky)"></i><span style="color:var(--y)">Bring LEARNING to Life!</span><i style="background:var(--green)"></i><span>Breathe LIFE into Work!</span><i style="background:var(--orange)"></i>
+ <span>TEACH like a Master</span><i style="background:var(--red)"></i><span>LEAD like a Pro</span><i style="background:var(--sky)"></i><span style="color:var(--y)">Bring LEARNING to Life!</span><i style="background:var(--green)"></i><span>Breathe LIFE into Work!</span><i style="background:var(--orange)"></i>
+</div></div>
+
 <div class="strip"><div class="wrap">
  <span class="lab">4MAT IN KOREA</span>
  <div class="names"><span>SK AIGEN</span><span>Apple Developer Academy</span><span>세바시</span><small>삼성전자 · SK텔레콤 · LG전자 외</small></div>
  <div class="nums"><div><b>45K+</b>교육 이수자</div><div><b>20M</b>학습자</div><div><b>45+</b>년 연구</div></div>
 </div></div>
+
+<!-- About Learning의 강점: 4MAT 사이클·연구·사례 (짧게) -->
+<section class="why"><div class="wrap">
+ <img class="cyc" src="img/4mat-cycle.jpg" alt="4MAT 사이클">
+ <div>
+  <span class="k">WHY 4MAT</span>
+  <h2 style="margin-top:12px">사람은 네 가지 질문으로 배웁니다.<br>뇌가 배우는 순서대로 가르치세요.</h2>
+  <div class="qs">
+   <div class="qq" style="border-color:var(--red)"><b class="en">WHY?</b><span>나에게 어떤 의미가 있을까</span></div>
+   <div class="qq" style="border-color:var(--sky)"><b class="en">WHAT?</b><span>무엇을 알아야 할까</span></div>
+   <div class="qq" style="border-color:var(--green)"><b class="en">HOW?</b><span>어떻게 해 볼까</span></div>
+   <div class="qq" style="border-color:var(--orange)"><b class="en">WHAT IF?</b><span>내 일에 어떻게 쓸까</span></div>
+  </div>
+  <div class="res"><div><b>1979</b>버니스 매카시 박사가 만듦</div><div><b>40년+ 연구 · 50개국+</b>전 세계에서 사용</div><div><b>Aveda · CCL · Grundfos</b>가 신뢰하는 방법</div></div>
+ </div>
+</div></section>
 
 <!-- 대표 강의: 유데미식 압축 -->
 <section class="course" id="course"><div class="wrap">
