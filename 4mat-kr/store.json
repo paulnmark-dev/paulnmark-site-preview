@@ -1,6 +1,6 @@
 {
  "source": "https://paulnmark.com/shop",
- "checkedAt": "2026-12-13T08:16:35.745Z",
+ "checkedAt": "2026-12-13T13:48:34.128Z",
  "note": "가격·재고는 폴앤마크 스토어 기준",
  "products": [
   {
@@ -34,6 +34,16 @@
    "image": "https://cdn-optimized.imweb.me/upload/S20240521fcd935dfddbd5/9e167508aa708.jpg?w=800"
   },
   {
+   "idx": 91,
+   "name": "아기 돼지 4형제",
+   "type": "도서",
+   "price": 15000,
+   "sale": 13500,
+   "badge": "러너 교재",
+   "url": "https://paulnmark.com/shop/?idx=91",
+   "image": "https://cdn-optimized.imweb.me/upload/S20240521fcd935dfddbd5/7c3573cd7a1da.jpg?w=800"
+  },
+  {
    "idx": 74,
    "name": "수업의 신",
    "type": "도서",
@@ -62,16 +72,6 @@
    "badge": null,
    "url": "https://paulnmark.com/shop/?idx=92",
    "image": "https://cdn-optimized.imweb.me/upload/S20240521fcd935dfddbd5/f82225556d478.jpg?w=800"
-  },
-  {
-   "idx": 75,
-   "name": "선생님 필독서2 (수업의 신 + 강의력)",
-   "type": "도서세트",
-   "price": 40000,
-   "sale": null,
-   "badge": null,
-   "url": "https://paulnmark.com/shop/?idx=75",
-   "image": "https://cdn-optimized.imweb.me/upload/S20240521fcd935dfddbd5/36b6bbc3e5dec.jpg?w=800"
   },
   {
    "idx": 90,
