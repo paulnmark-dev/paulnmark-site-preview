@@ -461,6 +461,23 @@ header nav.snav a.my2.cur{border-color:var(--red)}
 }
 .kn{font-weight:700;color:#777;font-size:.72em;letter-spacing:0;white-space:nowrap}
 </style>
+<style id="mqstyle">
+.mq-top{background:#0d0d0d;color:#fff;padding:11px 0}
+.mq-top .wrap{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
+.mq-top .ko{font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.4;word-break:keep-all;display:inline-flex;align-items:center;gap:10px}
+.mq-top .bars{display:inline-flex;gap:3px;flex:none}.mq-top .bars i{width:6px;height:6px;display:block}
+.mq-top .en{font-size:12px;font-style:italic;color:rgba(255,255,255,.62);line-height:1.4}
+.mq-end{background:#0d0d0d;color:#fff;padding:104px 0 96px;position:relative}
+.mq-end:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#C8262C 0 25%,#3A8DCB 25% 50%,#5FA55A 50% 75%,#F07F22 75% 100%)}
+.mq-end .mq-ey{font-size:12px;font-weight:900;letter-spacing:.24em;color:#C4421A}
+.mq-end blockquote{margin:20px 0 0;font-size:clamp(32px,6.2vw,68px);font-weight:900;letter-spacing:-.045em;line-height:1.18;word-break:keep-all}
+.mq-end blockquote span{display:block}
+.mq-end .en{margin:26px 0 0;font-size:clamp(15px,1.9vw,19px);font-style:italic;color:rgba(255,255,255,.72);max-width:760px;line-height:1.6}
+.mq-end .by{margin:14px 0 0;font-size:13px;font-weight:700;color:rgba(255,255,255,.5)}
+.flowm{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:900;letter-spacing:.16em;margin-bottom:12px;color:#111}
+.flowm i{width:10px;height:10px;display:inline-block;flex:none}
+@media (max-width:760px){.mq-top{padding:8px 0}.mq-top .wrap{gap:2px 10px}.mq-top .ko{font-size:13px;gap:8px}.mq-top .en{font-size:10.5px;line-height:1.35}.mq-end{padding:68px 0 60px}}
+</style>
 </head>
 <body class="hasbar">
 <header><div class="wrap">
@@ -469,6 +486,7 @@ header nav.snav a.my2.cur{border-color:var(--red)}
 </div>
 <div class="mmenu" id="mmenu"><div class="wrap"><a href="v8.html">홈</a><a href="v8-runner.html" class="cur" aria-current="page">4MAT 러너</a><a href="v8-path.html">4MAT 인증강사 과정</a><a href="v8-sebasi.html">세바시X4MAT</a><a href="v8-store.html">4MAT Store</a><a href="v8-classroom.html">내 강의실</a></div></div>
 </header>
+<div class="mq-top" role="note" aria-label="버니스 매카시, About Teaching 에필로그"><div class="wrap"><span class="ko"><span class="bars" aria-hidden="true"><i style="background:#C8262C"></i><i style="background:#3A8DCB"></i><i style="background:#5FA55A"></i><i style="background:#F07F22"></i></span>모든 교실에 마스터 교사가 있다면, 세계는 변화될 것이다.</span><span class="en">If, in every classroom, we had a master teacher, the world would be transformed.</span></div></div>
 <section class="hero2" id="top"><div class="wrap">
  <p class="kicker">세상을 바꾸는 교육, 4MAT</p>
  <div class="h2grid">
@@ -570,6 +588,12 @@ header nav.snav a.my2.cur{border-color:var(--red)}
  <p class="note" style="color:#bbb;margin-top:12px"><span class="tbd" style="margin-left:0">결제 준비 중</span> 결제가 열리기 전에는 4MAT 수강 문의로 접수돼요.</p></div>
 </div></section>
 <div class="mbar"><div><small>교재 포함 <span class="tbd" style="margin-left:2px">결제 준비 중</span></small><b>100,000원</b></div><a class="btn" href="v8-contact.html?type=runner-online">4MAT 러너 구매하기</a></div>
+<section class="mq-end" id="master-teacher"><div class="wrap">
+ <div class="mq-ey">WHAT IF?</div>
+ <blockquote><span>모든 교실에</span><span>마스터 교사가 있다면,</span><span>세계는 변화될 것이다.</span></blockquote>
+ <p class="en">“If, in every classroom, we had a master teacher, the world would be transformed.”</p>
+ <p class="by">버니스 매카시 · 『About Teaching』 에필로그</p>
+</div></section>
 <footer><div class="wrap">
  <div><b>About Learning 한국 · 운영 주식회사 폴앤마크</b><br>4MAT® is a registered trademark of About Learning, Inc.<br>대표자 최재웅 · 경기 성남시 분당구 판교공원로5길 26 1층 · info@paulnmark.com</div>
  <img src="img/powered-by-4mat.png" alt="Powered by 4MAT">
