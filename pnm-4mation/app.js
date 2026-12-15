@@ -278,7 +278,7 @@ function sendReq(type){
 }
 function showGuide(txt,ok){
   $('drawerHost').innerHTML='<div class="drawer-bg" id="dbg"><div class="drawer guide" role="dialog" aria-label="재웅이에게 보내기"><div class="bar" style="justify-content:space-between"><span class="eyebrow">재웅이에게 보내기 · '+esc(pid())+'</span><button type="button" class="secondary sm" id="gClose">닫기</button></div>'+
-    '<h2>'+(ok?'요청서가 복사됐어요':'아래 요청서를 복사해 주세요')+'</h2><ol class="steps"><li>Slack #강사추천시스템ai교수설계4mation통합 채널이 새 탭에 열렸어요. (안 열렸으면 <a href="'+SLACK_URL+'" target="_blank" rel="noopener">여기</a>)</li><li>'+esc(GUIDE)+'</li><li>문서 링크가 오면 05·06 단계의 "문서 링크 붙이기"에 넣어 주세요.</li></ol>'+
+    '<h2>'+(ok?'요청서가 복사됐어요':'아래 요청서를 복사해 주세요')+'</h2><ol class="steps"><li>재웅이가 있는 Slack 채널이 새 탭에 열렸어요. (안 열렸으면 <a href="'+SLACK_URL+'" target="_blank" rel="noopener">여기</a>)</li><li>'+esc(GUIDE)+'</li><li>문서 링크가 오면 05·06 단계의 "문서 링크 붙이기"에 넣어 주세요.</li></ol>'+
     '<label class="lb" for="reqTxt">요청서</label><textarea id="reqTxt" rows="14" readonly>'+esc(txt)+'</textarea><div class="bar" style="margin-top:10px"><button type="button" class="primary sm" id="gCopy">다시 복사</button><a class="secondary sm" href="'+SLACK_URL+'" target="_blank" rel="noopener">Slack 열기</a></div></div></div>';
   $('dbg').onclick=function(e){if(e.target.id==='dbg')closeDrawer();};
 }
@@ -394,7 +394,7 @@ function drawDetail(){
        '<div><label class="lb" for="f_term">단기 / 장기</label><select id="f_term" data-fid="term"><option value="">선택</option>'+['단기 (특강·1회)','장기 (여러 회차·프로젝트)'].map(function(o){return '<option'+(cur.form.term===o?' selected':'')+'>'+o+'</option>';}).join('')+'</select></div>'+
        '<div><label class="lb" for="f_format">진행 형태</label><select id="f_format" data-fid="format"><option value="">선택</option>'+[['특강','특강 (2시간 내외)'],['반나절','반나절 (4시간)'],['하루','하루 (7시간)'],['여러 회차','여러 회차']].map(function(o){return '<option value="'+o[0]+'"'+(cur.form.format===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></div></div>';
     h+='<label class="lb">분야</label><div class="chips" id="bChips">'+chipHTML()+'</div><div class="line"></div>';
-    h+=kindsHTML()+'<div class="bar" style="margin-top:10px">'+sendBtn('primary sm')+'</div><p class="sub" style="margin-top:6px">요구 분석(고객 표현 vs 해석, 다시 물어볼 질문)은 재웅이가 문서 맨 앞에 담아요.</p>';
+    h+='<p class="sub">요구 분석(고객 표현 vs 해석, 다시 물어볼 질문)은 재웅이가 문서 맨 앞에 담아요. 다 채웠으면 02 강사를 확인하고 아래 <b>재웅이에게 보내기</b>를 누르세요.</p>';
   }
   if(bStep==='inst'){
     var ch=chosenList(),R=REC;
@@ -649,7 +649,7 @@ function bind(){
   });
   document.addEventListener('change',function(e){var t=e.target;
     if(t.getAttribute&&t.getAttribute('data-kind')){var k=t.getAttribute('data-kind'),a=cur.kinds||(cur.kinds=[]),i=a.indexOf(k);if(t.checked&&i<0)a.push(k);if(!t.checked&&i>=0)a.splice(i,1);cur.kinds=KINDS.filter(function(x){return a.indexOf(x)>=0;});persist(true);[].forEach.call(document.querySelectorAll('[data-kind="'+k+'"]'),function(x){x.checked=t.checked;});var rp=$('reqPrev');if(rp)rp.textContent=reqText(lastSent()?'fix':'req');return;}
-    if(t.getAttribute&&t.getAttribute('data-fid')&&view==='B'){persist();var keep=bStep;render();bStep=keep;}});
+    if(t.getAttribute&&t.getAttribute('data-fid')&&view==='B'){persist();if(t.tagName==='SELECT'){var keep=bStep;render();bStep=keep;}}});
   /* 어디서나 끌어다 놓기 */
   var depth=0,cover=$('dragCover');
   var hasFiles=function(e){return e.dataTransfer&&[].indexOf.call(e.dataTransfer.types||[],'Files')>=0;};
