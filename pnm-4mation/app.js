@@ -1,14 +1,18 @@
-/* Paul&Mark 컨설팅 통합 AI (내부용) v2
+/* Paul&Mark 컨설턴트 워크스페이스 (내부용) v3
  * 화면: A 상담 시작 → B 진행(6단계) → C 교수설계 (면구AI 시안 조합, 형 "추천대로" 2026-12-15)
- * 새 기능: 강사 바꾸기(담당자 선택), 자료 퉁! 넣기(어느 화면에서나, 끌어다 놓기), AI에게 말하기, 전체 다시 만들기
+ * v3: 워크스페이스 = 입구·진행판, 실제 일은 재웅이(Slack). "재웅이에게 보내기"가 요청서를 복사하고 Slack을 열어요.
+ *     문서 링크(구글 문서)를 붙이면 단계가 완료돼요. 강사 바꾸기, 자료 퉁! 넣기는 그대로.
  * 강사 추천 이유 로직은 paulnmark-site-preview programs-store/assets/app.js(factOf, factReasons, stRank)를 옮긴 것.
- * AI 키가 없으면 AI 결과는 만들지 않고 "AI 연결 대기 중"만 보여줌 (예시 내용 금지).
  */
 (function(){
 'use strict';
 var C = window.PNM_CONTENT || {topics:[],fieldMap:{},modules:{}};
 var INST = [];
 var CLAUDE_URL = 'https://claude.ai/project/019dcdee-a348-702e-ad46-7eaeb407783e';
+var SLACK_URL = 'https://app.slack.com/client/T0CJP5ETEMD/C0CRTKWUM4M';
+var KINDS = ['요구 분석','강사 추천','교수설계','제안서','상세 강의안'];
+var LINKS = [['proposal','제안서'],['lesson','상세 강의안'],['design','교수설계']];
+var GUIDE = '붙여넣고, @재웅이형이 파란 이름으로 바뀌었는지 확인한 뒤 보내세요. 파일 자료는 같이 끌어다 넣으세요. 문서 링크는 답글로 와요.';
 var FIELDS = [['AI','ai'],['기획력','plan'],['교수법','teach'],['리더십','lead'],['코칭','coach'],['조직문화','culture'],['4MAT','4mat'],['디자인씽킹','dt']];
 var FIELD_MOD = {ai:'ai',plan:'plan',teach:'teach',lead:'lead',coach:'coach',culture:'culture','4mat':'teach',dt:'plan'};
 var STEP_KO = {Connect:'연결하기',Attend:'주목하기',Image:'이미지화',Inform:'정보 제공',Practice:'연습하기',Extend:'확장하기',Refine:'다듬기',Perform:'실행하기'};
@@ -19,12 +23,12 @@ var QUAD = [
   {q:'If',ko:'현장에선 어떻게',steps:['Refine','Perform'],rule:'Refine: 배운 것을 내 것으로 다듬어요. Perform: 사람들 앞에서 표현하며 숙달을 보여줘요.'}
 ];
 var STEPS6 = [
-  {k:'brief',t:'01 고객 요구 분석',d:'고객이 직접 말한 문제와 AI의 해석을 나눠서 정리해요.'},
+  {k:'brief',t:'01 고객 요구 분석',d:'고객 원문과 조건을 차근차근 넣어요. 분석은 재웅이가 고객 표현과 해석을 나눠서 해요.'},
   {k:'inst',t:'02 강사 추천',d:'실제 경력 기준으로 추천하고, 담당자가 빼거나 직접 골라 넣어요.'},
-  {k:'content',t:'03 기존 콘텐츠 검색',d:'폴앤마크 기본 제안서 모듈, 저서, 인사이트에서 관련 자료를 찾아요. (Google Drive 연결은 다음 단계)'},
-  {k:'design',t:'04 4MAT 교수설계',d:'4MATION 방식: 핵심 개념 → 4MAT 8단계 → 커리큘럼 표.'},
-  {k:'bundle',t:'05 교육 제안서 (클로드 묶음)',d:'모든 결과를 한 덩어리로 묶어 클로드 "강의 제안서 작성"에 넘겨요.'},
-  {k:'lesson',t:'06 상세 강의안',d:'교수설계 8단계(시간·활동·진행 멘트)를 강사용 문서로 내려받아요.'}
+  {k:'content',t:'03 기존 콘텐츠 검색',d:'재웅이가 Google Drive의 기존 제안서·강의안을 찾아 써요. 여기엔 사이트 기본 자료와 자료함이 보여요.'},
+  {k:'design',t:'04 4MAT 교수설계',d:'재웅이가 4MATION 방식(핵심 개념 → 4MAT 8단계 → 커리큘럼 표)으로 설계해요.'},
+  {k:'bundle',t:'05 교육 제안서',d:'재웅이가 형 제안서 지침대로 16쪽 이상 구글 문서로 만들어요. 링크가 오면 여기에 붙여요.'},
+  {k:'lesson',t:'06 상세 강의안',d:'같은 설계로 강사용 상세 강의안(구글 문서)을 만들어요. 링크가 오면 여기에 붙여요.'}
 ];
 var LABELS = ['고객 메일·자료','강사 수정 요청','강사가 준 자료','기타'];
 var KEY = 'pnm4m_projects_v2';
@@ -45,7 +49,7 @@ function fdel(k){return idb().then(function(db){var t=db.transaction('f','readwr
 
 /* ---------- 프로젝트 ---------- */
 var cur=null, view='A', bStep='brief', cPhase=0, staged=[];
-function newProject(){return {id:uid('p'),created:new Date().toISOString(),updated:'',form:{fields:[]},memo:'',brief:null,briefErr:null,design:null,designErr:null,chosen:null,chosenEdited:false,materials:[],notes:[],stale:false,lastRun:''};}
+function newProject(){return {id:uid('p'),created:new Date().toISOString(),updated:'',form:{fields:[]},memo:'',brief:null,briefErr:null,design:null,designErr:null,chosen:null,chosenEdited:false,materials:[],notes:[],stale:false,lastRun:'',kinds:KINDS.slice(),sent:[],links:{}};}
 function loadAll(){try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return [];}}
 function saveAll(list){try{localStorage.setItem(KEY,JSON.stringify(list.slice(0,60)));return true;}catch(e){toast('저장 공간이 꽉 찼어요. 지난 프로젝트를 지워 주세요.');return false;}}
 function isEmpty(p){return !p.memo&&!p.form.client&&!p.form.purpose&&!(p.form.fields||[]).length&&!(p.materials||[]).length&&!(p.notes||[]).length;}
@@ -58,7 +62,10 @@ function persist(force){
 function titleOf(p){var f=p.form||{};var a=f.client?f.client+' ':'';var b=f.purpose||f.audience||firstLine(p.memo)||'새 상담';return (a+b).slice(0,40);}
 function firstLine(s){s=String(s||'').trim();if(!s)return '';var m=s.split(/[\n.!?]/)[0];return m.slice(0,34)+(m.length>34?'…':'');}
 function openProject(id){var p=loadAll().filter(function(x){return x.id===id;})[0];if(p){cur=normalize(p);return true;}return false;}
-function normalize(p){p.form=p.form||{fields:[]};p.form.fields=p.form.fields||[];p.materials=p.materials||[];p.notes=p.notes||[];return p;}
+function normalize(p){p.form=p.form||{fields:[]};p.form.fields=p.form.fields||[];p.materials=p.materials||[];p.notes=p.notes||[];p.kinds=p.kinds||KINDS.slice();p.sent=p.sent||[];p.links=p.links||{};return p;}
+function pid(p){return 'PM-'+(p||cur).id.slice(-6).toUpperCase();}
+function lastSent(p){p=p||cur;var s=p.sent||[];return s.length?s[s.length-1]:null;}
+function hm(iso){var d=new Date(iso);if(isNaN(d))return '';var z=function(n){return (n<10?'0':'')+n;};return z(d.getMonth()+1)+'/'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes());}
 
 /* ---------- 라우팅: #/ · #/p/<id>/<step> · #/p/<id>/design ---------- */
 function go(v,opt){opt=opt||{};
@@ -215,32 +222,103 @@ function runAll(){
   }).finally(function(){RUNNING=false;persist(true);render();
     if(cur.briefErr==='AI_KEY_MISSING')toast('AI 연결 대기 중이에요. 자료는 저장됐고 클로드 묶음에는 바로 들어갔어요.');});
 }
-function markStale(){cur.stale=true;}
-function waitBox(what){return '<div class="wait">AI 연결 대기 중<small>'+esc(what)+'은(는) AI 키를 연결하면 바로 만들어져요. 강사 선택, 자료함, 클로드 묶음은 지금도 쓸 수 있어요.</small></div>';}
+function markStale(){if((cur.sent||[]).length)cur.stale=true;}
+function waitBox(what){var s=lastSent();return '<div class="wait">'+(s?'재웅이가 Slack에서 진행 중':'재웅이에게 보내면 시작돼요')+'<small>'+esc(what)+'은(는) "재웅이에게 보내기" 뒤 재웅이가 구글 문서로 만들어 Slack 답글로 보내요.'+(s?' (보낸 시각 '+esc(hm(s.at))+')':'')+'</small></div>';}
+
+/* ---------- 재웅이에게 보내기 (요청서) ---------- */
+function reqTitle(){var f=cur.form;return f.purpose||f.audience||firstLine(cur.memo)||'새 상담';}
+function reqText(type){
+  var fix=type==='fix',f=cur.form,L=[],s=lastSent(),since=fix&&s?s.at:'';
+  L.push('@재웅이형 ['+(fix?'수정 요청':'컨설팅 요청')+'] '+pid()+' '+(f.client||'고객사 미정')+' '+reqTitle());
+  L.push('');
+  L.push('1) 요청 종류: '+(fix?'수정 · 아래 7)의 문서를 고쳐 주세요 (대상: ':'')+((cur.kinds&&cur.kinds.length?cur.kinds:KINDS).join(' / '))+(fix?')':''));
+  L.push('');
+  L.push('2) 고객 원문 (그대로):');
+  if(fix&&s&&s.memo===cur.memo)L.push('(처음 요청서와 같음)');else L.push(cur.memo||'(없음)');
+  L.push('');
+  L.push('3) 조건');
+  var pk=function(v){return v||'(미정)';};
+  [['고객사',f.client],['담당자',f.contact],['대상·인원',f.audience],['목적',f.purpose],['단기/장기',f.term],['형태',f.format],['총 시간·회차',f.duration],['예산',f.budget],['지역',f.region],['일정',f.schedule],['분야',(f.fields||[]).join(', ')]].forEach(function(r){L.push('- '+r[0]+': '+pk(r[1]));});
+  L.push('');
+  L.push('4) 담당자가 고른 강사');
+  if(cur.chosenEdited){var ch=chosenList();if(ch.length)ch.forEach(function(x,i){var ins=x.ins;L.push((i+1)+') '+ins.name+' ('+[ins.staff_type,ins.alumni?'폴앤마크 출신':''].filter(Boolean).join(', ')+')'+(ins.role?' - '+ins.role:''));x.why.slice(0,3).forEach(function(w){L.push('   · '+w);});});else L.push('재웅이가 추천');}
+  else L.push('재웅이가 추천');
+  L.push('');
+  var M=(cur.materials||[]).filter(function(m){return !since||(m.at||'')>since;}),old=(cur.materials||[]).length-M.length;
+  L.push('5) 참고 자료'+(fix&&old?' (새로 넣은 것만, 이전에 보낸 '+old+'개는 생략)':''));
+  if(!M.length)L.push('(없음)');
+  M.forEach(function(m,i){var head=(i+1)+') ['+m.label+']'+(m.who?' 강사 '+m.who:'')+(m.name?' · '+m.name:'');
+    if(m.file)L.push(head+' ('+kb(m.size)+') → 파일은 이 글에 같이 첨부해 주세요');
+    else{L.push(head);L.push(String(m.text||''));}});
+  L.push('');
+  var N=(cur.notes||[]).filter(function(n){return !since||(n.at||'')>since;});
+  L.push('6) 요청 사항');
+  if(!N.length)L.push('(없음)');N.forEach(function(n){L.push('- '+n.t);});
+  L.push('');
+  L.push('7) 이미 만든 문서 링크');
+  var any=false;LINKS.forEach(function(l){if(cur.links[l[0]]){any=true;L.push('- '+l[1]+': '+cur.links[l[0]]);}});
+  if(!any)L.push('(없음, 새로 만들어 주세요)');
+  return L.join('\n');
+}
+function copyText(txt){
+  var ok=false,ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);ta.select();
+  try{ok=document.execCommand('copy');}catch(e){ok=false;}ta.remove();
+  if(!ok&&navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('복사됐어요');}).catch(function(){toast('자동 복사가 안 돼요. 아래 글을 직접 복사해 주세요');});}
+  return ok;
+}
+function sendReq(type){
+  if(!cur.memo.trim()&&!(cur.materials||[]).length&&!(cur.notes||[]).length){toast('고객 원문이나 자료를 먼저 넣어 주세요');return;}
+  if(type==='req'&&(!cur.kinds||!cur.kinds.length)){toast('요청 종류를 하나 이상 골라 주세요');return;}
+  var txt=reqText(type);
+  var ok=copyText(txt);
+  var w=null;try{w=window.open(SLACK_URL,'_blank','noopener');}catch(e){}
+  cur.sent.push({type:type,at:new Date().toISOString(),memo:cur.memo});cur.stale=false;persist(true);render();
+  showGuide(txt,ok);
+  if(ok)toast('복사됐어요');
+}
+function showGuide(txt,ok){
+  $('drawerHost').innerHTML='<div class="drawer-bg" id="dbg"><div class="drawer guide" role="dialog" aria-label="재웅이에게 보내기"><div class="bar" style="justify-content:space-between"><span class="eyebrow">재웅이에게 보내기 · '+esc(pid())+'</span><button type="button" class="secondary sm" id="gClose">닫기</button></div>'+
+    '<h2>'+(ok?'요청서가 복사됐어요':'아래 요청서를 복사해 주세요')+'</h2><ol class="steps"><li>Slack #강사추천시스템ai교수설계4mation통합 채널이 새 탭에 열렸어요. (안 열렸으면 <a href="'+SLACK_URL+'" target="_blank" rel="noopener">여기</a>)</li><li>'+esc(GUIDE)+'</li><li>문서 링크가 오면 05·06 단계의 "문서 링크 붙이기"에 넣어 주세요.</li></ol>'+
+    '<label class="lb" for="reqTxt">요청서</label><textarea id="reqTxt" rows="14" readonly>'+esc(txt)+'</textarea><div class="bar" style="margin-top:10px"><button type="button" class="primary sm" id="gCopy">다시 복사</button><a class="secondary sm" href="'+SLACK_URL+'" target="_blank" rel="noopener">Slack 열기</a></div></div></div>';
+  $('dbg').onclick=function(e){if(e.target.id==='dbg')closeDrawer();};
+}
+function setLink(k){
+  var el=$('lk_'+k);if(!el)return;var v=el.value.trim();
+  if(!/^https:\/\/docs\.google\.com\//.test(v)){toast('구글 문서 링크(https://docs.google.com/…)만 붙일 수 있어요');return;}
+  cur.links[k]=v;persist(true);render();toast('붙였어요. 이 단계는 완료로 표시돼요.');
+}
+function linkBox(k,label){
+  var v=cur.links[k];
+  if(v)return '<div class="linkbox done"><span class="status">완료</span> <a class="primary sm" href="'+esc(v)+'" target="_blank" rel="noopener">'+esc(label)+' 열기 ↗</a> <button type="button" class="link" data-unlink="'+k+'">링크 바꾸기</button></div>';
+  return '<div class="linkbox"><label class="lb" for="lk_'+k+'">'+esc(label)+' 문서 링크 붙이기 (Slack 답글로 온 구글 문서 링크)</label><div class="bar"><input type="url" id="lk_'+k+'" placeholder="https://docs.google.com/document/d/…"><button type="button" class="secondary sm" data-link="'+k+'">붙이기</button></div></div>';
+}
+function docBtns(p){p=p||cur;return LINKS.filter(function(l){return p.links&&p.links[l[0]];}).map(function(l){return '<a class="secondary sm" href="'+esc(p.links[l[0]])+'" target="_blank" rel="noopener">'+l[1]+' ↗</a>';}).join(' ');}
+function kindsHTML(){return '<div class="kinds"><span class="lb" style="margin:0 6px 0 0">요청 종류</span>'+KINDS.map(function(k){var on=(cur.kinds||[]).indexOf(k)>=0;return '<label><input type="checkbox" data-kind="'+esc(k)+'"'+(on?' checked':'')+'> '+esc(k)+'</label>';}).join('')+'</div>';}
+function sendBtn(cls){var s=lastSent();return s?'<button type="button" class="'+(cls||'primary')+'" data-send="fix">수정 요청 보내기</button>':'<button type="button" class="'+(cls||'primary')+'" data-send="req">재웅이에게 보내기 →</button>';}
+function projStatus(p){p=normalize(p);var L=p.links||{};if(p.stale&&p.sent.length)return '수정 요청 필요';if(L.proposal&&L.lesson)return '문서 완료';if(L.proposal)return '제안서 도착';if(L.lesson||L.design)return '문서 일부 도착';if(p.sent.length)return '재웅이가 진행 중';return '상담 접수';}
 function errBox(e){return '<div class="err">AI 응답을 받지 못했어요. 잠시 후 다시 만들어 주세요.'+(e&&e.detail?'<br><span class="sub">'+esc(e.detail)+'</span>':'')+'</div>';}
 
 /* ---------- 상태 ---------- */
 function stepState(k){
-  var b=[];
-  var aiWait=function(err){return err==='AI_KEY_MISSING';};
-  if(k==='brief'){ if(RUNNING)b.push(['run','만드는 중']); else if(cur.brief)b.push(['ok','완료']); else if(aiWait(cur.briefErr))b.push(['ai','AI 연결 대기']); else if(cur.briefErr)b.push(['stale','다시 시도']); else b.push(['wait','대기']); if(cur.stale)b.push(['stale','새 자료 반영 필요']); }
-  if(k==='inst'){ var n=chosenList().length; b.push(n?['ok',(cur.chosenEdited?'담당자 선택 ':'추천 ')+n+'명']:['wait','강사 미정']); }
-  if(k==='content'){ b.push(['ok','기본 자료 '+contentHits().count+'건']); }
-  if(k==='design'){ if(RUNNING)b.push(['run','만드는 중']); else if(cur.design)b.push(['ok','완료']); else if(aiWait(cur.designErr))b.push(['ai','AI 연결 대기']); else if(cur.designErr)b.push(['stale','다시 시도']); else b.push(['wait','대기']); if(cur.stale)b.push(['stale','새 자료 반영 필요']); }
-  if(k==='bundle'){ b.push(['ok','묶음 준비됨']); if(cur.stale&&!cur.design)b.push(['wait','AI 결과 없이 묶음']); }
-  if(k==='lesson'){ b.push(cur.design?['ok','내려받기 가능']:['wait','교수설계 후']); }
+  var b=[],s=lastSent(),L=cur.links||{};
+  var prog=function(key){if(L[key])return ['ok','완료'];if(s)return ['run','재웅이가 Slack에서 진행'];return ['wait','준비'];};
+  if(k==='brief'){ if(s)b.push(['ok','재웅이에게 보냄 '+hm(s.at)]); else b.push(cur.memo.trim()?['wait','준비']:['wait','원문 필요']); if(cur.stale)b.push(['stale','새 자료 · 수정 요청 필요']); }
+  if(k==='inst'){ var n=chosenList().length; b.push(cur.chosenEdited?['ok','담당자 선택 '+n+'명']:(n?['wait','화면 추천 '+n+'명 · 재웅이가 추천']:['wait','재웅이가 추천'])); }
+  if(k==='content'){ b.push(s?['run','재웅이가 Drive 검색']:['wait','기본 자료 '+contentHits().count+'건']); }
+  if(k==='design'){ b.push(prog('design')); }
+  if(k==='bundle'){ b.push(prog('proposal')); }
+  if(k==='lesson'){ b.push(prog('lesson')); }
   return b;
 }
 function chipsOf(b){return b.map(function(x){return '<span class="status '+(x[0]==='ok'?'':x[0])+'">'+esc(x[1])+'</span>';}).join('');}
-function doneCount(){var n=0;if(cur.brief)n++;if(chosenList().length)n++;n++;if(cur.design)n++;n++;if(cur.design)n++;return n;}
+function doneCount(){return STEPS6.filter(function(s){return stepState(s.k)[0][0]==='ok';}).length;}
 function nextTodo(){
-  if(!cur.memo.trim())return ['고객 상담 원문을 붙여넣으세요','01 단계에서 메일·통화 메모를 그대로 넣으면 고객 표현을 원문 그대로 지켜요.','brief'];
-  if(cur.stale&&cur.lastRun)return ['새 자료가 들어왔어요: 전체 다시 만들기를 누르세요','자료함·AI에게 말한 요청이 요구 분석부터 교수설계까지 다시 반영돼요.','brief'];
-  if(cur.briefErr==='AI_KEY_MISSING'||cur.designErr==='AI_KEY_MISSING')return ['AI 연결 대기 중: 강사 고르기와 클로드 묶음은 지금 쓸 수 있어요','AI 키를 연결하면 요구 분석과 교수설계가 자동으로 만들어져요.','inst'];
-  if(!cur.brief&&!cur.lastRun)return ['전체 만들기를 누르세요','요구 분석 → 교수설계 → 클로드 묶음까지 한 번에 만들어요.','brief'];
-  if(cur.brief&&cur.brief.missing&&cur.brief.missing.length)return ['고객에게 확인할 질문이 '+cur.brief.missing.length+'개 있어요','답을 받으면 자료 넣기로 넣고 다시 만들기를 누르세요.','brief'];
-  if(!chosenList().length)return ['강사를 골라 주세요','02 단계에서 28명 중에서 직접 넣을 수 있어요.','inst'];
-  return ['클로드 묶음을 복사해 제안서를 만드세요','05 단계에서 복사 → 클로드 "강의 제안서 작성"에 붙여넣기.','bundle'];
+  var s=lastSent(),L=cur.links||{};
+  if(!cur.memo.trim()&&!s)return ['고객 상담 원문을 붙여넣으세요','01 단계에서 메일·통화 메모를 그대로 넣으면 고객 표현을 원문 그대로 지켜요.','brief'];
+  if(!s)return ['조건을 채우고 "재웅이에게 보내기"를 누르세요','요청서가 복사되고 Slack이 열려요. 붙여넣고 보내면 재웅이가 제안서·강의안을 구글 문서로 만들어요.','send'];
+  if(cur.stale)return ['새 자료·요청이 있어요: "수정 요청 보내기"를 누르세요','새로 넣은 자료와 요청 사항만 담아서 같은 문서를 고치도록 보내요.','send'];
+  if(!L.proposal||!L.lesson)return ['재웅이가 Slack에서 진행 중이에요','문서 링크가 Slack 답글로 오면 05·06 단계의 "문서 링크 붙이기"에 넣어 주세요.',!L.proposal?'bundle':'lesson'];
+  return ['문서가 다 왔어요: 검토 후 담당자 승인','고칠 게 있으면 요청 사항에 적거나 자료를 넣고 "수정 요청 보내기"를 누르세요. 고객 발송은 사람이 해요.','bundle'];
 }
 
 /* ---------- 03 콘텐츠 (사이트 기본 자료만) ---------- */
@@ -259,17 +337,17 @@ function drawA(){
   var h='<div class="a-wrap"><div class="lead"><span class="eyebrow">A / 상담을 받는 순간부터</span><h1>고객의 이야기가 교육 제안이 되는 곳</h1><p>복잡한 메뉴보다, 지금 받은 문의 하나에서 시작합니다.</p></div>';
   h+='<div class="a-hero"><div><h2>어떤 교육을 고민하고 있나요?</h2><div class="entry"><textarea id="aMemo" aria-label="고객 상담 내용" placeholder="고객 메일, 통화 메모, 제안요청서를 그대로 붙여넣으세요.">'+esc(cur.memo)+'</textarea>'+
      '<div class="chips" id="aChips" style="margin:8px 4px">'+chipHTML()+'</div>'+
-     '<footer><button type="button" class="secondary" data-drop>＋ 자료 첨부'+((cur.materials||[]).length?' ('+cur.materials.length+')':'')+'</button><button type="button" class="primary" id="startA">프로젝트 시작 →</button></footer></div>'+
-     '<p class="sub">고객이 쓴 문제 표현은 원문 그대로 지키고, AI 해석은 따로 표시합니다. 분야는 몰라도 비워 두셔도 돼요.</p></div>'+
-     '<div class="a-side"><div><strong>01 상담 이해</strong><small>누가, 왜, 무엇을 원하는지</small></div><div><strong>02 교육 해법</strong><small>강사, 자료, 4MAT 설계</small></div><div><strong>03 제안 완성</strong><small>클로드 제안서와 상세 강의안</small></div></div></div>';
+     '<footer><button type="button" class="secondary" data-drop>＋ 자료 첨부'+((cur.materials||[]).length?' ('+cur.materials.length+')':'')+'</button><span class="bar"><button type="button" class="secondary" id="sendA">바로 보내기</button><button type="button" class="primary" id="startA">프로젝트 시작 →</button></span></footer></div>'+
+     '<p class="sub">프로젝트 시작 → 조건·강사·자료를 차근차근 채우고 "재웅이에게 보내기". 재웅이가 Slack에서 제안서와 강의안을 구글 문서로 만들어요.</p></div>'+
+     '<div class="a-side"><div><strong>01 상담 이해</strong><small>원문과 조건을 차근차근</small></div><div><strong>02 재웅이에게 보내기</strong><small>요청서 복사 → Slack에 붙여넣기</small></div><div><strong>03 문서 받기</strong><small>제안서·상세 강의안 링크를 붙이면 완료</small></div></div></div>';
   h+='<div class="a-section"><h3>이어서 할 프로젝트</h3>';
   if(!list.length)h+='<div class="empty">아직 저장된 프로젝트가 없어요. 위에 첫 상담을 넣어 보세요.</div>';
-  else h+='<div class="grid3">'+list.slice(0,6).map(function(p){p=normalize(p);var st=p.design?'교수설계 완료':(p.brief?'요구 분석 완료':(p.briefErr==='AI_KEY_MISSING'?'AI 연결 대기':'상담 접수'));if(p.stale&&p.lastRun)st='새 자료 반영 필요';
-      return '<button type="button" class="card project" data-open="'+esc(p.id)+'"><span class="status">'+esc(st)+'</span><h4>'+esc(titleOf(p))+'</h4><span class="sub">'+esc([p.form.audience,p.form.duration].filter(Boolean).join(' · ')||'조건 미입력')+' · 자료 '+(p.materials||[]).length+'개 · '+esc((p.updated||'').slice(5,10).replace('-','/'))+'</span><span class="arrow">↗</span></button>';}).join('')+'</div>';
+  else h+='<div class="grid3">'+list.slice(0,6).map(function(p){p=normalize(p);var st=projStatus(p);
+      return '<div class="card project"><span class="status">'+esc(st)+'</span><button type="button" class="ptitle" data-open="'+esc(p.id)+'"><h4>'+esc(titleOf(p))+'</h4><span class="sub">'+esc(pid(p))+' · '+esc([p.form.audience,p.form.duration].filter(Boolean).join(' · ')||'조건 미입력')+' · 자료 '+(p.materials||[]).length+'개 · '+esc((p.updated||'').slice(5,10).replace('-','/'))+'</span><span class="arrow">↗</span></button>'+(docBtns(p)?'<div class="docbtns">'+docBtns(p)+'</div>':'')+'</div>';}).join('')+'</div>';
   h+='</div><div class="a-section a-out"><h3>프로젝트 안에서 자동으로 이어지는 결과</h3><div class="grid3">'+
-     '<div class="card"><span class="num">01</span><h4>고객을 이해하고</h4><p>상담 원문에서 고객 표현과 AI 해석, 다시 물어볼 질문을 나눠요.</p></div>'+
-     '<div class="card"><span class="num">02</span><h4>교육을 설계하고</h4><p>강사 선택 · 기존 콘텐츠 · 4MAT Why·What·How·If</p></div>'+
-     '<div class="card"><span class="num">03</span><h4>문서를 완성합니다</h4><p>클로드 제안서 묶음과 같은 설계에서 나온 상세 강의안</p></div></div></div></div>';
+     '<div class="card"><span class="num">01</span><h4>고객을 이해하고</h4><p>재웅이가 원문의 고객 표현과 해석, 다시 물어볼 질문을 나눠요.</p></div>'+
+     '<div class="card"><span class="num">02</span><h4>교육을 설계하고</h4><p>고른 강사 · Drive 기존 제안서·강의안 · 4MAT Why·What·How·If</p></div>'+
+     '<div class="card"><span class="num">03</span><h4>문서를 완성합니다</h4><p>16쪽 이상 제안서와 같은 설계에서 나온 상세 강의안 (구글 문서)</p></div></div></div></div>';
   $('vA').innerHTML=h;
 }
 function chipHTML(){var on=cur.form.fields||[];return FIELDS.map(function(f){var o=on.indexOf(f[0])>=0;return '<button type="button" class="chip'+(o?' on':'')+'" data-f="'+esc(f[0])+'" aria-pressed="'+o+'">'+esc(f[0])+'</button>';}).join('');}
@@ -284,10 +362,11 @@ function drawB(){
     '<div class="bottom">전략교육팀 · 내부 전용<br>이 브라우저에 저장돼요</div></aside>';
   h+='<main class="b-main"><div class="b-head"><div><div class="eyebrow">PROJECT / '+esc(cur.id.slice(-6).toUpperCase())+'</div><h1>'+esc(titleOf(cur))+'</h1><span class="sub">'+esc([cur.form.audience,cur.form.duration,cur.form.region].filter(Boolean).join(' · ')||'조건은 01 단계에서 넣어요')+'</span></div>'+
     '<div class="bar"><button type="button" class="secondary sm" data-drop>＋ 자료 넣기</button><button type="button" class="secondary sm" id="delP">삭제</button></div></div>';
-  h+='<div class="b-banner"><div><b>다음 할 일: '+esc(todo[0])+'</b><span class="sub">'+esc(todo[1])+'</span></div><button type="button" class="secondary sm" data-step="'+todo[2]+'">바로 가기</button></div>';
+  h+='<div class="b-banner"><div><b>다음 할 일: '+esc(todo[0])+'</b><span class="sub">'+esc(todo[1])+'</span></div>'+(todo[2]==='send'?sendBtn('primary sm'):'<button type="button" class="secondary sm" data-step="'+todo[2]+'">바로 가기</button>')+'</div>';
   h+='<div class="eyebrow">6단계 중 '+dn+'단계 준비됨</div><div class="b-progress">'+STEPS6.map(function(s){var st=stepState(s.k)[0][0];return '<span class="'+(s.k===bStep?'active':(st==='ok'?'done':''))+'"></span>';}).join('')+'</div>';
   h+=STEPS6.map(function(s,i){var a=s.k===bStep;return '<div class="stepbox'+(a?' active':'')+'"><button type="button" class="step" data-step="'+s.k+'" aria-expanded="'+a+'"><span class="dot">'+(stepState(s.k)[0][0]==='ok'?'✓':(i+1))+'</span><span class="copy"><b>'+esc(s.t)+'</b><small>'+esc(s.d)+'</small></span><span class="st">'+chipsOf(stepState(s.k))+'</span></button>'+(a?'<div class="detail" id="stepDetail"></div>':'')+'</div>';}).join('');
-  h+='<div class="bar" style="margin-top:14px"><button type="button" class="primary" data-runall'+(RUNNING?' disabled':'')+'>'+(RUNNING?'만드는 중…':(cur.lastRun?'전체 다시 만들기':'전체 만들기'))+'</button><button type="button" class="secondary" data-go2="C">교수설계 화면 열기 →</button></div></main>';
+  h+='<div class="sendbox">'+kindsHTML()+'<div class="bar" style="margin-top:10px">'+sendBtn('primary')+'<button type="button" class="secondary" data-go2="C">교수설계 화면 열기 →</button>'+(docBtns()?docBtns():'')+'</div><p class="sub" style="margin-top:8px">'+esc(GUIDE)+'</p>'+
+     '<details class="preview"><summary>요청서 미리보기</summary><pre class="bundle" id="reqPrev">'+esc(reqText(lastSent()?'fix':'req'))+'</pre></details></div></main>';
   h+='<aside class="b-right">'+rightPanel()+'</aside></div>';
   $('vB').innerHTML=h;
   drawDetail();
@@ -295,17 +374,18 @@ function drawB(){
 function rightPanel(){
   var s=STEPS6.filter(function(x){return x.k===bStep;})[0];var b=cur.brief;
   var h='<span class="eyebrow">현재 선택한 단계</span><h3>'+esc(s.t)+'</h3><p class="sub">'+esc(s.d)+'</p><div class="line"></div>';
-  var said=b&&b.problemQuotes&&b.problemQuotes.length?'"'+b.problemQuotes[0]+'"':(cur.form.purpose?cur.form.purpose+' (담당자 입력)':'');
+  var said=cur.form.purpose?cur.form.purpose+' (담당자 입력)':(cur.memo?'"'+firstLine(cur.memo)+'"':'');
+  var sl=lastSent();
   h+='<div class="fact"><small>고객이 직접 말한 문제·목적</small><b>'+(said?esc(said):'<span class="muted">아직 없음 · 원문을 넣어 주세요</span>')+'</b></div>';
-  h+='<div class="fact"><small>AI가 추론한 필요</small><b>'+(b&&b.interpretation?esc(b.interpretation):(cur.briefErr==='AI_KEY_MISSING'?'<span class="muted">AI 연결 대기 중</span>':'<span class="muted">AI 요구 분석 전</span>'))+'</b></div>';
-  h+='<div class="fact"><small>검증 상태</small><b>'+(b&&b.missing&&b.missing.length?'고객 확인 필요 '+b.missing.length+'개':(b?'확인 필요 없음':'<span class="muted">분석 전</span>'))+'</b></div>';
+  h+='<div class="fact"><small>재웅이 분석 (해석·추론)</small><b>'+(sl?'<span class="muted">재웅이가 고객 표현과 해석을 나눠 문서에 담아요</span>':'<span class="muted">보내기 전</span>')+'</b></div>';
+  h+='<div class="fact"><small>진행 상태</small><b>'+esc(projStatus(cur))+(sl?' · 마지막 보냄 '+esc(hm(sl.at)):'')+'</b></div>';
   h+='<div class="fact"><small>자료함</small><b>'+(cur.materials||[]).length+'개</b> <button type="button" class="link" data-drop>자료 넣기 ＋</button></div>';
-  h+='<div class="talk"><span class="eyebrow">AI에게 말하기</span><textarea id="talkIn" placeholder="예: AI 활용 비중을 3시간으로 늘려줘 / 박지웅 강사 실습 위주로"></textarea><button type="button" class="primary full sm" id="talkSend">보내기 (다음 다시 만들기 때 반영)</button>'+
+  h+='<div class="talk"><span class="eyebrow">재웅이에게 말하기 (요청 사항)</span><textarea id="talkIn" placeholder="예: AI 활용 비중을 3시간으로 늘려줘 / 박지웅 강사 실습 위주로"></textarea><button type="button" class="secondary full sm" id="talkSend">요청 사항에 추가 (다음 보내기에 포함)</button>'+
      ((cur.notes||[]).length?'<ul class="notes">'+cur.notes.map(function(n,i){return '<li><span>'+esc(n.t)+'</span><button type="button" data-delnote="'+i+'">지우기</button></li>';}).join('')+'</ul>':'')+'</div>';
-  h+='<button type="button" class="primary full" style="margin-top:14px" data-runall'+(RUNNING?' disabled':'')+'>'+(RUNNING?'만드는 중…':'전체 다시 만들기')+'</button>';
+  h+='<div style="margin-top:14px">'+sendBtn('primary full')+'</div>';
   return h;
 }
-var FIDS=[['client','고객사',''],['audience','대상 (직급·인원)','예: 신임 팀장 30명'],['purpose','교육 목적',''],['duration','총 시간 또는 회차','예: 8시간 / 4시간 × 2회차'],['budget','예산','모르면 비워두세요'],['region','지역','예: 서울 / 온라인'],['schedule','일정','예: 2027년 3월 중']];
+var FIDS=[['client','고객사',''],['contact','담당자','예: 인사팀 김OO 매니저'],['audience','대상 (직급·인원)','예: 신임 팀장 30명'],['purpose','교육 목적',''],['duration','총 시간 또는 회차','예: 8시간 / 4시간 × 2회차'],['budget','예산','모르면 비워두세요'],['region','지역','예: 서울 / 온라인'],['schedule','일정','예: 2027년 3월 중']];
 function drawDetail(){
   var el=$('stepDetail');if(!el)return;var h='';
   if(bStep==='brief'){
@@ -314,11 +394,7 @@ function drawDetail(){
        '<div><label class="lb" for="f_term">단기 / 장기</label><select id="f_term" data-fid="term"><option value="">선택</option>'+['단기 (특강·1회)','장기 (여러 회차·프로젝트)'].map(function(o){return '<option'+(cur.form.term===o?' selected':'')+'>'+o+'</option>';}).join('')+'</select></div>'+
        '<div><label class="lb" for="f_format">진행 형태</label><select id="f_format" data-fid="format"><option value="">선택</option>'+[['특강','특강 (2시간 내외)'],['반나절','반나절 (4시간)'],['하루','하루 (7시간)'],['여러 회차','여러 회차']].map(function(o){return '<option value="'+o[0]+'"'+(cur.form.format===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select></div></div>';
     h+='<label class="lb">분야</label><div class="chips" id="bChips">'+chipHTML()+'</div><div class="line"></div>';
-    if(RUNNING)h+='<div class="loading">요구를 정리하고 있어요…</div>';
-    else if(cur.brief)h+=briefHTML(cur.brief);
-    else if(cur.briefErr==='AI_KEY_MISSING')h+=waitBox('요구 분석');
-    else if(cur.briefErr)h+=errBox(cur.briefErrObj);
-    else h+='<div class="empty">아래 <b>전체 만들기</b>를 누르면 요구 분석부터 시작해요.</div>';
+    h+=kindsHTML()+'<div class="bar" style="margin-top:10px">'+sendBtn('primary sm')+'</div><p class="sub" style="margin-top:6px">요구 분석(고객 표현 vs 해석, 다시 물어볼 질문)은 재웅이가 문서 맨 앞에 담아요.</p>';
   }
   if(bStep==='inst'){
     var ch=chosenList(),R=REC;
@@ -329,7 +405,7 @@ function drawDetail(){
   }
   if(bStep==='content'){
     var c=contentHits();
-    h+='<p class="sub">지금은 폴앤마크 사이트에 이미 있는 기본 자료만 찾아요. Google Drive의 기존 제안서·강의 자료 연결은 다음 단계예요. 자료함에 넣은 자료는 아래에 함께 보여요.</p>';
+    h+='<p class="sub">Google Drive의 기존 제안서·강의안은 재웅이가 직접 찾아 읽고, 문서에 참고한 파일명을 적어요. 여기엔 폴앤마크 사이트 기본 자료와 자료함이 보여요.</p>';
     if(!c.count)h+='<div class="empty">분야를 고르면 관련 기본 자료를 찾아요.</div>';
     if(c.mods.length)h+='<h3>기본 제안서 모듈</h3>'+c.mods.map(function(m){var M=C.modules[m],p=(C.pdf||{})[m];return '<div class="s8"><div class="h"><span>'+esc(M.title)+'</span>'+(p?'<a href="'+esc(p[1])+'" target="_blank" rel="noopener" class="sub">PDF</a>':'')+'</div><p>Why: '+esc(M.why.join(' / '))+'<br>What: '+esc(M.what.join(' / '))+'<br>How: '+esc(M.how.join(' / '))+'<br>If: '+esc(M.if.join(' / '))+'</p></div>';}).join('');
     if(c.books.length)h+='<h3>관련 저서</h3><ul class="plain">'+c.books.map(function(b){return '<li><a href="'+esc(b.h)+'" target="_blank" rel="noopener">'+esc(b.t)+'</a> <span class="sub">'+esc(b.d)+'</span></li>';}).join('')+'</ul>';
@@ -337,17 +413,18 @@ function drawDetail(){
     h+='<h3>자료함 ('+(cur.materials||[]).length+')</h3>'+matsHTML(true);
   }
   if(bStep==='design'){
-    if(RUNNING)h+='<div class="loading">4MAT 교수설계안을 만들고 있어요…</div>';
-    else if(cur.design){var d=cur.design,cc=d.concept||{};h+='<p><b>'+esc(cc.title)+'</b> · 핵심 개념 <b>'+esc(cc.word)+'</b></p><p class="sub">본질 질문: '+esc(cc.essentialQuestion)+'</p>'+curTable(d.curriculum);}
-    else if(cur.designErr==='AI_KEY_MISSING')h+=waitBox('4MAT 교수설계안과 커리큘럼 표');
-    else if(cur.designErr)h+=errBox(cur.designErrObj);
-    else h+='<div class="empty">전체 만들기를 누르면 요구 분석 다음에 만들어져요.</div>';
+    if(!cur.links.design)h+=waitBox('4MAT 교수설계(핵심 개념, 8단계, 커리큘럼 표)');
+    h+='<p class="sub" style="margin-top:8px">교수설계는 보통 제안서 문서 안(교수설계 방법론·커리큘럼)에 들어가요. 따로 설계 문서가 오면 여기에 붙여요.</p>'+linkBox('design','교수설계');
     h+='<div class="bar" style="margin-top:10px"><button type="button" class="secondary sm" data-go2="C">교수설계 화면에서 자세히 보기 →</button></div>';
   }
-  if(bStep==='bundle')h+=bundleHTML();
+  if(bStep==='bundle'){
+    if(!cur.links.proposal)h+=waitBox('교육 제안서(16쪽 이상)');
+    h+=linkBox('proposal','제안서');
+    h+='<details class="preview" style="margin-top:14px"><summary>클로드로 직접 쓰기 (선택)</summary>'+bundleHTML()+'</details>';
+  }
   if(bStep==='lesson'){
-    if(cur.design)h+='<p class="sub">교수설계 8단계(시간·활동·진행 멘트·안내 질문)와 커리큘럼 표를 워드 파일로 내려받아요. 강사용 시간대별 진행안과 준비물 목록은 다음 단계에서 붙여요.</p><button type="button" class="primary sm" data-dldoc>워드로 저장</button>';
-    else h+=waitBox('상세 강의안');
+    if(!cur.links.lesson)h+=waitBox('상세 강의안(분 단위 진행안, 멘트, 준비물)');
+    h+=linkBox('lesson','상세 강의안');
   }
   el.innerHTML=h;
   if(bStep==='inst')drawPick('');
@@ -375,17 +452,17 @@ function drawC(){
   var quote=b&&b.problemQuotes&&b.problemQuotes[0]?'고객 원문: "'+b.problemQuotes[0]+'"':(cur.memo?'담당자 원문: "'+firstLine(cur.memo)+'"':'원문이 아직 없어요');
   var side=[['개요','B:brief'],['고객 요구','B:brief'],['추천 강사','B:inst'],['교수설계','C'],['제안서 묶음','B:bundle'],['상세 강의안','B:lesson']];
   var h='<div class="c-layout"><aside class="c-side"><div class="eyebrow" style="margin:0 12px 18px">'+esc(titleOf(cur))+'</div>'+side.map(function(s){return '<button type="button" '+(s[1]==='C'?'class="on" ':'')+'data-cnav="'+s[1]+'">'+s[0]+'</button>';}).join('')+'<button type="button" data-drop>자료함 ('+(cur.materials||[]).length+')</button></aside>';
-  h+='<main class="c-main"><div class="c-head"><div><div class="eyebrow">DESIGN STUDIO / 04</div><h1>이 교육에서 무엇이 달라져야 할까요?</h1></div><span class="pill">'+(d?(cur.stale?'새 자료 반영 필요':'설계안 초안 · 검토 전'):(cur.designErr==='AI_KEY_MISSING'?'AI 연결 대기':'설계 전'))+'</span></div>';
-  h+='<div class="c-q"><div><span class="mocktag">핵심 질문</span><h2>'+(d?esc(cc.essentialQuestion):'AI 연결 대기 중 · 본질 질문은 교수설계 후 나와요')+'</h2><p>'+esc(quote)+'</p>'+(d?'<p style="margin-top:6px">핵심 개념 <b style="color:#fff">'+esc(cc.word)+'</b> · '+esc(cc.title)+'</p>':'')+'</div><button type="button" data-runall'+(RUNNING?' disabled':'')+'>'+(RUNNING?'만드는 중…':(d?'다시 만들기':'설계 만들기'))+'</button></div>';
+  var sl=lastSent(),Lk=cur.links||{};
+  h+='<main class="c-main"><div class="c-head"><div><div class="eyebrow">DESIGN STUDIO / 04</div><h1>이 교육에서 무엇이 달라져야 할까요?</h1></div><span class="pill">'+esc(Lk.design||Lk.proposal?'설계 문서 있음 · 검토 전':(sl?'재웅이가 Slack에서 진행':'보내기 전'))+'</span></div>';
+  h+='<div class="c-q"><div><span class="mocktag">핵심 질문</span><h2>'+(d?esc(cc.essentialQuestion):'본질 질문은 재웅이가 4MATION 설계 문서에 담아 보내요')+'</h2><p>'+esc(quote)+'</p></div>'+(sl?'<button type="button" data-send="fix">수정 요청 보내기</button>':'<button type="button" data-send="req">재웅이에게 보내기</button>')+'</div>';
   h+='<div class="c-body"><div><h3>4MAT 교육 여정</h3><div class="mat">'+QUAD.map(function(Q,i){
       var steps=d?(d.steps||[]).filter(function(s){return Q.steps.indexOf(s.stepName)>=0;}):[];
-      var body=steps.length?steps.map(function(s){return (STEP_KO[s.stepName]||s.stepName)+': '+String(s.description||'').slice(0,60)+(String(s.description||'').length>60?'…':'');}).join(' / '):'AI 연결 대기 · 4MATION 규칙: '+Q.rule;
+      var body=steps.length?steps.map(function(s){return (STEP_KO[s.stepName]||s.stepName)+': '+String(s.description||'').slice(0,60)+(String(s.description||'').length>60?'…':'');}).join(' / '):'4MATION 규칙: '+Q.rule;
       return '<div class="phase'+(i===cPhase?' on':'')+'"><i>0'+(i+1)+' / '+Q.q.toUpperCase()+'</i><b>'+Q.ko+'</b><p>'+esc(body)+'</p><button type="button" class="go" data-phase="'+i+'">'+(steps.length?'활동 보기 →':'규칙 보기 →')+'</button></div>';}).join('')+'</div>';
   if(d){h+='<h3 style="margin-top:20px">커리큘럼 (원페이지 표)</h3>'+curTable(d.curriculum);if(d.learningObjectives&&d.learningObjectives.length)h+='<h3>학습 목표</h3><ul class="plain">'+d.learningObjectives.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';}
   h+='<div class="c-doc"><h3>하나의 설계에서 나오는 문서</h3>'+
-     '<div class="row"><span><b>고객용 교육 제안서</b><br><span class="sub">클로드 "강의 제안서 작성"이 형 지침대로 작성</span></span><button type="button" class="secondary sm" data-cnav="B:bundle">클로드 묶음 열기</button></div>'+
-     '<div class="row"><span><b>강사용 상세 강의안</b><br><span class="sub">시간·활동·진행 멘트·안내 질문</span></span>'+(d?'<button type="button" class="secondary sm" data-dldoc>워드로 저장</button>':'<span class="pill">교수설계 후</span>')+'</div>'+
-     '<div class="row"><span><b>운영 담당자용 실행 가이드</b><br><span class="sub">일정·준비·체크리스트</span></span><span class="pill">다음 단계에서 추가</span></div></div></div>';
+     LINKS.map(function(l){var sub={proposal:'16쪽 이상 · 형 제안서 지침 · 고객 검토용',lesson:'분 단위 진행안·멘트·활동·준비물·운영 체크리스트',design:'핵심 개념·4MAT 8단계·커리큘럼 표 (보통 제안서 안에 포함)'}[l[0]];
+       return '<div class="row"><span><b>'+(l[0]==='proposal'?'고객용 교육 제안서':(l[0]==='lesson'?'강사용 상세 강의안':'교수설계'))+'</b><br><span class="sub">'+sub+'</span></span>'+(Lk[l[0]]?'<a class="secondary sm" href="'+esc(Lk[l[0]])+'" target="_blank" rel="noopener">'+l[1]+' 열기 ↗</a>':'<button type="button" class="secondary sm" data-cnav="B:'+(l[0]==='proposal'?'bundle':l[0])+'">'+(sl?'링크 붙이기':'준비')+'</button>')+'</div>';}).join('')+'</div></div>';
   h+='<aside class="c-right">'+phaseCard()+'<div class="card"><span class="eyebrow">선택한 강사와 근거</span>'+(chosenList().length?chosenList().map(function(x,i){return insCard(x,i+1);}).join(''):'<p class="sub">아직 강사가 없어요.</p>')+'<button type="button" class="secondary full sm" data-cnav="B:inst">강사 바꾸기</button></div>'+
      '<div class="card"><span class="eyebrow">참고 자료 ('+(cur.materials||[]).length+')</span>'+matsHTML(false)+'<button type="button" class="secondary full sm" data-drop>＋ 자료 넣기</button></div></aside></div></main></div>';
   $('vC').innerHTML=h;
@@ -393,7 +470,7 @@ function drawC(){
 function phaseCard(){
   var Q=QUAD[cPhase],d=cur.design,steps=d?(d.steps||[]).filter(function(s){return Q.steps.indexOf(s.stepName)>=0;}):[];
   var h='<div class="card"><span class="eyebrow">선택한 단계의 활동</span><h3 style="margin:8px 0">'+Q.q.toUpperCase()+' · '+Q.ko+'</h3>';
-  if(!steps.length)return h+'<p class="sub">'+esc(Q.rule)+'</p>'+waitBox('이 단계 활동')+'</div>';
+  if(!steps.length)return h+'<p class="sub">'+esc(Q.rule)+'</p><p class="sub">실제 활동은 재웅이가 고객 상황과 Drive 기존 강의 자료로 설계해 문서에 담아요.</p></div>';
   return h+steps.map(function(s){return '<div class="s8"><div class="h"><span>'+esc(s.stepName)+' '+esc(STEP_KO[s.stepName]||'')+'</span><span class="sub">'+esc(s.time)+'</span></div><p>'+esc(s.description)+'</p><ul class="plain">'+(s.activities||[]).map(function(a){return '<li>'+esc(a)+'</li>';}).join('')+'</ul><p class="sub">진행 멘트: "'+esc(s.sampleSentence)+'"<br>안내 질문: '+esc(s.guidingQuestion)+'</p></div>';}).join('')+'</div>';
 }
 
@@ -407,11 +484,11 @@ function openDrawer(files){
   if(files&&files.length)stageFiles(files);
   var host=$('drawerHost');
   host.innerHTML='<div class="drawer-bg" id="dbg"><div class="drawer" role="dialog" aria-label="자료 넣기"><div class="bar" style="justify-content:space-between"><span class="eyebrow">자료 퉁! 넣기 · '+esc(titleOf(cur))+'</span><button type="button" class="secondary sm" id="dClose">닫기</button></div>'+
-    '<h2>무엇이든 넣으면 다 반영돼요</h2><p class="sub">강사 수정 요청, 강사가 준 내용, 고객 메일, 파일 무엇이든요. 넣은 자료는 이 프로젝트 자료함에 쌓이고, 요구 분석부터 교수설계, 클로드 묶음까지 한 번에 다시 반영돼요.</p>'+
+    '<h2>무엇이든 넣으면 다 반영돼요</h2><p class="sub">강사 수정 요청, 강사가 준 내용, 고객 메일, 파일 무엇이든요. 넣은 자료는 이 프로젝트 자료함에 쌓이고, 다음 "재웅이에게 보내기"(이미 보냈으면 "수정 요청 보내기")에 같이 들어가서 문서 전체에 반영돼요.</p>'+
     '<label class="lb" for="dLabel">종류</label><select id="dLabel">'+LABELS.map(function(l){return '<option>'+l+'</option>';}).join('')+'</select>'+
     '<label class="lb" for="dWho">관련 강사 (선택)</label><select id="dWho"><option value="">없음</option>'+INST.map(function(i){return '<option>'+esc(i.name)+'</option>';}).join('')+'</select>'+
     '<label class="lb" for="dText">글 붙여넣기</label><textarea id="dText" rows="6" placeholder="메일, 카톡, 수정 요청 내용을 그대로 붙여넣으세요"></textarea>'+
-    '<div class="dz" id="dz">파일을 여기로 끌어다 놓거나 <button type="button" class="link" id="dPick">파일 고르기</button><br><span class="sub">txt·md·csv는 글로 읽고, pdf·이미지는 AI가 파일째 읽어요. docx·ppt 등은 자료함에 보관하고 클로드에 직접 올리도록 묶음에 표시돼요 (파일당 8MB까지)</span><input type="file" id="dFile" multiple hidden></div>'+
+    '<div class="dz" id="dz">파일을 여기로 끌어다 놓거나 <button type="button" class="link" id="dPick">파일 고르기</button><br><span class="sub">txt·md·csv는 글로 읽어 요청서에 그대로 넣어요. pdf·docx·ppt·이미지·녹음은 요청서에 파일 이름이 들어가니, Slack에 보낼 때 파일을 같이 끌어다 넣어 주세요 (파일당 8MB까지)</span><input type="file" id="dFile" multiple hidden></div>'+
     '<ul class="staged" id="staged"></ul>'+
     '<button type="button" class="primary full" id="dAdd" style="margin-top:12px">자료함에 넣기</button>'+
     '<h3>이 프로젝트 자료함 ('+(cur.materials||[]).length+')</h3><div id="dMats">'+matsHTML(true)+'</div></div></div>';
@@ -437,7 +514,7 @@ function addMaterials(){
     if(isTextFile(f))jobs.push(readFile(f,true).then(function(t){cur.materials.push({id:uid('m'),label:label,who:who,name:f.name,text:t,size:f.size,at:at});}));
     else{var id=uid('m');jobs.push(readFile(f,false).then(function(d){return fput(id,d);}).then(function(){cur.materials.push({id:id,label:label,who:who,name:f.name,file:true,mime:f.type||'application/octet-stream',size:f.size,at:at});}).catch(function(){toast(f.name+': 저장하지 못했어요');}));}
   });
-  Promise.all(jobs).then(function(){markStale();persist(true);closeDrawer();render();toast('자료함에 넣었어요. "전체 다시 만들기"로 모든 단계에 반영돼요.');});
+  Promise.all(jobs).then(function(){markStale();persist(true);closeDrawer();render();toast(lastSent()?'자료함에 넣었어요. "수정 요청 보내기"로 재웅이에게 전달돼요.':'자료함에 넣었어요. "재웅이에게 보내기"에 같이 들어가요.');});
 }
 function delMaterial(id){var m=(cur.materials||[]).filter(function(x){return x.id===id;})[0];if(!m)return;if(m.file)fdel(id);cur.materials=cur.materials.filter(function(x){return x.id!==id;});markStale();persist(true);render();if($('dMats'))$('dMats').innerHTML=matsHTML(true);}
 
@@ -535,7 +612,13 @@ function bind(){
     if(t.hasAttribute('data-drop')){openDrawer();return;}
     if(t.id==='openDrop'){openDrawer();return;}
     if(t.hasAttribute('data-f')){toggleField(t.getAttribute('data-f'));persist();t.classList.toggle('on');t.setAttribute('aria-pressed',t.classList.contains('on'));if(view!=='A'){markStaleIfRun();render();}return;}
-    if(t.id==='startA'){cur.memo=$('aMemo').value;if(!cur.memo.trim()&&!(cur.form.fields||[]).length&&!(cur.materials||[]).length){toast('상담 내용을 넣어 주세요');return;}persist(true);bStep='brief';location.hash='#/p/'+cur.id+'/brief';setTimeout(runAll,50);return;}
+    if(t.id==='startA'){cur.memo=$('aMemo').value;if(!cur.memo.trim()&&!(cur.form.fields||[]).length&&!(cur.materials||[]).length){toast('상담 내용을 넣어 주세요');return;}persist(true);bStep='brief';location.hash='#/p/'+cur.id+'/brief';toast('조건·강사·자료를 채우고 "재웅이에게 보내기"를 누르세요');return;}
+    if(t.id==='sendA'){cur.memo=$('aMemo').value;if(!cur.memo.trim()&&!(cur.materials||[]).length){toast('상담 내용을 넣어 주세요');return;}persist(true);bStep='brief';location.hash='#/p/'+cur.id+'/brief';sendReq('req');return;}
+    var sd=t.getAttribute('data-send');if(sd){sendReq(sd);return;}
+    if(t.id==='gClose'){closeDrawer();return;}
+    if(t.id==='gCopy'){var rt=$('reqTxt');if(rt){rt.removeAttribute('readonly');rt.select();var okc=false;try{okc=document.execCommand('copy');}catch(e2){}rt.setAttribute('readonly','');toast(okc?'복사됐어요':'직접 선택해서 복사해 주세요');}return;}
+    var lk=t.getAttribute('data-link');if(lk){setLink(lk);return;}
+    var ul=t.getAttribute('data-unlink');if(ul){delete cur.links[ul];persist(true);render();return;}
     var op=t.getAttribute('data-open');if(op){location.hash='#/p/'+op+'/brief';return;}
     var st=t.getAttribute('data-step');if(st){bStep=st;location.hash='#/p/'+cur.id+'/'+st;return;}
     var nv=t.getAttribute('data-nav');if(nv){if(nv==='home')go('A');else if(nv==='new'){cur=newProject();location.hash='#/';render();}else if(nv==='design')go('C');else{bStep=nv;location.hash='#/p/'+cur.id+'/'+nv;}return;}
@@ -545,7 +628,7 @@ function bind(){
     if(t.hasAttribute('data-dldoc')){downloadDoc();return;}
     if(t.id==='cpy'){copyBundle();return;}
     if(t.id==='delP'){if(!confirm('이 프로젝트를 지울까요? 자료함도 함께 지워져요.'))return;(cur.materials||[]).forEach(function(m){if(m.file)fdel(m.id);});saveAll(loadAll().filter(function(x){return x.id!==cur.id;}));cur=newProject();location.hash='#/';render();return;}
-    if(t.id==='talkSend'){var v=$('talkIn').value.trim();if(!v)return;cur.notes.push({t:v,at:new Date().toISOString()});markStale();persist(true);render();toast('저장했어요. 다음 "전체 다시 만들기" 때 반영돼요.');return;}
+    if(t.id==='talkSend'){var v=$('talkIn').value.trim();if(!v)return;cur.notes.push({t:v,at:new Date().toISOString()});markStale();persist(true);render();toast(lastSent()?'저장했어요. "수정 요청 보내기"에 들어가요.':'저장했어요. "재웅이에게 보내기"에 들어가요.');return;}
     var dn2=t.getAttribute('data-delnote');if(dn2!=null){cur.notes.splice(+dn2,1);persist(true);render();return;}
     var dm=t.getAttribute('data-delmat');if(dm){delMaterial(dm);return;}
     var us=t.getAttribute('data-unstage');if(us!=null){staged.splice(+us,1);drawStaged();return;}
@@ -561,9 +644,12 @@ function bind(){
     if(t.id==='aMemo'){cur.memo=t.value;saveSoon();}
     if(t.id==='bMemo'){cur.memo=t.value;markStaleIfRun();saveSoon();}
     if(t.getAttribute&&t.getAttribute('data-fid')){cur.form[t.getAttribute('data-fid')]=t.value.trim();markStaleIfRun();saveSoon();}
+    if((t.id==='bMemo'||(t.getAttribute&&t.getAttribute('data-fid')))&&$('reqPrev'))$('reqPrev').textContent=reqText(lastSent()?'fix':'req');
     if(t.id==='pick')drawPick(t.value);
   });
-  document.addEventListener('change',function(e){var t=e.target;if(t.getAttribute&&t.getAttribute('data-fid')&&view==='B'){persist();var keep=bStep;render();bStep=keep;}});
+  document.addEventListener('change',function(e){var t=e.target;
+    if(t.getAttribute&&t.getAttribute('data-kind')){var k=t.getAttribute('data-kind'),a=cur.kinds||(cur.kinds=[]),i=a.indexOf(k);if(t.checked&&i<0)a.push(k);if(!t.checked&&i>=0)a.splice(i,1);cur.kinds=KINDS.filter(function(x){return a.indexOf(x)>=0;});persist(true);[].forEach.call(document.querySelectorAll('[data-kind="'+k+'"]'),function(x){x.checked=t.checked;});var rp=$('reqPrev');if(rp)rp.textContent=reqText(lastSent()?'fix':'req');return;}
+    if(t.getAttribute&&t.getAttribute('data-fid')&&view==='B'){persist();var keep=bStep;render();bStep=keep;}});
   /* 어디서나 끌어다 놓기 */
   var depth=0,cover=$('dragCover');
   var hasFiles=function(e){return e.dataTransfer&&[].indexOf.call(e.dataTransfer.types||[],'Files')>=0;};
@@ -573,7 +659,7 @@ function bind(){
   window.addEventListener('drop',function(e){if(!hasFiles(e))return;e.preventDefault();depth=0;cover.classList.remove('on');var fl=e.dataTransfer.files;if($('dbg')){stageFiles(fl);}else openDrawer(fl);});
   window.addEventListener('hashchange',route);
 }
-function markStaleIfRun(){if(cur.lastRun)cur.stale=true;}
+function markStaleIfRun(){if((cur.sent||[]).length)cur.stale=true;}
 
 fetch('data/instructors.json').then(function(r){return r.json();}).then(function(j){INST=(j.instructors||[]);}).catch(function(){INST=[];}).then(function(){
   bind();route();

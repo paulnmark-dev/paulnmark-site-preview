@@ -197,3 +197,16 @@ pre.bundle{white-space:pre-wrap;word-break:break-word;background:#fafbf8;border:
  .detail{padding:4px 12px 14px}.grid2{grid-template-columns:1fr}.mat{grid-template-columns:1fr 1fr}.b-head{flex-wrap:wrap}.b-banner{flex-wrap:wrap}
  .kv{grid-template-columns:90px 1fr}
 }
+/* v3: 재웅이에게 보내기 */
+.project .ptitle{display:block;width:100%;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.docbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;position:relative;z-index:1}
+.sendbox{margin-top:16px;background:#fff;border:1px solid #dfe6da;border-radius:14px;padding:16px}
+.kinds{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px}
+.kinds label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.linkbox{margin-top:12px}.linkbox .bar{flex-wrap:nowrap}.linkbox input{flex:1;min-width:0}
+.linkbox.done{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+details.preview summary{cursor:pointer;font-weight:700;color:#2b6148;margin-top:10px}
+details.preview pre{max-height:320px;overflow:auto}
+.guide ol.steps{padding-left:18px;margin:10px 0 14px;line-height:1.7}
+.guide textarea{width:100%;font:12px/1.5 Pretendard,monospace}
+a.primary,a.secondary{display:inline-block;text-decoration:none}
