@@ -26,7 +26,7 @@ var STEPS6 = [
   {k:'bundle',t:'05 교육 제안서 (클로드 묶음)',d:'모든 결과를 한 덩어리로 묶어 클로드 "강의 제안서 작성"에 넘겨요.'},
   {k:'lesson',t:'06 상세 강의안',d:'교수설계 8단계(시간·활동·진행 멘트)를 강사용 문서로 내려받아요.'}
 ];
-var LABELS = ['강사 수정 요청','강사가 준 자료','고객 메일·자료','기타'];
+var LABELS = ['고객 메일·자료','강사 수정 요청','강사가 준 자료','기타'];
 var KEY = 'pnm4m_projects_v2';
 var MAXF = 8*1024*1024;
 
@@ -411,7 +411,7 @@ function openDrawer(files){
     '<label class="lb" for="dLabel">종류</label><select id="dLabel">'+LABELS.map(function(l){return '<option>'+l+'</option>';}).join('')+'</select>'+
     '<label class="lb" for="dWho">관련 강사 (선택)</label><select id="dWho"><option value="">없음</option>'+INST.map(function(i){return '<option>'+esc(i.name)+'</option>';}).join('')+'</select>'+
     '<label class="lb" for="dText">글 붙여넣기</label><textarea id="dText" rows="6" placeholder="메일, 카톡, 수정 요청 내용을 그대로 붙여넣으세요"></textarea>'+
-    '<div class="dz" id="dz">파일을 여기로 끌어다 놓거나 <button type="button" class="link" id="dPick">파일 고르기</button><br><span class="sub">txt·md·csv는 글로 읽고, pdf·docx·이미지는 파일 그대로 AI에 보내요 (파일당 8MB까지)</span><input type="file" id="dFile" multiple hidden></div>'+
+    '<div class="dz" id="dz">파일을 여기로 끌어다 놓거나 <button type="button" class="link" id="dPick">파일 고르기</button><br><span class="sub">txt·md·csv는 글로 읽고, pdf·이미지는 AI가 파일째 읽어요. docx·ppt 등은 자료함에 보관하고 클로드에 직접 올리도록 묶음에 표시돼요 (파일당 8MB까지)</span><input type="file" id="dFile" multiple hidden></div>'+
     '<ul class="staged" id="staged"></ul>'+
     '<button type="button" class="primary full" id="dAdd" style="margin-top:12px">자료함에 넣기</button>'+
     '<h3>이 프로젝트 자료함 ('+(cur.materials||[]).length+')</h3><div id="dMats">'+matsHTML(true)+'</div></div></div>';
@@ -489,7 +489,7 @@ function bundleText(){
   if(M.length){
     L.push('');L.push('■ 5. 참고 자료 (자료함 '+M.length+'개, 제안서에 반영해줘. 강사 수정 요청은 꼭 지켜줘)');
     M.forEach(function(m,i){
-      var head=(i+1)+') ['+m.label+']'+(m.who?' '+m.who:'')+(m.name?' · '+m.name:'');
+      var head=(i+1)+') ['+m.label+'] '+[m.who?'강사 '+m.who:'',m.name||''].filter(Boolean).join(' · ');
       if(m.file)L.push(head+' → 파일 첨부 필요 (이 파일을 클로드 대화에 함께 올려줘)');
       else{L.push(head);L.push(String(m.text||'').split('\n').map(function(x){return '   '+x;}).join('\n'));}
     });
